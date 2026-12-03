@@ -224,7 +224,7 @@ const jsonLd = {
           </section>
         )}
 
-        {(d.issueText || matrix.length > 0 || d.issueImages.length > 0) && (
+        {(d.issueText || matrix.length > 0) && (
           <section class="psec" id="issue-mapping" aria-labelledby="issues-title">
             <h2 class="psec__title" id="issues-title">Issue Mapping: Ten-Fold Analysis</h2>
             {d.issueText && <div class="prose psec__body" set:html={md(d.issueText)} />}
@@ -239,12 +239,14 @@ const jsonLd = {
                   <div class="matrix__row" role="row">
                     <span class="matrix__layer" role="rowheader">{layerName(r.layer)}</span>
                     <span role="cell" data-label="Weight" class:list={['matrix__weight', r.weight && `matrix__weight--${r.weight}`]}>{r.weight ? WEIGHT[r.weight] : ''}</span>
-                    <span role="cell">{r.note && <span class="prose" set:html={md(r.note)} />}</span>
+                    <span role="cell">
+                      {r.note && <span class="prose" set:html={md(r.note)} />}
+                      {r.image && <FigureGrid figures={[r.image]} />}
+                    </span>
                   </div>
                 ))}
               </div>
             )}
-            <FigureGrid figures={d.issueImages} />
           </section>
         )}
 

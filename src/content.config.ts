@@ -107,10 +107,11 @@ const projects = defineCollection({
             layer: z.string(),
             weight: z.enum(['high', 'medium', 'low']).nullish(),
             note: z.string().optional(),
+            /** An optional drawing or photograph for this layer. */
+            image: optionalFigure(image),
           }),
         )
         .default([]),
-      issueImages: figureList(image),
       decisions: z.string().optional(),
       diagrams: figureList(image),
       plans: figureList(image),

@@ -129,7 +129,7 @@ Every section, page and profile has a status, set in the editorial interface.
 
 ### Projects
 
-A project page has a few simple sections, each optional and hidden while empty: Big Idea, Issue Mapping (text, the ten-fold analysis with a weight and a note per layer, and drawings), Design Decisions, Diagrams, Plans, Sections, Other Images and Publication Links. In the editor these come first, after the title, subtitle and cover; project details (type, status, year, location, institution, team) and settings follow. Layers weighted high or medium in the analysis become the project's ten marks; without weights, the layers chosen under Settings are used.
+A project page has a few simple sections, each optional and hidden while empty: Big Idea, Issue Mapping (text, and the ten-fold analysis with a weight, a note and an optional image per layer), Design Decisions, Diagrams, Plans, Sections, Other Images and Publication Links. In the editor these come first, after the title, subtitle and cover; project details (type, status, year, location, institution, team) and settings follow. Layers weighted high or medium in the analysis become the project's ten marks; without weights, the layers chosen under Settings are used.
 
 ### Writing a page
 

@@ -586,14 +586,7 @@ collections:
               - { label: Medium, value: medium }
               - { label: Low, value: low }
           - { label: Findings and implications, name: note, widget: markdown, modes: [raw], required: false }
-      - label: Issue Mapping drawings
-        name: issueImages
-        widget: list
-        required: false
-        label_singular: image
-        summary: '{{fields.caption}}'
-        hint: Add as many as you like. Each image needs a short description and a credit to appear. Visitors can click an image to see it full size.
-        fields: *figure
+          - { label: Image (optional), name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: A map, diagram or photograph for this layer. It appears when its description and credit are filled in. }
 
       - { label: Design Decisions, name: decisions, widget: markdown, modes: [raw], required: false, hint: The main design decisions and why they were made. }
 
