@@ -117,17 +117,17 @@
         {
           "title": "Built and Realised Projects",
           "path": "/projects/built/",
-          "status": "published"
+          "status": "draft"
         },
         {
           "title": "Design Proposals",
           "path": "/projects/design-proposals/",
-          "status": "published"
+          "status": "draft"
         },
         {
           "title": "Research and Documentation Projects",
           "path": "/projects/research-and-documentation/",
-          "status": "published"
+          "status": "draft"
         },
         {
           "title": "Teaching and Studio Projects",
@@ -135,7 +135,7 @@
           "status": "published"
         },
         {
-          "title": "Comparative and Experimental Studies",
+          "title": "Competition Entry ",
           "path": "/projects/comparative-and-experimental/",
           "status": "published"
         },
