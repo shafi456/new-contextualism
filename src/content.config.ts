@@ -78,30 +78,94 @@ const projects = defineCollection({
   loader: md('projects'),
   schema: ({ image }) =>
     z.object({
+      // Header. Only the title is required; every section below is optional
+      // and is left out of the page while it is empty.
       title: z.string(),
-      status: z.enum(['completed', 'ongoing', 'conceptual']),
-      kind: z.string(),
+      subtitle: z.string().optional(),
+      status: z.enum(['completed', 'ongoing', 'conceptual']).default('conceptual'),
+      kind: z.string().default(''),
       year: z.number().int().optional(),
-      /** Year of the earliest published source documenting the project. */
-      documented: z.number().int(),
-      location: z.string(),
+      /** Year of the earliest published account of the project. */
+      documented: z.number().int().optional(),
+      location: z.string().default(''),
+      studio: z.string().optional(),
+      institution: z.string().optional(),
       team: z
         .array(z.object({ name: z.string(), role: z.string().optional() }))
         .default([]),
-      summary: z.string(),
+      /** One or two sentences for project cards and lists. */
+      summary: z.string().default(''),
+      /** The layers marked on the project (the ten marks), when the matrix gives no weights. */
       layers: z.array(z.string()).default([]),
+      intro: z
+        .object({ abstract: z.string().optional(), bigIdea: z.string().optional(), statement: z.string().optional() })
+        .default({}),
+      site: z
+        .object({
+          description: z.string().optional(),
+          images: figureList(image),
+          issues: z.array(z.string()).default([]),
+          questions: z.array(z.string()).default([]),
+        })
+        .default({ images: [], issues: [], questions: [] }),
+      read: z
+        .object({
+          notes: z.string().optional(),
+          matrix: z
+            .array(
+              z.object({
+                layer: z.string(),
+                findings: z.string().optional(),
+                issue: z.string().optional(),
+                weight: z.enum(['high', 'medium', 'low']).nullish(),
+                implication: z.string().optional(),
+              }),
+            )
+            .default([]),
+          issueMap: optionalFigure(image),
+          analysis: figureList(image),
+          precedents: z.array(z.object({ title: z.string(), lesson: z.string().optional() })).default([]),
+        })
+        .default({ matrix: [], analysis: [], precedents: [] }),
+      plan: z
+        .object({
+          strategies: z
+            .array(z.object({ title: z.string(), text: z.string().optional(), layers: z.array(z.string()).default([]) }))
+            .default([]),
+          programme: z.string().optional(),
+          concept: z.string().optional(),
+          conceptImages: figureList(image),
+          masterplan: figureList(image),
+        })
+        .default({ strategies: [], conceptImages: [], masterplan: [] }),
+      process: z
+        .object({
+          notes: z.string().optional(),
+          formGeneration: figureList(image),
+          decisions: z
+            .array(z.object({ decision: z.string(), reason: z.string().optional(), layers: z.array(z.string()).default([]) }))
+            .default([]),
+          drawings: figureList(image),
+          views: figureList(image),
+          materials: z.string().optional(),
+        })
+        .default({ formGeneration: [], decisions: [], drawings: [], views: [] }),
+      outcomes: z
+        .object({
+          notes: z.string().optional(),
+          place: z.string().optional(),
+          sustainability: z.string().optional(),
+          engagement: z.string().optional(),
+          impact: z.string().optional(),
+          recognition: z.array(z.string()).default([]),
+          reflection: z.string().optional(),
+        })
+        .default({ recognition: [] }),
+      documents: z.array(z.object({ label: z.string(), file: z.string() })).default([]),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       layersBasis: z.enum(['reported', 'editorial']).default('reported'),
       layersNote: z.string().optional(),
-      context: z.string().optional(),
-      questions: z.array(z.string()).default([]),
-      historical: z.string().optional(),
-      social: z.string().optional(),
-      cultural: z.string().optional(),
-      ecological: z.string().optional(),
-      process: z.string().optional(),
-      response: z.string().optional(),
-      outcomes: z.string().optional(),
-      sources: z.array(z.string()).min(1, 'A project must cite at least one source.'),
+      sources: z.array(z.string()).default([]),
       /**
        * Editorial classification used by the Projects section: design
        * proposals (architectural, urban, heritage and landscape), research and

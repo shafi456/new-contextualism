@@ -127,6 +127,10 @@ Every section, page and profile has a status, set in the editorial interface.
 - Everyone with write access to the repository can publish. Roles with different rights (administrator, editor-in-chief, section editor, contributor) are not available with GitHub Pages and a personal repository; they need a GitHub organisation with protected branches, or a different content system.
 - There is no private online preview of drafts; preview is local (`npm run dev:drafts`).
 
+### Projects
+
+A project page follows the New Contextualist sequence, and every section is optional; an empty section is not shown. In the editor each section is a collapsible group: header (title, subtitle, type, year, location, studio, institution, team, cover), Abstract and Big Idea, Site and Context (description, maps and photographs, key issues, research questions), READ (reading notes, the ten-fold matrix with findings, issue, weight and design implication per layer, issue mapping, analysis drawings, precedents), PLAN (strategies with the layers they answer, programme, concept, master plan), PROCESS (design development, form-generation steps, design decisions, plans and sections, views, materials), Outcomes and Reflection (the three aims, impact, recognition, reflection), documents (PDFs, stored in public/uploads/documents) and links. Layers weighted high or medium in the matrix become the project's ten marks; without weights, the layers chosen under Layers marked are used.
+
 ### Writing a page
 
 Citations are kept in the texts as [@key] but are not shown while **Show citations and sources** is off in Site settings (the default since December 2026): citations, source lists and source labels are hidden everywhere except the Research and Publications archive. Turning it on brings them back. Page texts are written in the style of the Philosophy section: plain statements under ## headings, without editorial notes.

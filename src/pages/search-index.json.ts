@@ -67,8 +67,29 @@ export const GET: APIRoute = async () => {
       u: to.project(p.id),
       k: STATUS_LABELS[d.status],
       s: d.summary,
-      b: clip(stripMarkdown([d.context, d.historical, d.social, d.cultural, d.ecological, d.process, d.response, d.outcomes].filter(Boolean).join(' '))),
-      x: [d.location, d.kind, ...d.team.map((t) => t.name)].join(' '),
+      b: clip(
+        stripMarkdown(
+          [
+            d.subtitle,
+            d.intro.abstract,
+            d.intro.statement,
+            d.intro.bigIdea,
+            d.site.description,
+            ...d.site.issues,
+            d.read.notes,
+            ...d.read.matrix.flatMap((r) => [r.findings, r.issue, r.implication]),
+            ...d.plan.strategies.flatMap((x) => [x.title, x.text]),
+            d.plan.concept,
+            d.process.notes,
+            ...d.process.decisions.flatMap((x) => [x.decision, x.reason]),
+            d.outcomes.notes,
+            d.outcomes.reflection,
+          ]
+            .filter(Boolean)
+            .join(' '),
+        ),
+      ),
+      x: [d.location, d.kind, d.studio ?? '', d.institution ?? '', ...d.team.map((t) => t.name)].join(' '),
     });
   }
 

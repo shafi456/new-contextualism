@@ -27,7 +27,7 @@ const count = <T extends string>(values: T[]) => {
 const categories = Object.entries(CATEGORY_LABELS)
   .map(([key, label]) => ({ key, label, n: projects.filter((p) => (p.data.categories as string[]).includes(key)).length }))
   .filter((c) => c.n > 0);
-const countries = [...count(projects.map(country))].sort((a, b) => a[0].localeCompare(b[0]));
+const countries = [...count(projects.map(country).filter(Boolean))].sort((a, b) => a[0].localeCompare(b[0]));
 const layers = reg.dimensions
   .map((d) => ({ d, n: projects.filter((p) => p.data.layers.includes(d.id)).length }))
   .filter((x) => x.n > 0);
@@ -35,7 +35,7 @@ const statuses = (['completed', 'ongoing', 'conceptual'] as const)
   .map((s) => ({ s, n: projects.filter((p) => p.data.status === s).length }))
   .filter((x) => x.n > 0);
 const attr = (list: string[]) => list.map((s) => s.toLowerCase()).join('|');
-const when = (p: Project) => (p.data.year ? String(p.data.year) : `Documented ${p.data.documented}`);
+const when = (p: Project) => (p.data.year ? String(p.data.year) : p.data.documented ? `Documented ${p.data.documented}` : '');
 ---
 
 <div class="pbrowser" data-pbrowser>
@@ -102,7 +102,7 @@ const when = (p: Project) => (p.data.year ? String(p.data.year) : `Documented ${
                 {p.data.title}
               </a>
               <p class="plist__meta">
-                {p.data.kind} · {p.data.location} · {when(p)}
+                {[p.data.kind, p.data.location, when(p)].filter(Boolean).join(' · ')}
               </p>
               <p class="plist__summary">{p.data.summary}</p>
             </div>

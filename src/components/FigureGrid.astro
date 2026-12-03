@@ -1,0 +1,84 @@
+---
+/**
+ * A grid of project images (analysis drawings, plans and sections, views,
+ * form-generation steps), each with its caption and credit. An image opens
+ * full size when clicked. With `numbered`, captions are read as the steps of
+ * a sequence, as in form generation.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Figure {
+  src: ImageMetadata;
+  alt: string;
+  credit: string;
+  caption?: string;
+}
+
+interface Props {
+  figures: Figure[];
+  numbered?: boolean;
+  /** Wide images, two to a row, rather than three. */
+  wide?: boolean;
+}
+
+const { figures, numbered = false, wide = false } = Astro.props;
+const full = await Promise.all(figures.map(async (f) => (await getImage({ src: f.src, width: 2000 })).src));
+---
+
+{
+  figures.length > 0 && (
+    <ol class:list={['figs', { 'figs--wide': wide || figures.length === 1, 'figs--numbered': numbered }]} role="list">
+      {figures.map((f, i) => (
+        <li>
+          <figure>
+            <a href={full[i]} target="_blank" rel="noopener" aria-label={`Open “${f.alt}” full size`}>
+              <Image src={f.src} alt={f.alt} widths={[480, 960, 1440]} sizes={wide || figures.length === 1 ? '(min-width: 1080px) 50vw, 100vw' : '(min-width: 1080px) 30vw, (min-width: 640px) 45vw, 100vw'} />
+            </a>
+            <figcaption>
+              {numbered && <span class="figs__step label">Step {i + 1}</span>}
+              {f.caption && <span class="figs__caption">{f.caption}</span>}
+              <span class="figs__credit small muted">{f.credit}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .figs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1.75rem var(--col-gap);
+    margin: 1.5rem 0 0;
+  }
+
+  .figs--wide {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .figs a {
+    display: block;
+    border: 1px solid var(--rule);
+  }
+
+  .figs a:hover {
+    border-color: var(--ink);
+  }
+
+  .figs img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .figs figcaption {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+</style>

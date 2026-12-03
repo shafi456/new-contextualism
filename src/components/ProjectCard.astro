@@ -19,7 +19,7 @@ const { project, dimensions, ratio = '4 / 3', headingLevel = 3, class: className
 const d = project.data;
 const media = projectMedia(project);
 const href = url(`/projects/${project.id}/`);
-const when = d.year ? String(d.year) : `Documented ${d.documented}`;
+const when = d.year ? String(d.year) : d.documented ? `Documented ${d.documented}` : '';
 const H = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
@@ -42,7 +42,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
       >
     </p>
     <H class="project-card__title"><a href={href}>{d.title}</a></H>
-    <p class="project-card__where">{d.location} · <span class="num">{when}</span></p>
+    {(d.location || when) && <p class="project-card__where">{[d.location, when].filter(Boolean).join(' · ')}</p>}
     <p class="project-card__summary">{d.summary}</p>
     {d.layers.length > 0 && <LayerSignature dimensions={dimensions} active={d.layers} basis={d.layersBasis} />}
   </div>

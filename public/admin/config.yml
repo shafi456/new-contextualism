@@ -561,28 +561,223 @@ collections:
       - { label: Ongoing research, field: status, pattern: ongoing }
       - { label: Conceptual proposals, field: status, pattern: conceptual }
     fields:
+      # 1. Header
       - { label: Title, name: title, widget: string }
+      - { label: Subtitle, name: subtitle, widget: string, required: false, hint: 'One line saying what the project does, e.g. “Reviving a neglected canal as a civic spine for Kallyanpur”.' }
       - label: Status
         name: status
         widget: select
+        default: conceptual
         options:
           - { label: Completed project (built or realised), value: completed }
           - { label: Ongoing research, value: ongoing }
           - { label: Conceptual proposal (unbuilt), value: conceptual }
-      - { label: Type, name: kind, widget: string, hint: 'e.g. Undergraduate thesis, Competition entry' }
+      - { label: Type, name: kind, widget: string, required: false, hint: 'e.g. Undergraduate thesis, Studio project, Competition entry' }
       - { label: Year, name: year, widget: number, value_type: int, required: false }
-      - { label: Year first documented, name: documented, widget: number, value_type: int }
-      - { label: Location, name: location, widget: string }
-      - label: Team
+      - { label: Location, name: location, widget: string, required: false, hint: 'Place, city, country, e.g. Kallyanpur, Dhaka, Bangladesh' }
+      - { label: Studio or course, name: studio, widget: string, required: false }
+      - { label: Institution, name: institution, widget: string, required: false }
+      - label: Team (designers, supervisors, mentors)
         name: team
         widget: list
         required: false
-        summary: '{{fields.name}}'
+        summary: '{{fields.name}} · {{fields.role}}'
         fields:
           - { label: Name, name: name, widget: string }
-          - { label: Role, name: role, widget: string, required: false }
-      - { label: Summary (cards), name: summary, widget: text }
-      - label: Classification (editorial)
+          - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Designer, Supervisor' }
+      - { label: Short summary (for project cards and lists), name: summary, widget: text, required: false }
+      - { label: Cover image, name: cover, widget: object, required: false, collapsed: true, fields: *figure }
+
+      # 2. Abstract and Big Idea
+      - label: 'Abstract and Big Idea'
+        name: intro
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Abstract, name: abstract, widget: markdown, modes: [raw], required: false, hint: About 150–250 words. }
+          - { label: Big idea statement (one sentence, shown large), name: statement, widget: string, required: false }
+          - { label: Big idea, name: bigIdea, widget: markdown, modes: [raw], required: false, hint: The central proposition in two to four sentences. }
+
+      # 3. Site and Context
+      - label: 'Site and Context'
+        name: site
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Site description, name: description, widget: markdown, modes: [raw], required: false }
+          - label: Location maps and site photographs
+            name: images
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: Each image needs a description (alt text) and a credit to appear. Click an image on the site to see it full size.
+            fields: *figure
+          - { label: Key issues, name: issues, widget: list, required: false, hint: One issue or opportunity per item. }
+          - { label: Research questions and objectives, name: questions, widget: list, required: false }
+
+      # 4. READ
+      - label: 'READ: Contextual Analysis (ten-fold matrix)'
+        name: read
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Reading of the site (text), name: notes, widget: markdown, modes: [raw], required: false }
+          - label: Ten-fold matrix
+            name: matrix
+            widget: list
+            required: false
+            label_singular: layer
+            summary: '{{fields.layer}} · {{fields.weight}}'
+            hint: One row per layer studied. Layers weighted High or Medium are marked on the project (the ten marks).
+            fields:
+              - { <<: *dimensions, label: Layer, name: layer, multiple: false, required: true }
+              - { label: Findings, name: findings, widget: markdown, modes: [raw], required: false, hint: What the reading of this layer found on the site. }
+              - { label: Issue or opportunity, name: issue, widget: markdown, modes: [raw], required: false }
+              - label: Weight
+                name: weight
+                widget: select
+                required: false
+                options:
+                  - { label: High, value: high }
+                  - { label: Medium, value: medium }
+                  - { label: Low, value: low }
+              - { label: Design implication, name: implication, widget: markdown, modes: [raw], required: false, hint: What the design must therefore do. }
+          - { label: Issue mapping (drawing), name: issueMap, widget: object, required: false, collapsed: true, fields: *figure, hint: A drawing showing where the issues and layers overlap on the site. }
+          - label: Analysis drawings
+            name: analysis
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: Each image needs a description (alt text) and a credit to appear. Click an image on the site to see it full size.
+            fields: *figure
+          - label: Case studies and precedents
+            name: precedents
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Project studied, name: title, widget: string }
+              - { label: What was learned, name: lesson, widget: markdown, modes: [raw], required: false }
+
+      # 5. PLAN
+      - label: 'PLAN: Strategy'
+        name: plan
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - label: Design strategies
+            name: strategies
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Strategy, name: title, widget: string }
+              - { label: Explanation, name: text, widget: markdown, modes: [raw], required: false }
+              - { <<: *dimensions, label: 'Layers it answers', name: layers, required: false }
+          - { label: Programme, name: programme, widget: markdown, modes: [raw], required: false, hint: Spaces, areas and users. }
+          - { label: Concept, name: concept, widget: markdown, modes: [raw], required: false }
+          - label: Concept diagrams and sketches
+            name: conceptImages
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: Each image needs a description (alt text) and a credit to appear. Click an image on the site to see it full size.
+            fields: *figure
+          - label: Master plan and zoning
+            name: masterplan
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: Each image needs a description (alt text) and a credit to appear. Click an image on the site to see it full size.
+            fields: *figure
+
+      # 6. PROCESS
+      - label: 'PROCESS: Design Development'
+        name: process
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Design development (text), name: notes, widget: markdown, modes: [raw], required: false }
+          - label: Form generation (in order)
+            name: formGeneration
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: One image per step, in order; write the step in the caption. Each needs a description (alt text) and a credit.
+            fields: *figure
+          - label: Design decisions
+            name: decisions
+            widget: list
+            required: false
+            summary: '{{fields.decision}}'
+            fields:
+              - { label: Decision, name: decision, widget: string }
+              - { label: Reason, name: reason, widget: markdown, modes: [raw], required: false }
+              - { <<: *dimensions, label: 'Layers it responds to', name: layers, required: false }
+          - label: Plans, sections and elevations
+            name: drawings
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: Each image needs a description (alt text) and a credit to appear. Click an image on the site to see it full size.
+            fields: *figure
+          - label: Views, renders and models
+            name: views
+            widget: list
+            required: false
+            label_singular: image
+            summary: '{{fields.caption}}'
+            hint: Each image needs a description (alt text) and a credit to appear. Click an image on the site to see it full size.
+            fields: *figure
+          - { label: Materials, climate and technology, name: materials, widget: markdown, modes: [raw], required: false }
+
+      # 7. Outcomes
+      - label: 'Outcomes and Reflection'
+        name: outcomes
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Outcomes (text), name: notes, widget: markdown, modes: [raw], required: false }
+          - { label: Sense of place and identity, name: place, widget: markdown, modes: [raw], required: false }
+          - { label: Sustainability, name: sustainability, widget: markdown, modes: [raw], required: false }
+          - { label: Social engagement, name: engagement, widget: markdown, modes: [raw], required: false }
+          - { label: Impact, name: impact, widget: markdown, modes: [raw], required: false }
+          - { label: Recognition (awards, exhibitions, publications), name: recognition, widget: list, required: false }
+          - { label: Reflection, name: reflection, widget: markdown, modes: [raw], required: false }
+
+      # 8. Documents, links and further images
+      - label: Documents (thesis report, boards)
+        name: documents
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { label: Label, name: label, widget: string, hint: 'e.g. Thesis report (PDF)' }
+          - { label: File, name: file, widget: file, media_folder: /public/uploads/documents, public_folder: /uploads/documents, hint: 'PDF, up to about 25 MB.' }
+      - label: Links (where the project was published)
+        name: links
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: Address, name: url, widget: string, hint: 'In full, starting with https://' }
+      - { label: Further images, name: gallery, widget: list, required: false, fields: *figure }
+
+      # Listing and settings
+      - label: Classification
         name: categories
         widget: select
         multiple: true
@@ -594,12 +789,12 @@ collections:
           - { label: Research and documentation, value: research }
           - { label: Teaching and studio, value: teaching }
           - { label: Comparative and experimental, value: comparative }
+      - { <<: *dimensions, label: 'Layers marked (used only when the matrix has no weights)', name: layers }
       - label: Places on the project map
         name: places
         widget: list
         required: false
         summary: '{{fields.name}}'
-        hint: Give a place only as precisely as the sources allow.
         fields:
           - { label: Name, name: name, widget: string }
           - { label: Latitude, name: lat, widget: number, value_type: float }
@@ -615,34 +810,16 @@ collections:
               - { label: Region (approximate), value: region }
           - { label: Shared marker (e.g. the city), name: area, widget: string, required: false }
           - { label: Note, name: note, widget: string, required: false }
-      - { <<: *dimensions, label: Layers emphasised, name: layers }
-      - label: Basis of the emphasis
-        name: layersBasis
-        widget: select
-        default: reported
-        options:
-          - { label: Reported in the sources, value: reported }
-          - { label: Editorial reading, value: editorial }
-      - { label: Note on emphasis, name: layersNote, widget: text, required: false }
-      - { label: Context and background, name: context, widget: markdown, required: false }
-      - { label: Research questions, name: questions, widget: list, required: false }
-      - { label: Historical conditions, name: historical, widget: markdown, required: false }
-      - { label: Social conditions, name: social, widget: markdown, required: false }
-      - { label: Cultural conditions, name: cultural, widget: markdown, required: false }
-      - { label: Ecological conditions, name: ecological, widget: markdown, required: false }
-      - { label: Analytical process, name: process, widget: markdown, required: false }
-      - { label: Design response, name: response, widget: markdown, required: false }
-      - { label: Outcomes and critical reflections, name: outcomes, widget: markdown, required: false }
-      - *sources
-      - label: Abstract plate (used until permitted images are added)
+      - label: Drawing shown until a cover image is added
         name: plate
         widget: select
         default: fabric
+        required: false
         options: [river, canal, fabric, megablock, waterfront, hilltop, village, strata, studio]
-      - { label: Cover image (with permission), name: cover, widget: object, required: false, fields: *figure }
-      - { label: Further images (with permission), name: gallery, widget: list, required: false, fields: *figure }
       - { label: Featured (home page and Featured Projects), name: featured, widget: boolean, default: false, required: false }
-      - { label: Order, name: order, widget: number, value_type: int, default: 100 }
+      - { label: Order, name: order, widget: number, value_type: int, default: 100, required: false }
+      - { label: Year first documented, name: documented, widget: number, value_type: int, required: false }
+      - { <<: *sources, required: false }
       - *draft
       - *archived
 
