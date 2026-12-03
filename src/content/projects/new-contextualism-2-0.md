@@ -29,11 +29,10 @@ plate: strata
 order: 8
 provenance: editorial-summary
 approval: pending
-site:
-  description: The founder describes New Contextualism 2.0 as the outcome of ongoing work at BRAC University, reflecting a heightened urgency about global environmental challenges and a more explicit integration of contemporary sustainability frameworks [@reza-2025-deltaic-bangladesh]. A workshop on New Contextualism 2.0 was announced for February 2024 [@contextbd-2024-workshop-listing].
-  questions:
-    - How do mangroves dissipate wave energy?
-    - How do termite mounds achieve passive cooling?
-read:
-  notes: "The 2025 essay names four areas of emphasis: nature-inspired design (biomimicry), learning from the strategies of local ecosystems and organisms; deep sustainability integration across the design lifecycle, beyond superficial ‘greenwashing’; alignment with the UN Sustainable Development Goals, mapping design intentions and outcomes against them; and proactive resilience, anticipating climate impacts such as sea-level rise and increased storm intensity [@reza-2025-deltaic-bangladesh; @united-nations-2015-agenda-2030]."
+bigIdea: |-
+  The founder describes New Contextualism 2.0 as the outcome of ongoing work at BRAC University, reflecting a heightened urgency about global environmental challenges and a more explicit integration of contemporary sustainability frameworks [@reza-2025-deltaic-bangladesh]. A workshop on New Contextualism 2.0 was announced for February 2024 [@contextbd-2024-workshop-listing].
+
+  - How do mangroves dissipate wave energy?
+  - How do termite mounds achieve passive cooling?
+issueText: "The 2025 essay names four areas of emphasis: nature-inspired design (biomimicry), learning from the strategies of local ecosystems and organisms; deep sustainability integration across the design lifecycle, beyond superficial ‘greenwashing’; alignment with the UN Sustainable Development Goals, mapping design intentions and outcomes against them; and proactive resilience, anticipating climate impacts such as sea-level rise and increased storm intensity [@reza-2025-deltaic-bangladesh; @united-nations-2015-agenda-2030]."
 ---

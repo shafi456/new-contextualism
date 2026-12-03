@@ -31,17 +31,14 @@ featured: true
 order: 1
 provenance: editorial-summary
 approval: pending
-site:
-  description: Panatirtha is a spiritual pilgrimage site in Sunamganj, Bangladesh, where Advaita Acharya’s temple stands. Traditionally visited only once a year for ritual bathing, the site risked slipping into obscurity [@reza-nitu-2025-people-place-justice].
-read:
-  notes: The essay presents the thesis as a project in which ‘context was not decorative but rather was the design generator’ [@reza-nitu-2025-people-place-justice]. The routes traced in the historical and spatial reading became the skeleton of new circulation networks, so that the space would be grounded in familiar movement rather than feeling alien [@reza-nitu-2025-people-place-justice].
-  matrix:
-    - layer: historical
-      findings: Historical and spatial readings traced community paths across paddy fields and mapped memory routes connecting temple and settlement [@reza-nitu-2025-people-place-justice].
-    - layer: social
-      findings: Social and cultural readings revealed how pilgrimage and tourism could sustain the economy of the permanent community; design interventions therefore sought to strengthen both local livelihood and artistic vitality [@reza-nitu-2025-people-place-justice].
-    - layer: cultural
-      findings: Spiritual and cultural concepts, especially Advaita, or non-dualism, shaped the spatial form [@reza-nitu-2025-people-place-justice].
-process:
-  notes: The design proposes memory lanes, public spaces, green buffers and cultural nodes that transform the river edge into a civic landscape. Courts for culture and for ritual are interwoven rather than divided, open to all identities, and year-round cultural festivals, community hubs and local markets are proposed to activate the spiritual complex [@reza-nitu-2025-people-place-justice].
+bigIdea: Panatirtha is a spiritual pilgrimage site in Sunamganj, Bangladesh, where Advaita Acharya’s temple stands. Traditionally visited only once a year for ritual bathing, the site risked slipping into obscurity [@reza-nitu-2025-people-place-justice].
+issueText: The essay presents the thesis as a project in which ‘context was not decorative but rather was the design generator’ [@reza-nitu-2025-people-place-justice]. The routes traced in the historical and spatial reading became the skeleton of new circulation networks, so that the space would be grounded in familiar movement rather than feeling alien [@reza-nitu-2025-people-place-justice].
+matrix:
+  - layer: historical
+    note: Historical and spatial readings traced community paths across paddy fields and mapped memory routes connecting temple and settlement [@reza-nitu-2025-people-place-justice].
+  - layer: social
+    note: Social and cultural readings revealed how pilgrimage and tourism could sustain the economy of the permanent community; design interventions therefore sought to strengthen both local livelihood and artistic vitality [@reza-nitu-2025-people-place-justice].
+  - layer: cultural
+    note: Spiritual and cultural concepts, especially Advaita, or non-dualism, shaped the spatial form [@reza-nitu-2025-people-place-justice].
+decisions: The design proposes memory lanes, public spaces, green buffers and cultural nodes that transform the river edge into a civic landscape. Courts for culture and for ritual are interwoven rather than divided, open to all identities, and year-round cultural festivals, community hubs and local markets are proposed to activate the spiritual complex [@reza-nitu-2025-people-place-justice].
 ---

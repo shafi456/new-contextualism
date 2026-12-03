@@ -30,14 +30,12 @@ sources:
   - reza-2025-deltaic-bangladesh
 plate: village
 order: 7
-site:
-  description: The project concerns a traditional rural settlement in Chapainawabganj celebrated for its vibrant Alpana art [@reza-2025-deltaic-bangladesh].
-read:
-  matrix:
-    - layer: cultural
-      findings: The settlement’s tradition of Alpana art is the starting point for the proposal, which treats cultural expression as the basis of rural revitalisation [@reza-2025-deltaic-bangladesh].
-process:
-  notes: The project envisions the settlement as a sustainable, community-managed tourism destination, empowering local artisans and integrating heritage-based economic development. The proposal aims to manage tourism’s impact on the existing settlement fabric so that it benefits the community [@reza-2025-deltaic-bangladesh].
-outcomes:
-  notes: The founder’s essay describes the project as offering ‘a model for rural revitalisation rooted in cultural expression and ecological sensitivity’ \[@reza-2025-deltaic-bangladesh].
+bigIdea: The project concerns a traditional rural settlement in Chapainawabganj celebrated for its vibrant Alpana art [@reza-2025-deltaic-bangladesh].
+matrix:
+  - layer: cultural
+    note: The settlement’s tradition of Alpana art is the starting point for the proposal, which treats cultural expression as the basis of rural revitalisation [@reza-2025-deltaic-bangladesh].
+decisions: |-
+  The project envisions the settlement as a sustainable, community-managed tourism destination, empowering local artisans and integrating heritage-based economic development. The proposal aims to manage tourism’s impact on the existing settlement fabric so that it benefits the community [@reza-2025-deltaic-bangladesh].
+
+  The founder’s essay describes the project as offering ‘a model for rural revitalisation rooted in cultural expression and ecological sensitivity’ \[@reza-2025-deltaic-bangladesh].
 ---

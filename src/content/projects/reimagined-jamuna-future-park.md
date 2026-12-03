@@ -32,8 +32,6 @@ plate: megablock
 order: 5
 provenance: editorial-summary
 approval: pending
-site:
-  description: The thesis reimagines Jamuna Future Park beyond its role as a commercial complex [@reza-nitu-2025-people-place-justice].
-process:
-  notes: It proposes transforming the complex into a civic hub that integrates public life, culture and community engagement. By opening its vast spaces to pedestrian networks, green corridors and social programmes, the design envisions the mall as an inclusive urban platform [@reza-nitu-2025-people-place-justice].
+bigIdea: The thesis reimagines Jamuna Future Park beyond its role as a commercial complex [@reza-nitu-2025-people-place-justice].
+decisions: It proposes transforming the complex into a civic hub that integrates public life, culture and community engagement. By opening its vast spaces to pedestrian networks, green corridors and social programmes, the design envisions the mall as an inclusive urban platform [@reza-nitu-2025-people-place-justice].
 ---

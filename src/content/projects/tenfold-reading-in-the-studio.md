@@ -36,10 +36,7 @@ plate: studio
 order: 9
 provenance: editorial-summary
 approval: pending
-site:
-  description: The founder describes encouraging students in his design studios to undertake ‘a tenfold overlapping study of the broader context’ [@reza-2023-new-contextualism-path]. His 2025 biography refers to numerous undergraduate thesis studios on the philosophy at BRAC University [@reza-nitu-2025-people-place-justice].
-read:
-  notes: Students analyse the social, economic, political, historical, ecological, scientific, geographical, cultural, urban and architectural facets of a site. Understanding these trends is said to allow a projection of future aspirations that often differs from general perceptions [@reza-2023-new-contextualism-path].
-outcomes:
-  notes: Several of the undergraduate theses discussed in the founder’s essays are documented on this platform [@reza-nitu-2025-people-place-justice; @reza-2025-deltaic-bangladesh].
+bigIdea: The founder describes encouraging students in his design studios to undertake ‘a tenfold overlapping study of the broader context’ [@reza-2023-new-contextualism-path]. His 2025 biography refers to numerous undergraduate thesis studios on the philosophy at BRAC University [@reza-nitu-2025-people-place-justice].
+issueText: Students analyse the social, economic, political, historical, ecological, scientific, geographical, cultural, urban and architectural facets of a site. Understanding these trends is said to allow a projection of future aspirations that often differs from general perceptions [@reza-2023-new-contextualism-path].
+decisions: Several of the undergraduate theses discussed in the founder’s essays are documented on this platform [@reza-nitu-2025-people-place-justice; @reza-2025-deltaic-bangladesh].
 ---

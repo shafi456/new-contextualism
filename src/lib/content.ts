@@ -62,7 +62,7 @@ async function load(): Promise<Registry> {
   // A project's marked layers (its ten marks) are those weighted high or medium
   // in its matrix; without weights, those chosen for it in the editor.
   for (const p of projects) {
-    const weighted = p.data.read.matrix.filter((r) => r.weight === 'high' || r.weight === 'medium').map((r) => r.layer);
+    const weighted = p.data.matrix.filter((r) => r.weight === 'high' || r.weight === 'medium').map((r) => r.layer);
     if (weighted.length) p.data.layers = [...new Set(weighted)];
   }
   projects.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
@@ -115,8 +115,7 @@ function validate(reg: Registry) {
   validateStructure(reg, errors);
   for (const p of reg.projects) {
     p.data.layers.forEach((l) => dim(l, `projects/${p.id}`));
-    p.data.read.matrix.forEach((r) => dim(r.layer, `projects/${p.id} matrix`));
-    [...p.data.plan.strategies, ...p.data.process.decisions].forEach((x) => x.layers.forEach((l) => dim(l, `projects/${p.id}`)));
+    p.data.matrix.forEach((r) => dim(r.layer, `projects/${p.id} matrix`));
     p.data.sources.forEach((k) => src(k, `projects/${p.id}`));
   }
   for (const p of reg.publications) {

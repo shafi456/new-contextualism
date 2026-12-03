@@ -32,14 +32,11 @@ featured: true
 order: 3
 provenance: editorial-summary
 approval: pending
-site:
-  description: Chawk Bazar is a centuries-old marketplace in Old Dhaka, described in the founder’s account as pulsating with informal commerce, dense habitation and irreplaceable heritage structures [@reza-2025-deltaic-bangladesh]. The proposal is described as a thesis project in the caption of the 2025 essay and as a student design studio project in its text; a 2023 caption attributes it to BRAC University students [@reza-2023-new-contextualism-path; @reza-2025-deltaic-bangladesh].
-read:
-  matrix:
-    - layer: historical
-      findings: The proposal addresses the market’s heritage structures and the memories attached to it, reimagining it as a layered spatial narrative that merges memory, commerce and community [@reza-2025-deltaic-bangladesh].
-    - layer: social
-      findings: The design draws on the area’s social, cultural and economic significance [@reza-2025-deltaic-bangladesh].
-process:
-  notes: Applying New Contextualist principles led to strategies focused on phased interventions, integrating livelihoods, adaptive reuse of historic buildings and contextually sensitive materials and forms. The aim is to enhance functionality and safety while preserving ‘the unique, vibrant chaos that defines its identity’ [@reza-2025-deltaic-bangladesh].
+bigIdea: Chawk Bazar is a centuries-old marketplace in Old Dhaka, described in the founder’s account as pulsating with informal commerce, dense habitation and irreplaceable heritage structures [@reza-2025-deltaic-bangladesh]. The proposal is described as a thesis project in the caption of the 2025 essay and as a student design studio project in its text; a 2023 caption attributes it to BRAC University students [@reza-2023-new-contextualism-path; @reza-2025-deltaic-bangladesh].
+matrix:
+  - layer: historical
+    note: The proposal addresses the market’s heritage structures and the memories attached to it, reimagining it as a layered spatial narrative that merges memory, commerce and community [@reza-2025-deltaic-bangladesh].
+  - layer: social
+    note: The design draws on the area’s social, cultural and economic significance [@reza-2025-deltaic-bangladesh].
+decisions: Applying New Contextualist principles led to strategies focused on phased interventions, integrating livelihoods, adaptive reuse of historic buildings and contextually sensitive materials and forms. The aim is to enhance functionality and safety while preserving ‘the unique, vibrant chaos that defines its identity’ [@reza-2025-deltaic-bangladesh].
 ---

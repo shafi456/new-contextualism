@@ -97,71 +97,25 @@ const projects = defineCollection({
       summary: z.string().default(''),
       /** The layers marked on the project (the ten marks), when the matrix gives no weights. */
       layers: z.array(z.string()).default([]),
-      intro: z
-        .object({ abstract: z.string().optional(), bigIdea: z.string().optional(), statement: z.string().optional() })
-        .default({}),
-      site: z
-        .object({
-          description: z.string().optional(),
-          images: figureList(image),
-          issues: z.array(z.string()).default([]),
-          questions: z.array(z.string()).default([]),
-        })
-        .default({ images: [], issues: [], questions: [] }),
-      read: z
-        .object({
-          notes: z.string().optional(),
-          matrix: z
-            .array(
-              z.object({
-                layer: z.string(),
-                findings: z.string().optional(),
-                issue: z.string().optional(),
-                weight: z.enum(['high', 'medium', 'low']).nullish(),
-                implication: z.string().optional(),
-              }),
-            )
-            .default([]),
-          issueMap: optionalFigure(image),
-          analysis: figureList(image),
-          precedents: z.array(z.object({ title: z.string(), lesson: z.string().optional() })).default([]),
-        })
-        .default({ matrix: [], analysis: [], precedents: [] }),
-      plan: z
-        .object({
-          strategies: z
-            .array(z.object({ title: z.string(), text: z.string().optional(), layers: z.array(z.string()).default([]) }))
-            .default([]),
-          programme: z.string().optional(),
-          concept: z.string().optional(),
-          conceptImages: figureList(image),
-          masterplan: figureList(image),
-        })
-        .default({ strategies: [], conceptImages: [], masterplan: [] }),
-      process: z
-        .object({
-          notes: z.string().optional(),
-          formGeneration: figureList(image),
-          decisions: z
-            .array(z.object({ decision: z.string(), reason: z.string().optional(), layers: z.array(z.string()).default([]) }))
-            .default([]),
-          drawings: figureList(image),
-          views: figureList(image),
-          materials: z.string().optional(),
-        })
-        .default({ formGeneration: [], decisions: [], drawings: [], views: [] }),
-      outcomes: z
-        .object({
-          notes: z.string().optional(),
-          place: z.string().optional(),
-          sustainability: z.string().optional(),
-          engagement: z.string().optional(),
-          impact: z.string().optional(),
-          recognition: z.array(z.string()).default([]),
-          reflection: z.string().optional(),
-        })
-        .default({ recognition: [] }),
-      documents: z.array(z.object({ label: z.string(), file: z.string() })).default([]),
+      /** The central idea of the project. */
+      bigIdea: z.string().optional(),
+      /** Issue mapping: the ten-fold reading of the site. */
+      issueText: z.string().optional(),
+      matrix: z
+        .array(
+          z.object({
+            layer: z.string(),
+            weight: z.enum(['high', 'medium', 'low']).nullish(),
+            note: z.string().optional(),
+          }),
+        )
+        .default([]),
+      issueImages: figureList(image),
+      decisions: z.string().optional(),
+      diagrams: figureList(image),
+      plans: figureList(image),
+      sections: figureList(image),
+      /** Where the project was published. */
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       layersBasis: z.enum(['reported', 'editorial']).default('reported'),
       layersNote: z.string().optional(),

@@ -28,27 +28,19 @@ const cite = citations(reg, `projects/${project.id}`);
 const media = projectMedia(project);
 
 const md = (t?: string) => cite.md(t);
-const { intro, site, read, plan, process, outcomes } = d;
+/** The ten marks, worked out when the projects are loaded (src/lib/content.ts). */
+const marked = d.layers;
 const layerName = (id: string) => reg.dimension.get(id)?.data.name ?? id;
 const WEIGHT = { high: 'High', medium: 'Medium', low: 'Low' } as const;
 /** The matrix in the order of the ten layers. */
-const matrix = [...read.matrix].sort((a, b) => LAYER_ORDER.indexOf(a.layer as never) - LAYER_ORDER.indexOf(b.layer as never));
-/** The ten marks, worked out when the projects are loaded (src/lib/content.ts). */
-const marked = d.layers;
-const aims = [
-  { title: 'Sense of place and identity', html: md(outcomes.place) },
-  { title: 'Sustainability', html: md(outcomes.sustainability) },
-  { title: 'Social engagement', html: md(outcomes.engagement) },
-].filter((a) => a.html);
-const has = {
-  abstract: !!intro.abstract,
-  idea: !!(intro.bigIdea || intro.statement),
-  site: !!(site.description || site.images.length || site.issues.length || site.questions.length),
-  read: !!(read.notes || matrix.length || read.issueMap || read.analysis.length || read.precedents.length),
-  plan: !!(plan.strategies.length || plan.programme || plan.concept || plan.conceptImages.length || plan.masterplan.length),
-  process: !!(process.notes || process.formGeneration.length || process.decisions.length || process.drawings.length || process.views.length || process.materials),
-  outcomes: !!(outcomes.notes || aims.length || outcomes.impact || outcomes.recognition.length || outcomes.reflection),
-};
+const matrix = [...d.matrix].sort((a, b) => LAYER_ORDER.indexOf(a.layer as never) - LAYER_ORDER.indexOf(b.layer as never));
+/** The image sections, in order. Each is shown only when it has images. */
+const imageSections = [
+  { id: 'diagrams', title: 'Diagrams', figures: d.diagrams, wide: false },
+  { id: 'plans', title: 'Plans', figures: d.plans, wide: true },
+  { id: 'sections', title: 'Sections', figures: d.sections, wide: true },
+  { id: 'gallery', title: 'Other Images', figures: d.gallery, wide: false },
+].filter((x) => x.figures.length);
 d.sources.forEach((k) => cite.add(k));
 
 const related = listed(reg.projects)
@@ -224,230 +216,56 @@ const jsonLd = {
 
       <div class="project__main">
         <Provenance kind={d.provenance} approval={d.approval} note="Compiled from the cited sources" />
-        {/* Each section, and each part of it, is shown only when it has content. */}
-        {has.abstract && (
-          <section class="psec" id="abstract" aria-labelledby="abstract-title">
-            <h2 class="psec__title" id="abstract-title">Abstract</h2>
-            <div class="prose psec__body" set:html={md(intro.abstract)} />
-          </section>
-        )}
-
-        {has.idea && (
+        {/* Each section is shown only when it has content. */}
+        {d.bigIdea && (
           <section class="psec" id="big-idea" aria-labelledby="idea-title">
             <h2 class="psec__title" id="idea-title">Big Idea</h2>
-            {intro.statement && <p class="psec__statement">{intro.statement}</p>}
-            {intro.bigIdea && <div class="prose psec__body" set:html={md(intro.bigIdea)} />}
+            <div class="prose psec__body" set:html={md(d.bigIdea)} />
           </section>
         )}
 
-        {has.site && (
-          <section class="psec" id="site" aria-labelledby="site-title">
-            <h2 class="psec__title" id="site-title">Site and Context</h2>
-            {site.description && <div class="prose psec__body" set:html={md(site.description)} />}
-            <FigureGrid figures={site.images} />
-            {site.issues.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Key issues</h3>
-                <ul class="psec__list" role="list">{site.issues.map((x) => <li>{x}</li>)}</ul>
-              </div>
-            )}
-            {site.questions.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Research questions and objectives</h3>
-                <ul class="psec__list" role="list">{site.questions.map((x) => <li>{x}</li>)}</ul>
-              </div>
-            )}
-          </section>
-        )}
-
-        {has.read && (
-          <section class="psec" id="read" aria-labelledby="read-title">
-            <h2 class="psec__title" id="read-title"><span class="psec__phase label">Read</span> Contextual Analysis</h2>
-            {read.notes && <div class="prose psec__body" set:html={md(read.notes)} />}
+        {(d.issueText || matrix.length > 0 || d.issueImages.length > 0) && (
+          <section class="psec" id="issue-mapping" aria-labelledby="issues-title">
+            <h2 class="psec__title" id="issues-title">Issue Mapping: Ten-Fold Analysis</h2>
+            {d.issueText && <div class="prose psec__body" set:html={md(d.issueText)} />}
             {matrix.length > 0 && (
-              <div class="psub">
-                <h3 class="label">The ten-fold matrix</h3>
-                <div class="matrix" role="table" aria-label="Contextual analysis by layer">
-                  <div class="matrix__row matrix__head" role="row">
-                    <span role="columnheader">Layer</span>
-                    <span role="columnheader">Findings</span>
-                    <span role="columnheader">Issue or opportunity</span>
-                    <span role="columnheader">Weight</span>
-                    <span role="columnheader">Design implication</span>
-                  </div>
-                  {matrix.map((r) => (
-                    <div class="matrix__row" role="row">
-                      <span class="matrix__layer" role="rowheader">{layerName(r.layer)}</span>
-                      <span role="cell" data-label="Findings">{r.findings && <span class="prose" set:html={md(r.findings)} />}</span>
-                      <span role="cell" data-label="Issue or opportunity">{r.issue && <span class="prose" set:html={md(r.issue)} />}</span>
-                      <span role="cell" data-label="Weight" class:list={['matrix__weight', r.weight && `matrix__weight--${r.weight}`]}>{r.weight ? WEIGHT[r.weight] : ''}</span>
-                      <span role="cell" data-label="Design implication">{r.implication && <span class="prose" set:html={md(r.implication)} />}</span>
-                    </div>
-                  ))}
+              <div class="matrix" role="table" aria-label="Ten-fold analysis by layer">
+                <div class="matrix__row matrix__head" role="row">
+                  <span role="columnheader">Layer</span>
+                  <span role="columnheader">Weight</span>
+                  <span role="columnheader">Findings and implications</span>
                 </div>
-              </div>
-            )}
-            {read.issueMap && (
-              <div class="psub">
-                <h3 class="label">Issue mapping</h3>
-                <FigureGrid figures={[read.issueMap]} wide />
-              </div>
-            )}
-            {read.analysis.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Analysis drawings</h3>
-                <FigureGrid figures={read.analysis} />
-              </div>
-            )}
-            {read.precedents.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Case studies and precedents</h3>
-                <dl class="pairs">
-                  {read.precedents.map((p) => (
-                    <>
-                      <dt>{p.title}</dt>
-                      <dd>{p.lesson && <span class="prose" set:html={md(p.lesson)} />}</dd>
-                    </>
-                  ))}
-                </dl>
-              </div>
-            )}
-          </section>
-        )}
-
-        {has.plan && (
-          <section class="psec" id="plan" aria-labelledby="plan-title">
-            <h2 class="psec__title" id="plan-title"><span class="psec__phase label">Plan</span> Strategy</h2>
-            {plan.strategies.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Design strategies</h3>
-                <ol class="cards" role="list">
-                  {plan.strategies.map((x) => (
-                    <li>
-                      <p class="cards__title">{x.title}</p>
-                      {x.text && <div class="prose" set:html={md(x.text)} />}
-                      {x.layers.length > 0 && <p class="tags small">{x.layers.map(layerName).join(' · ')}</p>}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            {plan.programme && (
-              <div class="psub">
-                <h3 class="label">Programme</h3>
-                <div class="prose psec__body" set:html={md(plan.programme)} />
-              </div>
-            )}
-            {(plan.concept || plan.conceptImages.length > 0) && (
-              <div class="psub">
-                <h3 class="label">Concept</h3>
-                {plan.concept && <div class="prose psec__body" set:html={md(plan.concept)} />}
-                <FigureGrid figures={plan.conceptImages} />
-              </div>
-            )}
-            {plan.masterplan.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Master plan and zoning</h3>
-                <FigureGrid figures={plan.masterplan} wide />
-              </div>
-            )}
-          </section>
-        )}
-
-        {has.process && (
-          <section class="psec" id="process" aria-labelledby="process-title">
-            <h2 class="psec__title" id="process-title"><span class="psec__phase label">Process</span> Design Development</h2>
-            {process.notes && <div class="prose psec__body" set:html={md(process.notes)} />}
-            {process.formGeneration.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Form generation</h3>
-                <FigureGrid figures={process.formGeneration} numbered />
-              </div>
-            )}
-            {process.decisions.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Design decisions</h3>
-                <ol class="cards" role="list">
-                  {process.decisions.map((x) => (
-                    <li>
-                      <p class="cards__title">{x.decision}</p>
-                      {x.reason && <div class="prose" set:html={md(x.reason)} />}
-                      {x.layers.length > 0 && <p class="tags small">{x.layers.map(layerName).join(' · ')}</p>}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            {process.drawings.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Plans, sections and elevations</h3>
-                <FigureGrid figures={process.drawings} wide />
-              </div>
-            )}
-            {process.views.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Views and models</h3>
-                <FigureGrid figures={process.views} wide />
-              </div>
-            )}
-            {process.materials && (
-              <div class="psub">
-                <h3 class="label">Materials, climate and technology</h3>
-                <div class="prose psec__body" set:html={md(process.materials)} />
-              </div>
-            )}
-          </section>
-        )}
-
-        {has.outcomes && (
-          <section class="psec" id="outcomes" aria-labelledby="outcomes-title">
-            <h2 class="psec__title" id="outcomes-title">Outcomes and Reflection</h2>
-            {outcomes.notes && <div class="prose psec__body" set:html={md(outcomes.notes)} />}
-            {aims.length > 0 && (
-              <div class="aims">
-                {aims.map((a) => (
-                  <div class="aims__item">
-                    <h3 class="label">{a.title}</h3>
-                    <div class="prose" set:html={a.html} />
+                {matrix.map((r) => (
+                  <div class="matrix__row" role="row">
+                    <span class="matrix__layer" role="rowheader">{layerName(r.layer)}</span>
+                    <span role="cell" data-label="Weight" class:list={['matrix__weight', r.weight && `matrix__weight--${r.weight}`]}>{r.weight ? WEIGHT[r.weight] : ''}</span>
+                    <span role="cell">{r.note && <span class="prose" set:html={md(r.note)} />}</span>
                   </div>
                 ))}
               </div>
             )}
-            {outcomes.impact && (
-              <div class="psub">
-                <h3 class="label">Impact</h3>
-                <div class="prose psec__body" set:html={md(outcomes.impact)} />
-              </div>
-            )}
-            {outcomes.recognition.length > 0 && (
-              <div class="psub">
-                <h3 class="label">Recognition</h3>
-                <ul class="psec__list" role="list">{outcomes.recognition.map((x) => <li>{x}</li>)}</ul>
-              </div>
-            )}
-            {outcomes.reflection && (
-              <div class="psub">
-                <h3 class="label">Reflection</h3>
-                <div class="prose psec__body" set:html={md(outcomes.reflection)} />
-              </div>
-            )}
+            <FigureGrid figures={d.issueImages} />
           </section>
         )}
 
-        {d.gallery.length > 0 && (
-          <section class="psec" id="gallery" aria-labelledby="gallery-title">
-            <h2 class="psec__title" id="gallery-title">Further images</h2>
-            <FigureGrid figures={d.gallery} />
+        {d.decisions && (
+          <section class="psec" id="design-decisions" aria-labelledby="decisions-title">
+            <h2 class="psec__title" id="decisions-title">Design Decisions</h2>
+            <div class="prose psec__body" set:html={md(d.decisions)} />
           </section>
         )}
 
-        {(d.documents.length > 0 || d.links.length > 0) && (
-          <section class="psec" id="documents" aria-labelledby="documents-title">
-            <h2 class="psec__title" id="documents-title">Documents and links</h2>
+        {imageSections.map((x) => (
+          <section class="psec" id={x.id} aria-labelledby={`${x.id}-title`}>
+            <h2 class="psec__title" id={`${x.id}-title`}>{x.title}</h2>
+            <FigureGrid figures={x.figures} wide={x.wide} />
+          </section>
+        ))}
+
+        {d.links.length > 0 && (
+          <section class="psec" id="publications" aria-labelledby="publications-title">
+            <h2 class="psec__title" id="publications-title">Publication Links</h2>
             <ul class="psec__docs" role="list">
-              {d.documents.map((x) => (
-                <li><a href={url(x.file)} download>{x.label}</a> <span class="small muted">{x.file.split('.').pop()?.toUpperCase()}</span></li>
-              ))}
               {d.links.map((x) => (
                 <li><a class="ext" href={x.url} rel="noopener">{x.label}</a></li>
               ))}
@@ -602,10 +420,6 @@ const jsonLd = {
     font-size: 1.0625rem;
   }
 
-  .psec .pending {
-    margin-top: 1.25rem;
-  }
-
   .project__subtitle {
     margin-top: 1rem;
     max-width: 36ch;
@@ -613,37 +427,6 @@ const jsonLd = {
     font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
     line-height: 1.15;
     color: var(--ink-2);
-  }
-
-  .psec__phase {
-    padding: 0.15rem 0.5rem;
-    border: 1px solid var(--ink);
-    font-size: 0.6875rem;
-    vertical-align: middle;
-  }
-
-  .psec__statement {
-    margin-top: 1.25rem;
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
-    line-height: 1.15;
-  }
-
-  .psub {
-    margin-top: 2rem;
-  }
-
-  .psub > .label {
-    margin-bottom: 0.25rem;
-  }
-
-  .psec__list {
-    margin: 0.75rem 0 0;
-  }
-
-  .psec__list li {
-    padding: 0.55rem 0;
-    border-top: 1px solid var(--rule);
   }
 
   .matrix {
@@ -654,7 +437,7 @@ const jsonLd = {
 
   .matrix__row {
     display: grid;
-    grid-template-columns: 7.5rem 1fr 1fr 4.5rem 1fr;
+    grid-template-columns: 8rem 5rem 1fr;
     gap: 0.75rem;
     padding: 0.75rem 0;
     border-bottom: 1px solid var(--rule);
@@ -701,66 +484,6 @@ const jsonLd = {
     }
   }
 
-  .pairs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 0;
-    margin: 0.75rem 0 0;
-  }
-
-  .pairs dt,
-  .pairs dd {
-    margin: 0;
-    padding: 0.6rem 0.75rem 0.6rem 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  .pairs dt {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-  }
-
-  .cards {
-    display: grid;
-    gap: 0;
-    margin: 0.75rem 0 0;
-    counter-reset: card;
-  }
-
-  .cards li {
-    padding: 0.85rem 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  .cards__title {
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    line-height: 1.2;
-  }
-
-  .cards .prose {
-    margin-top: 0.35rem;
-    font-size: 0.9375rem;
-  }
-
-  .tags {
-    margin-top: 0.4rem;
-    color: var(--ink-2);
-  }
-
-  .aims {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: 1.5rem var(--col-gap);
-    margin-top: 1.75rem;
-  }
-
-  .aims__item {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9375rem;
-  }
-
   .psec__docs {
     margin: 1rem 0 0;
   }
@@ -768,53 +491,6 @@ const jsonLd = {
   .psec__docs li {
     padding: 0.55rem 0;
     border-top: 1px solid var(--rule);
-  }
-
-  @media (max-width: 640px) {
-    .pairs {
-      grid-template-columns: 1fr;
-    }
-
-    .pairs dd {
-      border-top: 0;
-      padding-top: 0;
-    }
-  }
-
-  .psec__questions {
-    margin: 0 0 0.75rem;
-  }
-
-  .psec__questions li {
-    padding: 0.6rem 0;
-    border-top: 1px solid var(--rule);
-    font-family: var(--serif);
-    font-size: 1.375rem;
-    line-height: 1.25;
-  }
-
-  .conditions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem var(--col-gap);
-    margin-top: 1.5rem;
-  }
-
-  .condition {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .condition__body {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-  }
-
-  .condition__pending {
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-    color: var(--ink-2);
-    font-style: italic;
   }
 
   .related {
@@ -879,9 +555,6 @@ const jsonLd = {
   }
 
   @media (max-width: 640px) {
-    .conditions {
-      grid-template-columns: 1fr;
-    }
 
     .related__item {
       grid-column: 1 / -1;

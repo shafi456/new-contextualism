@@ -34,8 +34,6 @@ featured: true
 order: 4
 provenance: editorial-summary
 approval: pending
-site:
-  description: An entry to The Urban Insert competition (Archmello, 2024), concerning the Gateway of India precinct [@reza-nitu-2025-people-place-justice].
-process:
-  notes: The design reimagines the precinct as a civic sanctuary. Anchored by a sunken memorial cube and two symbolic axes, it blends heritage, resilience and aspiration through monuments, pedestrian zones and green buffers [@reza-nitu-2025-people-place-justice].
+bigIdea: An entry to The Urban Insert competition (Archmello, 2024), concerning the Gateway of India precinct [@reza-nitu-2025-people-place-justice].
+decisions: The design reimagines the precinct as a civic sanctuary. Anchored by a sunken memorial cube and two symbolic axes, it blends heritage, resilience and aspiration through monuments, pedestrian zones and green buffers [@reza-nitu-2025-people-place-justice].
 ---

@@ -129,7 +129,7 @@ Every section, page and profile has a status, set in the editorial interface.
 
 ### Projects
 
-A project page follows the New Contextualist sequence, and every section is optional; an empty section is not shown. In the editor each section is a collapsible group: header (title, subtitle, type, year, location, studio, institution, team, cover), Abstract and Big Idea, Site and Context (description, maps and photographs, key issues, research questions), READ (reading notes, the ten-fold matrix with findings, issue, weight and design implication per layer, issue mapping, analysis drawings, precedents), PLAN (strategies with the layers they answer, programme, concept, master plan), PROCESS (design development, form-generation steps, design decisions, plans and sections, views, materials), Outcomes and Reflection (the three aims, impact, recognition, reflection), documents (PDFs, stored in public/uploads/documents) and links. Layers weighted high or medium in the matrix become the project's ten marks; without weights, the layers chosen under Layers marked are used.
+A project page has a few simple sections, each optional and hidden while empty: Big Idea, Issue Mapping (text, the ten-fold analysis with a weight and a note per layer, and drawings), Design Decisions, Diagrams, Plans, Sections, Other Images and Publication Links. In the editor these come first, after the title, subtitle and cover; project details (type, status, year, location, institution, team) and settings follow. Layers weighted high or medium in the analysis become the project's ten marks; without weights, the layers chosen under Settings are used.
 
 ### Writing a page
 

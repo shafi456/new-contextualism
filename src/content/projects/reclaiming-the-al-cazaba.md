@@ -39,10 +39,9 @@ plate: hilltop
 order: 6
 provenance: editorial-summary
 approval: pending
-site:
-  description: The proposal concerns the historic core of a layered Islamic fortress complex in Spain. The caption in the 2025 essay locates it at the Al-Cazaba de Guadix, while the text of the essay refers to the Al-Cazaba in Almeria; the site should be confirmed with the project team [@reza-2025-deltaic-bangladesh].
-process:
-  notes: It proposes a sensitive revitalisation of the complex into a dynamic hub for interfaith and cultural exchange, balancing historical reverence with contemporary relevance, integrating contemporary uses and enhancing public accessibility [@reza-2025-deltaic-bangladesh].
-outcomes:
-  notes: The essay presents the proposal as an exploration of how the philosophy could guide the revitalisation of a historically layered site beyond Bengal, and as an example of ‘cross-cultural contextualism’ [@reza-2025-deltaic-bangladesh].
+bigIdea: The proposal concerns the historic core of a layered Islamic fortress complex in Spain. The caption in the 2025 essay locates it at the Al-Cazaba de Guadix, while the text of the essay refers to the Al-Cazaba in Almeria; the site should be confirmed with the project team [@reza-2025-deltaic-bangladesh].
+decisions: |-
+  It proposes a sensitive revitalisation of the complex into a dynamic hub for interfaith and cultural exchange, balancing historical reverence with contemporary relevance, integrating contemporary uses and enhancing public accessibility [@reza-2025-deltaic-bangladesh].
+
+  The essay presents the proposal as an exploration of how the philosophy could guide the revitalisation of a historically layered site beyond Bengal, and as an example of ‘cross-cultural contextualism’ [@reza-2025-deltaic-bangladesh].
 ---
