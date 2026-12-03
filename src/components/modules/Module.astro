@@ -38,7 +38,7 @@ const PLATFORM = ['citation', 'downloads', 'glossary', 'faq', 'sitemap', 'feed',
   {(name === 'projects' || name === 'project-legend') && <Projects name={name} reg={reg} attrs={attrs} />}
   {name === 'project-browser' && <ProjectBrowser reg={reg} />}
   {name === 'project-map' && <ProjectMap reg={reg} />}
-  {RECORDS.includes(name) && <Records name={name as 'records'} reg={reg} cite={cite} attrs={attrs} />}
+  {RECORDS.includes(name) && <Records name={name as 'records'} reg={reg} cite={cite} attrs={attrs} path={path} />}
   {name === 'events' && <Events reg={reg} cite={cite} attrs={attrs} />}
   {(name === 'contributors' || name === 'founder') && <People name={name} reg={reg} cite={cite} />}
   {name === 'governance-members' && <Members groups={['nodes', 'council']} headed />}

@@ -4,6 +4,8 @@
  * by the archive filters; without JavaScript the full list is shown.
  */
 import type { Registry, Publication } from '../lib/content';
+import { citations } from '../lib/content';
+import { settings } from '../lib/site';
 import { displayName, formatDate } from '../lib/format';
 import { pubYear } from '../lib/cite';
 import { TYPE_LABELS, COLLECTION_LABELS } from '../lib/provenance';
@@ -14,9 +16,14 @@ interface Props {
   records: Publication[];
   compact?: boolean;
   filterable?: boolean;
+  /** Show each record's summary and, folded beneath it, its abstract (the Research and Publications pages). */
+  abstracts?: boolean;
 }
 
-const { reg, records, compact = false, filterable = false } = Astro.props;
+const { reg, records, filterable = false, abstracts = false } = Astro.props;
+// With abstracts, the summary is always shown.
+const compact = abstracts ? false : (Astro.props.compact ?? false);
+const abstractOf = (p: Publication) => (abstracts && p.body?.trim() ? citations(reg, `publications/${p.id}`).md(p.body) : '');
 
 const byline = (p: Publication) => {
   const people = p.data.authors.length ? p.data.authors : p.data.editors;
@@ -60,12 +67,18 @@ const attr = (list: string[]) => list.map((s) => s.toLowerCase()).join('|');
             )}
           </p>
           {!compact && p.data.summary && <p class="record__summary">{p.data.summary}</p>}
+          {abstractOf(p) && (
+            <details class="record__abstract">
+              <summary>Read the abstract</summary>
+              <div class="prose" set:html={abstractOf(p)} />
+            </details>
+          )}
         </div>
         <div class="record__meta">
           <span class="label record__type">{TYPE_LABELS[p.data.type]}</span>
           {filterable && <span class="record__collection">{COLLECTION_LABELS[p.data.collection]}</span>}
           {!compact && <span class="record__date">{when(p)}</span>}
-          <span class="record__cite">{reg.labels.get(p.id)}</span>
+          {settings.showSources && <span class="record__cite">{reg.labels.get(p.id)}</span>}
         </div>
         {(p.data.doi || p.data.url) && (
           <a class="record__source" href={p.data.doi ? `https://doi.org/${p.data.doi}` : p.data.url} aria-label={`Source of “${p.data.title}”`}>
@@ -124,6 +137,36 @@ const attr = (list: string[]) => list.map((s) => s.toLowerCase()).join('|');
   .record__sep {
     margin: 0 0.4em;
     color: var(--grey);
+  }
+
+  .record__abstract {
+    margin-top: 0.6rem;
+    max-width: 44rem;
+  }
+
+  .record__abstract summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.2em;
+  }
+
+  .record__abstract summary:hover {
+    color: var(--brick);
+  }
+
+  .record__abstract[open] summary {
+    margin-bottom: 0.5rem;
+  }
+
+  .record__abstract .prose {
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .record__summary {

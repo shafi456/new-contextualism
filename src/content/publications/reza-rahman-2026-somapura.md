@@ -15,7 +15,7 @@ doi: 10.53136/97912218247662
 url: https://www.aracneeditrice.eu/it/pubblicazioni/estratti/10.53136/97912218247662-re-establishing-the-sacredness-of-somapura-mahavihara-a-new-contextual-heritage-management-of-a-buddhist-sacred-land-estratto.html
 dimensions: [historical, cultural, social, economic]
 topics: [heritage management, sacred heritage, Somapura Mahavihara, tourism, Buddhist architecture]
-summary: Proposes a New Contextualist framework for managing Somapura Mahavihara, the Buddhist monastery at Paharpur, as sacred heritage. The only published text found that names a New Contextual heritage management.
+summary: Proposes a New Contextualist framework for managing Somapura Mahavihara, the Buddhist monastery at Paharpur, as sacred heritage.
 provenance: published-source
 ---
 An article in *Esempi di Architettura*, the International Journal of Architecture and Engineering, in an issue edited by Olimpia Niglio and Rana P. B. Singh. According to its abstract, the paper repositions Somapura Mahavihara, a seventh-century Buddhist monastery inscribed as a UNESCO World Heritage Site in 1985, within the discourse of sacred heritage management, ‘proposing a New Contextualist framework to restore its spiritual aura and amplify its global appeal’.
