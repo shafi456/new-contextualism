@@ -129,6 +129,8 @@ Every section, page and profile has a status, set in the editorial interface.
 
 ### Writing a page
 
+Citations are kept in the texts as [@key] but are not shown while **Show citations and sources** is off in Site settings (the default since December 2026): citations, source lists and source labels are hidden everywhere except the Research and Publications archive. Turning it on brings them back. Page texts are written in the style of the Philosophy section: plain statements under ## headings, without editorial notes.
+
 Biographies, contributions, roles and governance descriptions are edited in the rich-text editor. Page text is edited as Markdown with a formatting toolbar, because the rich-text editor of Decap CMS can crash on long pages (decaporg/decap-cms#8056); text saved earlier in rich-text mode is read correctly. It saves citations as `[@key]` and callouts as `> [!NOTE]`; both forms are read like the plain ones. Sub-item headings are optional: the contents and the sitemap list only those a page has. The profile directories and governance descriptions are placed on their pages even if their module marker is removed.
 
 Site settings also take an optional home page image (used only with alt text and a credit; otherwise the drawing is shown) and an optional site icon, converted to square PNGs.

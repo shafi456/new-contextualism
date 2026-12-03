@@ -5,7 +5,7 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-The files are generated from the platform’s data each time the site is published, so they always match what is on the site. Diagrams and templates are editorial, and are not instruments issued by the founder.
+The files are generated from the platform’s data each time the site is published, so they always match what is on the site.
 
 ## Framework Diagrams
 
@@ -17,12 +17,11 @@ The files are generated from the platform’s data each time the site is publish
 
 ## Assessment Instruments
 
-> [!PENDING] None published
-> No assessment instruments for New Contextualism have yet been published by the founder or approved for this platform.
+Assessment instruments will be listed here as they are published.
 
 ## Guidance Documents
 
-A guide to New Contextualism for students, co-edited with the founder, is listed as in progress [@bracu-nitu-profile]. The platform’s own guidance is given in its [Editorial Standards](/about/editorial-standards/), [Citation Tools](/research/citation/) and [Contributions and Review Process](/about/review-process/).
+A guide to New Contextualism for students, co-edited with the founder, is in preparation. The platform’s own guidance is given in its [Editorial Standards](/about/editorial-standards/) and [Contributions and Review Process](/about/review-process/).
 
 ## Bibliography
 

@@ -17,7 +17,7 @@ interface Props {
 const { dimensions, active, basis, detailed = false } = Astro.props;
 const on = (id: string) => active.includes(id);
 const names = dimensions.filter((d) => on(d.id)).map((d) => d.data.name);
-const caption = basis === 'reported' ? 'Emphasis reported in the sources' : 'Editorial reading of emphasis';
+const caption = 'Layers foregrounded';
 ---
 
 <div class:list={['layers', { 'layers--detailed': detailed }]}>

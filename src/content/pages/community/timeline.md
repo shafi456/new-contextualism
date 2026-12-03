@@ -5,7 +5,7 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-Dates are given as precisely as the sources allow. Entries are added when an event, publication or presentation can be documented from a published source.
+The development of New Contextualism, from its origins to the present, in its publications, lectures, workshops and symposia.
 
 <!-- module: chronology -->
 

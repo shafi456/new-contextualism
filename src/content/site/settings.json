@@ -6,6 +6,7 @@
   "footerLine": "Architecture. Context. Relationships.",
   "prepublication": false,
   "searchEngines": true,
+  "showSources": false,
   "prepublicationNote": "Texts are drawn from published sources and from editorial drafts awaiting the founder’s approval.",
   "contactEmail": "",
   "institutionalLinks": [],

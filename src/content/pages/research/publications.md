@@ -9,7 +9,7 @@ Records are listed newest first. The full archive, with filters by author, year,
 
 ## Books and Edited Volumes
 
-A book dedicated to New Contextualism was announced in 2023 [@reza-2023-new-contextualism-path], and a guide for students, co-edited with the founder, is listed as in progress [@bracu-nitu-profile]. Neither had been published when this page was last updated. The founder’s earlier books and chapters are:
+A book dedicated to New Contextualism and a guide for students, co-edited with the founder, are in preparation. The founder’s books and chapters are:
 
 <!-- module: records type="book,edited-book,chapter" -->
 

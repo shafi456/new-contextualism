@@ -71,9 +71,7 @@ const withExamples = relations.filter((r) => r.source).length;
     <div class="ctx-module">
       <ContextDiagram reg={reg} />
       <p class="small muted ctx-module__help">
-        Use the arrow keys to move between layers. Selecting a relation in the panel moves to the related layer. The layers and
-        the founder’s terms for each are from <a href={ref(DS)[1]}>{ref(DS)[0]}</a>; the relations are an editorial
-        interpretation.
+        Use the arrow keys to move between layers. Selecting a relation in the panel moves to the related layer. The layers and the founder’s terms for each are shown with their most direct relations.
       </p>
     </div>
   )
@@ -86,8 +84,8 @@ const withExamples = relations.filter((r) => r.source).length;
       <figcaption class="diagram__caption">
         <span class="label label--ink">Diagram</span>
         <span>
-          The ten layers and the {relations.length} relations proposed between them, {withExamples} of them illustrated from the
-          published record. Editorial interpretation; explore it in the <a href={to.framework()}>Foundational Framework</a>.
+          The ten layers and the {relations.length} relations proposed between them, {withExamples} of them illustrated by examples.
+$1Explore it in the <a href={to.framework()}>Foundational Framework</a>.
         </span>
       </figcaption>
     </figure>

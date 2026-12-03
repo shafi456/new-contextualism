@@ -35,6 +35,8 @@ const settingsSchema = z.object({
   description: z.string(),
   footerLine: z.string(),
   prepublication: z.boolean(),
+  /** Whether citations and lists of sources are shown in the texts. The references stay stored either way. */
+  showSources: z.boolean().default(false),
   /** Whether search engines may index the site. */
   searchEngines: z.boolean().default(false),
   prepublicationNote: z.string().default(''),

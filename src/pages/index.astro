@@ -46,8 +46,8 @@ const steps = open([
   { title: 'Read the core proposition', text: 'What New Contextualism is, why it was proposed and what it covers.', href: url('/philosophy/definition-and-scope/') },
   { title: 'Learn the ten layers', text: 'The ten contextual layers through which a place is read, each defined in the founder’s terms.', href: to.layers() },
   { title: 'Follow the method', text: 'How a project reads its context, then plans and develops a response.', href: url('/methodologies/read-plan-process/') },
-  { title: 'See it applied', text: 'Theses, studio projects and proposals, documented from published sources.', href: url('/projects/') },
-  { title: 'Go to the sources', text: 'Every claim links to a published record that you can read and cite.', href: url('/research/') },
+  { title: 'See it applied', text: 'Theses, studio projects and proposals in which the approach has been applied.', href: url('/projects/') },
+  { title: 'Read the research', text: 'The essays, articles and lectures in which New Contextualism has been set out.', href: url('/research/') },
 ]);
 
 // Each idea quotes the founder’s published wording, checked against the source.
@@ -214,7 +214,6 @@ const jsonLd = {
       <div class="grid ideas__head">
         <h2 class="col-title" id="ideas-title" data-reveal>The approach in six ideas.</h2>
         <div class="col-intro" data-reveal>
-          <p>Each idea is summarised by the editors and quoted from the founder’s published writing.</p>
           <Provenance kind="editorial-summary" approval="pending" />
         </div>
       </div>
@@ -225,9 +224,11 @@ const jsonLd = {
               <h3 class="ideas__title">{idea.title}</h3>
               <p class="ideas__quote">‘{idea.quote}’</p>
               <p class="ideas__text">{idea.text}</p>
-              <p class="ideas__cite small">
-                <a href={to.record(idea.source)}>{label(idea.source)}</a>
-              </p>
+              {settings.showSources && (
+                <p class="ideas__cite small">
+                  <a href={to.record(idea.source)}>{label(idea.source)}</a>
+                </p>
+              )}
             </li>
           ))
         }
@@ -248,10 +249,6 @@ const jsonLd = {
           <p>
             The founder’s writing describes context as a ‘tenfold matrix’ of overlapping layers. None is read alone: each is
             entangled with the others, and every project weighs them differently.
-          </p>
-          <p class="small muted">
-            Layers and their terms from <a href={to.record(DS)}>{label(DS)}</a>, where they are called dimensions. The relations
-            traced here are an editorial interpretation.
           </p>
         </div>
       </div>

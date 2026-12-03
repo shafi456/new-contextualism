@@ -198,6 +198,12 @@ collections:
             name: prepublication
             widget: boolean
             hint: Shows the pre-publication notice at the top of every page. Turn off only after approval.
+          - label: Show citations and sources
+            name: showSources
+            widget: boolean
+            default: false
+            required: false
+            hint: When off, citations such as (Reza 2025) and the lists of sources are hidden from page texts, projects, events and the ten layers. The references stay stored, so turning this on brings them back. The Research and Publications archive is always shown.
           - label: Allow search engines (Google) to list the site
             name: searchEngines
             widget: boolean

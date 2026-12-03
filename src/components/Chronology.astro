@@ -1,4 +1,5 @@
 ---
+import { settings } from '../lib/site';
 /** A dated sequence; every entry cites its sources. */
 import { formatPartialDate } from '../lib/format';
 import { url } from '../lib/url';
@@ -29,14 +30,14 @@ const { items, cite } = Astro.props;
         <div class="chronology__body">
           <h3 class="chronology__title">{item.href ? <a href={url(item.href)}>{item.title}</a> : item.title}</h3>
           <p class="chronology__text">{item.text}</p>
-          <p class="chronology__sources">
+          {settings.showSources && <p class="chronology__sources">
             {item.sources.map((k, i) => {
               const [label, href] = cite(k);
               return (
                 <>{i > 0 && '; '}<a href={href}>{label}</a></>
               );
             })}
-          </p>
+          </p>}
         </div>
       </li>
     ))

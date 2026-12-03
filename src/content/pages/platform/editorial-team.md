@@ -5,11 +5,10 @@ updated: 2026-10-31
 provenance: proposed
 approval: pending
 ---
-> [!PENDING] Not yet named
-> The editorial team of this platform has not yet been publicly named. Its members, their roles and their affiliations will be listed here once they have been confirmed.
+The members of the editorial team, their roles and their affiliations will be listed here.
 
 ## What the editors do
 
-The editors compile and check the platform’s content against its sources, write the summaries marked as editorial, propose the statements marked as proposed, and correct errors. They work to the [Editorial Standards](/about/editorial-standards/). The statement of the philosophy, the founder’s profile and the branding are approved by the founder, not by the editors.
+The editors prepare and check the platform’s content, keep its records up to date and correct errors. They work to the [Editorial Standards](/about/editorial-standards/). The statement of the philosophy, the founder’s profile and the branding are approved by the founder.
 
 In the [governance of the movement](/governance/), the stewardship of the theory itself, including the evaluation of proposed extensions, rests with the Curatorial Core.

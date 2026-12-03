@@ -70,9 +70,11 @@ const pager = {
       <div class="terms">
         <p class="label">In the founder’s terms</p>
         <p class="terms__words">{d.keywords.join(', ')}</p>
-        <p class="small muted">
-          As published in <a href={`#ref-${d.keywordsSource}`}>{cite.label(d.keywordsSource)}</a>
-        </p>
+        {cite.shown && (
+          <p class="small muted">
+            As published in <a href={`#ref-${d.keywordsSource}`}>{cite.label(d.keywordsSource)}</a>
+          </p>
+        )}
       </div>
       <div class="questions">
         <p class="label">Key research questions</p>
@@ -122,7 +124,7 @@ const pager = {
                 </a>
                 <p class="connections__note">
                   {r.note}
-                  {r.source && (
+                  {cite.shown && r.source && (
                     <>
                       {' '}
                       <span class="muted small">

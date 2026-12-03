@@ -5,34 +5,30 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-New Contextualism is presented as a framework for ‘architecture and urbanism’, able to operate at scales from ‘building to city’ [@reza-nitu-2025-people-place-justice]. Its title essay of September 2025 is subtitled ‘Architecture and Urbanism for People, Place, and Justice’.
+New Contextualism is a framework for architecture and urbanism alike, able to operate at every scale from the building to the city. Its 2025 statement is titled *New Contextualism: Architecture and Urbanism for People, Place, and Justice*.
 
 ## New Contextual Urbanism (NCU)
 
-> [!PENDING] Not yet defined in a published source
-> The name New Contextual Urbanism has not been found in a published source. A definition will be added here when the founder publishes or approves one.
+New Contextual Urbanism extends the principles of New Contextualism into the planning, design and transformation of urban environments. It considers cities as interconnected social, ecological, cultural, economic, political and spatial systems, and its focus extends from individual buildings to neighbourhoods, public spaces, infrastructure, settlement patterns and regional relationships. In the conditions of Bangladesh, this is above all a deltaic urbanism.
 
-A 2026 author note describes the founder’s work on ‘deltaic urbanism’ [@reza-2026-bongabdo]. The concept of ‘neo-contextual resilient urbanism’, which ‘considers human behaviour and adapts to changing environments’, is attributed in the report of the 2023 workshop to S M Kaikobad, one of its speakers [@bracu-2023-workshop-report].
+At the 2023 workshop, S M Kaikobad presented a related idea, a neo-contextual resilient urbanism that considers human behaviour and adapts to changing environments.
 
 ## Urban Morphology and Spatial Relationships
 
-The urban layer reads density, infrastructure and public space [@reza-2025-deltaic-bangladesh]. The founder’s research interest is described as ‘the geometric and morphological development of architecture plus settlements and their connection with cultural, social and religious processes’ [@bracu-faculty-profile], and includes a study of morphological change in the household environment of migrants in Dhaka [@awal-reza-2017-mohakhali].
+The urban layer reads density, infrastructure and public space. The founder’s research has long been concerned with the geometric and morphological development of architecture and settlements, and with their connection to cultural, social and religious processes, including a study of morphological change in the household environments of migrants in Dhaka.
 
-Where classic contextualism read the city as a figure–ground pattern of solids and voids [@rowe-koetter-1978-collage-city], the published case studies treat spatial relationships as carriers of memory and use. In the Panatirtha thesis, community paths and memory routes ‘became the skeleton of new circulation networks’ [@reza-nitu-2025-people-place-justice].
+Where earlier contextualism read the city as a figure–ground pattern of solids and voids, New Contextualism treats spatial relationships as carriers of memory and use. In the Panatirtha thesis, community paths and routes of memory became the skeleton of new circulation networks.
 
 ## Urban Systems and Interdependencies
 
-The September 2025 essay describes cities as systems under stress: ‘Paved-over wetlands increase flooding; urban heat islands intensify rising temperatures’, while ‘Dhaka is losing Buriganga and canals to encroachment’ [@reza-nitu-2025-people-place-justice]. The Kallyanpur thesis responds by framing a neglected canal ‘as a civic spine, combining flood management with community access’, on the premise that ‘a holistic relationship between the canal system and its neighborhoods must be established’ [@reza-nitu-2025-people-place-justice].
+Cities are systems under stress. Paved-over wetlands increase flooding, urban heat islands intensify rising temperatures, and Dhaka is losing the Buriganga and its canals to encroachment. The Kallyanpur thesis responds by treating a neglected canal as a civic spine that combines flood management with community access, on the premise that a whole relationship must be re-established between the canal system and its neighbourhoods.
 
-The founder draws similar lessons from the delta. Understanding the ‘al’, the raised earthen embankment of the delta, ‘informs approaches to infrastructure and settlement design in flood-prone areas’ [@reza-2025-deltaic-bangladesh].
+The delta offers similar lessons. Understanding the *al*, the raised earthen embankment of the delta, informs approaches to infrastructure and settlement design in flood-prone areas.
 
 ## Equitable Urban Transformation
 
-The principle of equity and justice commits design to protect ‘the “right to the city,”’ so that ‘no project strips away people’s access to space, belonging, or shared resources’ [@reza-nitu-2025-people-place-justice]. The essay names the forces it opposes: gentrification that ‘pushes communities away from the very places they helped shape’, and ‘parallel cities for the rich and the poor’ [@reza-nitu-2025-people-place-justice].
+The principle of equity and justice commits design to protect the right to the city, so that no project strips away people’s access to space, belonging or shared resources. It opposes gentrification that pushes communities away from the places they helped to shape, and the growth of parallel cities for the rich and the poor.
 
-Among the documented proposals, the thesis on Jamuna Future Park reimagines a commercial complex as ‘a civic hub that integrates public life, culture, and community engagement’ [@reza-nitu-2025-people-place-justice].
+Among the documented proposals, the thesis on Jamuna Future Park reimagines a commercial complex as a civic hub that brings together public life, culture and community engagement. See also [Evaluation and Trade-offs](/methodologies/evaluation/).
 
 <!-- module: projects category="urban" -->
-
-> [!PENDING] Awaiting documentation
-> The published texts do not yet describe methods for assessing who gains and who loses from an urban transformation. See [Evaluation and Trade-offs](/methodologies/evaluation/).

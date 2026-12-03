@@ -5,7 +5,7 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-The classification is editorial, based on what the published accounts describe. Most of these proposals are undergraduate theses or studio projects; see also [Teaching and Studio Projects](/projects/teaching-and-studio/).
+Most of these proposals are undergraduate theses or studio projects; see also [Teaching and Studio Projects](/projects/teaching-and-studio/).
 
 ## Architectural Design
 

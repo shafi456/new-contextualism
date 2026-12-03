@@ -55,7 +55,6 @@ const all = listed(reg.projects);
 const idx = all.findIndex((p) => p.id === project.id);
 const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx > -1 && idx < all.length - 1 ? all[idx + 1] : undefined;
-const pendingNote = 'Not yet documented. This section will be completed with material supplied or approved by the project’s authors.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -129,7 +128,6 @@ const jsonLd = {
                       <a href={to.projects({ category: c })}>{CATEGORY_LABELS[c]}</a>
                     </>
                   ))}
-                  <span class="muted"> (editorial)</span>
                 </dd>
               </>
             )
@@ -178,12 +176,16 @@ const jsonLd = {
               </>
             )
           }
-          <dt class="label">Sources</dt>
-          <dd>
-            {d.sources.map((k, i) => (
-              <>{i > 0 && '; '}<a href={`#ref-${k}`}>{cite.label(k)}</a></>
-            ))}
-          </dd>
+          {cite.shown && (
+            <>
+              <dt class="label">Sources</dt>
+              <dd>
+                {d.sources.map((k, i) => (
+                  <>{i > 0 && '; '}<a href={`#ref-${k}`}>{cite.label(k)}</a></>
+                ))}
+              </dd>
+            </>
+          )}
         </dl>
         {
           d.layers.length > 0 && (
@@ -198,7 +200,10 @@ const jsonLd = {
       <div class="project__main">
         <Provenance kind={d.provenance} approval={d.approval} note="Compiled from the cited sources" />
         {
-          sections.map((s) => (
+          // Sections with nothing documented yet are left out.
+          sections
+            .filter((s) => ('html' in s && s.html) || ('list' in s && s.list && s.list.length) || ('conditions' in s && s.conditions?.some((c) => c.html)))
+            .map((s) => (
             <section class="psec" id={s.id} aria-labelledby={`${s.id}-title`}>
               <h2 class="psec__title" id={`${s.id}-title`}>
                 {s.title}
@@ -211,25 +216,18 @@ const jsonLd = {
                       <li>{q}</li>
                     ))}
                   </ul>
-                  <p class="small muted">Questions as posed in the cited source.</p>
                 </div>
               ) : null}
               {'conditions' in s && s.conditions ? (
                 <div class="conditions">
-                  {s.conditions.map((c) => (
+                  {s.conditions.filter((c) => c.html).map((c) => (
                     <div class="condition">
                       <h3 class="label condition__title">{c.title}</h3>
-                      {c.html ? <div class="prose condition__body" set:html={c.html} /> : <p class="condition__pending">Not yet documented.</p>}
+                      <div class="prose condition__body" set:html={c.html} />
                     </div>
                   ))}
                 </div>
               ) : null}
-              {(('html' in s && !s.html) || ('list' in s && !(s.list && s.list.length))) && (
-                <p class="pending">
-                  <span class="label">Awaiting documentation</span>
-                  {pendingNote}
-                </p>
-              )}
             </section>
           ))
         }
@@ -240,13 +238,13 @@ const jsonLd = {
           <div class="psec__body">
             {
               d.team.length ? (
-                <p>{`${joinList(d.team.map((t) => t.name))}, as credited in the published sources.`}</p>
+                <p>{`${joinList(d.team.map((t) => t.name))}.`}</p>
               ) : (
-                <p class="muted">Contributors have not been named in the published sources.</p>
+                <p class="muted">Contributors will be named here.</p>
               )
             }
           </div>
-          <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />
+          {cite.shown && <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />}
         </section>
       </div>
     </div>

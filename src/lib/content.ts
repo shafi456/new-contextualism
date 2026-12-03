@@ -8,7 +8,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildLabels, pubYear, type Publication } from './cite';
 import { renderInline, renderMarkdown, type CiteContext } from './markdown';
-import { chronology, relations, type Relation } from './site';
+import { chronology, relations, settings, type Relation } from './site';
 import { DEDICATED, STRUCTURE_PAGES, isPublic, itemId } from './ia';
 import { LISTED_PATHS } from './visibility';
 import { headings, parseModules } from './modules';
@@ -184,6 +184,7 @@ export function citations(reg: Registry, where: string) {
     onCite: (key) => {
       if (!cited.includes(key)) cited.push(key);
     },
+    hide: !settings.showSources,
   };
   return {
     md: (src: string | undefined) => renderMarkdown(src, ctx),
@@ -191,8 +192,11 @@ export function citations(reg: Registry, where: string) {
     /** Records a citation that is not written in Markdown (e.g. a source list). */
     add: (key: string) => {
       ctx.label(key);
-      ctx.onCite?.(key);
+      // With sources hidden, nothing is collected for the page's list of sources.
+      if (!ctx.hide) ctx.onCite?.(key);
     },
+    /** Whether citations and sources are shown (Site settings). */
+    shown: !ctx.hide,
     label: (key: string) => ctx.label(key),
     cited: () => cited.slice(),
   };

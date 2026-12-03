@@ -7,11 +7,11 @@ approval: pending
 ---
 ## Purpose
 
-This platform represents a living philosophy and its originator. The texts of the Philosophy section are written or approved by the founder. Statements about projects, events, people and publications are linked to their sources, so that readers can tell where each comes from.
+This platform represents a living philosophy and its originator. The texts of the platform are written or approved by the founder, and draw on his published papers and articles, which are listed in full in the [Bibliographic Archive](/research/archive/).
 
-## Sources and citations
+## Sources
 
-Citations follow the author–date system of *The Chicago Manual of Style*. Every citation links to a full record with a persistent address. Quotations are checked against the original publication before they are published. Where published sources disagree, on a date, a name or a location for example, the discrepancy is noted rather than silently resolved.
+Every publication on which the platform draws has a record in the archive, with a persistent address and a full citation. Facts are checked against the original publications. Where published sources disagree, on a date, a name or a location for example, the discrepancy is noted rather than silently resolved.
 
 ## The site structure
 

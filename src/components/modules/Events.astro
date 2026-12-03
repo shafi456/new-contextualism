@@ -119,15 +119,19 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
                   </dd>
                 </>
               )}
-              <dt class="label">Sources</dt>
-              <dd>
-                {e.data.sources.map((k, i) => (
-                  <>
-                    {i > 0 && '; '}
-                    <a href={`#ref-${k}`}>{cite.label(k)}</a>
-                  </>
-                ))}
-              </dd>
+              {cite.shown && (
+                <>
+                  <dt class="label">Sources</dt>
+                  <dd>
+                    {e.data.sources.map((k, i) => (
+                      <>
+                        {i > 0 && '; '}
+                        <a href={`#ref-${k}`}>{cite.label(k)}</a>
+                      </>
+                    ))}
+                  </dd>
+                </>
+              )}
             </dl>
             {rendered.get(e.id) && <div class="prose event__desc" set:html={rendered.get(e.id)} />}
             <Provenance kind={e.data.provenance} />

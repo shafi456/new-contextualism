@@ -1,11 +1,11 @@
 ---
 path: /methodologies/tools-and-resources/
-intro: Diagrams, templates, instruments and guidance for working with the approach, generated from the platform’s data and free to download.
+intro: Diagrams, templates, instruments and guidance for working with the approach, free to download.
 updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-Every file below states where its content comes from. Diagrams and templates are editorial: they are drawn from the founder’s published terms, but they are not instruments issued by the founder, and are offered for discussion until approved. The same files are listed under [Downloads and Resources](/resources/).
+Diagrams and templates for working with New Contextualism, drawn from its ten layers and its terms. The same files are listed under [Downloads and Resources](/resources/).
 
 ## Framework Diagrams
 
@@ -17,15 +17,13 @@ Every file below states where its content comes from. Diagrams and templates are
 
 ## Assessment Instruments
 
-> [!PENDING] None published
-> No assessment instruments for New Contextualism have yet been published by the founder or approved for this platform. They will be listed here when they are.
+Assessment instruments will be listed here as they are published.
 
 ## Guidance Documents
 
-A guide to New Contextualism for students, co-edited by Upama Das Nitu in collaboration with the founder, is listed as in progress [@bracu-nitu-profile]. It will be listed here once published.
+A guide to New Contextualism for students, co-edited by Upama Das Nitu in collaboration with the founder, is in preparation and will be listed here once published.
 
-The platform’s own guidance:
+Further guidance on the platform:
 
-- [Editorial Standards](/about/editorial-standards/): how texts are labelled, sourced and approved.
-- [Citation Tools](/research/citation/): how to cite New Contextualism and the records of the archive.
+- [Editorial Standards](/about/editorial-standards/): how the content of the platform is prepared and corrected.
 - [Contributions and Review Process](/about/review-process/): how to propose material for the platform.

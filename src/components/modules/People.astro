@@ -149,8 +149,8 @@ const ncWritings =
                     {a.title}, {a.organisation}
                   </span>
                   <span class="fact-group__meta">
-                    {a.period && `${a.period} · `}
-                    <a href={`#ref-${a.source}`}>{ref(a.source)}</a>
+                    {a.period}
+                    {cite.shown && <>{a.period && ' · '}<a href={`#ref-${a.source}`}>{ref(a.source)}</a></>}
                   </span>
                 </li>
               ))}
@@ -165,22 +165,24 @@ const ncWritings =
                     {e.degree}, {e.institution}
                   </span>
                   <span class="fact-group__meta">
-                    {e.year && `${e.year} · `}
-                    <a href={`#ref-${e.source}`}>{ref(e.source)}</a>
+                    {e.year}
+                    {cite.shown && <>{e.year && ' · '}<a href={`#ref-${e.source}`}>{ref(e.source)}</a></>}
                   </span>
                 </li>
               ))}
             </ul>
           </div>
           <div class="fact-group">
-            <h3 class="label">Affiliations, as stated in published biographies</h3>
+            <h3 class="label">Affiliations</h3>
             <ul role="list">
               {p.affiliations.map((a) => (
                 <li>
                   <span class="fact-group__main">{a.title}</span>
-                  <span class="fact-group__meta">
-                    <a href={`#ref-${a.source}`}>{ref(a.source)}</a>
-                  </span>
+                  {cite.shown && (
+                    <span class="fact-group__meta">
+                      <a href={`#ref-${a.source}`}>{ref(a.source)}</a>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -195,7 +197,8 @@ const ncWritings =
                     <span class="muted">{`, ${x.venue}`}</span>
                   </span>
                   <span class="fact-group__meta">
-                    {x.date} · <a href={`#ref-${x.source}`}>{ref(x.source)}</a>
+                    {x.date}
+                    {cite.shown && <> · <a href={`#ref-${x.source}`}>{ref(x.source)}</a></>}
                   </span>
                 </li>
               ))}

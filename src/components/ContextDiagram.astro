@@ -1,4 +1,5 @@
 ---
+import { settings } from '../lib/site';
 /**
  * The interactive contextual diagram: the ten contextual layers as nodes on a ring,
  * joined by the relations proposed between them.
@@ -193,14 +194,19 @@ const interactive = mode === 'interactive';
               <p class="ctx__keys">
                 <span class="label">In the founder’s terms</span>
                 <span>
-                  {d.data.keywords.join(', ')}{' '}
-                  <a class="ctx__cite" href={url(`/research/${d.data.keywordsSource}/`)}>
-                    ({reg.labels.get(d.data.keywordsSource)})
-                  </a>
+                  {d.data.keywords.join(', ')}
+                  {settings.showSources && (
+                    <>
+                      {' '}
+                      <a class="ctx__cite" href={url(`/research/${d.data.keywordsSource}/`)}>
+                        ({reg.labels.get(d.data.keywordsSource)})
+                      </a>
+                    </>
+                  )}
                 </span>
               </p>
               <div class="ctx__questions">
-                <p class="label">Questions it asks · editorial</p>
+                <p class="label">Questions it asks</p>
                 <ul role="list">
                   {d.data.questions.slice(0, 2).map((q) => (
                     <li>{q}</li>
@@ -208,7 +214,7 @@ const interactive = mode === 'interactive';
                 </ul>
               </div>
               <div class="ctx__relations">
-                <p class="label">Relations · editorial interpretation</p>
+                <p class="label">Relations</p>
                 <ul role="list">
                   {rel.map((r) => (
                     <li>

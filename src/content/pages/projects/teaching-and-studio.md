@@ -5,12 +5,12 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-New Contextualism has been developed for more than a decade in design studios at BRAC University, where the founder encourages students to undertake ‘a tenfold overlapping study of the broader context’ [@reza-2023-new-contextualism-path]. The projects documented on this platform from that teaching are:
+New Contextualism has been developed for more than a decade in design studios at BRAC University, where the founder guides students through a tenfold, overlapping study of the broader context of their sites. The projects documented from that teaching are:
 
 <!-- module: projects category="teaching" -->
 
 ## Further student work
 
-Other student projects, published by Arch-Bangla, Context BD and BRACU Express, state that they follow or are inspired by New Contextualism. They are listed below as published, but have not yet been documented as projects on this platform.
+Other student projects that follow or are inspired by New Contextualism have been published by Arch-Bangla, Context BD and BRACU Express.
 
 <!-- module: records collection="source" topic="student work" -->

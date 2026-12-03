@@ -55,9 +55,17 @@ export interface CiteContext {
   label: (key: string) => string;
   onCite?: (key: string) => void;
   href?: (key: string) => string;
+  /** Remove citations from the text instead of rendering them. */
+  hide?: boolean;
 }
 
 function citations(src: string, ctx: CiteContext): string {
+  // Hidden citations are removed with the space before them; the keys are still checked.
+  if (ctx.hide)
+    return src.replace(new RegExp(`[ \t]*${CITATION.source}`, 'g'), (_m, group: string) => {
+      group.split(';').map(cleanKey).forEach((k) => ctx.label(k));
+      return '';
+    });
   return src.replace(CITATION, (_match, group: string) => {
     const keys = group.split(';').map(cleanKey);
     const links = keys.map((key) => {

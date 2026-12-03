@@ -180,7 +180,7 @@ const ref = (key: string) => {
       )}
       {presentations.length > 0 && (
         <div class="presentations">
-          <p class="label">Other presentations by the founder, as listed in published sources</p>
+          <p class="label">Other presentations by the founder</p>
           <ul role="list">
             {presentations.map((x) => (
               <li>
@@ -189,7 +189,8 @@ const ref = (key: string) => {
                   <span class="muted">, {x.venue}</span>
                 </span>
                 <span class="presentations__meta">
-                  {x.date} · <a href={`#ref-${x.source}`}>{ref(x.source)}</a>
+                  {x.date}
+                  {cite.shown && <> · <a href={`#ref-${x.source}`}>{ref(x.source)}</a></>}
                 </span>
               </li>
             ))}

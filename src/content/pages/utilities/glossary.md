@@ -5,6 +5,6 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-Definitions are written by the editors and quote the published texts where they can. Where a term is the platform’s own, the definition says so.
+Terms used in New Contextualism and on this platform.
 
 <!-- module: glossary -->

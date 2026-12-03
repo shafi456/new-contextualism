@@ -5,14 +5,11 @@ updated: 2026-10-31
 provenance: proposed
 approval: pending
 ---
-> [!NOTE] No donations
-> The platform does not ask for or accept donations, and no fund has been set up in its name. If that changes, it will be announced here, with who holds the funds and how they are used.
-
-The most useful forms of support are contributions to the record.
+The most useful forms of support are contributions to the record. The platform does not ask for or accept donations.
 
 ## Share and cite
 
-Cite the founder’s published texts, and link to the records of the archive. See [Citation Tools](/research/citation/).
+Cite the founder’s published texts, and link to the records of the [archive](/research/archive/).
 
 ## Document work
 
@@ -24,8 +21,8 @@ Published responses, critical or not, help the approach develop. They can be pro
 
 ## Correct the record
 
-Report errors of fact, citation or attribution; see [Corrections and Updates](/about/corrections/).
+Report errors of fact or attribution; see [Corrections and Updates](/about/corrections/).
 
 ## Share images
 
-The projects on this platform are illustrated with abstract drawings until their authors supply photographs and drawings. If you hold the rights to images of a documented project, please write to the editors; see [Contact](/about/contact/).
+The projects on this platform are illustrated with abstract drawings until their authors supply photographs and drawings. If you hold the rights to images of a documented project, please get in touch; see [Contact](/about/contact/).

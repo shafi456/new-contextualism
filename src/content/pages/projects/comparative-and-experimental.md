@@ -7,7 +7,4 @@ approval: pending
 ---
 <!-- module: projects category="comparative" empty="No comparative or experimental studies have yet been documented." -->
 
-The proposal for the Al-Cazaba is classified here because the founder’s essay presents it as an exploration of how the philosophy ‘could guide the revitalisation of a historically layered Islamic fortress complex’ beyond Bengal, and as an example of ‘cross-cultural contextualism’ [@reza-2025-deltaic-bangladesh]. The classification is editorial.
-
-> [!PENDING] Awaiting documentation
-> No published study yet compares New Contextualism systematically with other approaches, or tests it experimentally. See [Critical Perspectives and Open Questions](/philosophy/critical-perspectives/).
+The proposal for the Al-Cazaba explores how the philosophy can guide the revitalisation of a historically layered Islamic fortress complex beyond Bengal. It is an example of cross-cultural contextualism: the same way of reading context, applied to a different place. See also [Critical Perspectives and Open Questions](/philosophy/critical-perspectives/).
