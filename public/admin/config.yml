@@ -788,7 +788,14 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: Role, name: role, widget: string, required: false }
       - { label: Summary, name: summary, widget: text }
-      - *sources
+      - label: Poster (optional)
+        name: poster
+        widget: object
+        required: false
+        collapsed: true
+        hint: A poster or flyer for the event or call for papers, shown beside it. JPG, PNG or WebP, upright works best. It appears only when its description and credit are filled in; visitors can click it to see it full size.
+        fields: *figure
+      - { <<: *sources, required: false }
       - { label: Registration link (forthcoming events), name: registration, widget: string, required: false }
       - { label: Deadline (calls for papers), name: deadline, widget: datetime, required: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
       - *draft

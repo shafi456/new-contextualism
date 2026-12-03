@@ -11,6 +11,7 @@ import { formatDate } from '../../lib/format';
 import { EVENT_TYPE_LABELS } from '../../lib/provenance';
 import { to } from '../../lib/routes';
 import Provenance from '../Provenance.astro';
+import { Image, getImage } from 'astro:assets';
 
 interface Props {
   reg: Registry;
@@ -29,6 +30,15 @@ const when = (e: EventEntry) =>
   e.data.end && e.data.end.getTime() !== e.data.start.getTime()
     ? `${formatDate(e.data.start)} – ${formatDate(e.data.end)}`
     : formatDate(e.data.start);
+// Each poster's full-size version, opened when the poster is clicked.
+const posters = new Map(
+  await Promise.all(
+    events
+      .filter((e) => e.data.poster)
+      .map(async (e) => [e.id, (await getImage({ src: e.data.poster!.src, width: 1600 })).src] as const),
+  ),
+);
+
 const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person and online' } as const;
 ---
 
@@ -51,16 +61,34 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
           <div class="event__when">
             <p class="event__date">{when(e)}</p>
             <p class="label">{eventIsUpcoming(e) ? 'Forthcoming' : 'Past event'}</p>
+            {e.data.poster && (
+              <figure class="event__poster">
+                <a href={posters.get(e.id)} target="_blank" rel="noopener" aria-label={`Open the poster for “${e.data.title}” full size`}>
+                  <Image src={e.data.poster.src} alt={e.data.poster.alt} widths={[320, 640]} sizes="(min-width: 900px) 18rem, 100vw" />
+                </a>
+                <figcaption class="small muted">
+                  {e.data.poster.caption && <>{e.data.poster.caption} </>}
+                  {e.data.poster.credit}
+                </figcaption>
+              </figure>
+            )}
           </div>
           <div class="event__body">
             <p class="label">
-              {EVENT_TYPE_LABELS[e.data.type]} · {FORMAT[e.data.format]}
+              {EVENT_TYPE_LABELS[e.data.type]}
+              {e.data.type !== 'call-for-papers' && <> · {FORMAT[e.data.format]}</>}
             </p>
             <h3 class="event__title" id={`${e.id}-title`}>
               {e.data.title}
             </h3>
             <p class="event__summary">{e.data.summary}</p>
             <dl class="facts event__facts">
+              {e.data.deadline && (
+                <>
+                  <dt class="label">Deadline</dt>
+                  <dd>{formatDate(e.data.deadline)}</dd>
+                </>
+              )}
               {e.data.location && (
                 <>
                   <dt class="label">Where</dt>
@@ -159,6 +187,30 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
 
   .event:target {
     background: linear-gradient(180deg, color-mix(in srgb, var(--sage) 28%, transparent), transparent 12rem);
+  }
+
+  .event__poster {
+    margin: 1.25rem 0 0;
+    max-width: 18rem;
+  }
+
+  .event__poster a {
+    display: block;
+    border: 1px solid var(--rule);
+  }
+
+  .event__poster a:hover {
+    border-color: var(--ink);
+  }
+
+  .event__poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .event__poster figcaption {
+    margin-top: 0.4rem;
   }
 
   .event__date {

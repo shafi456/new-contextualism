@@ -202,7 +202,7 @@ const publications = defineCollection({
 
 const events = defineCollection({
   loader: md('events'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     type: z.enum([
       'workshop',
@@ -232,7 +232,9 @@ const events = defineCollection({
       .array(z.object({ name: z.string(), role: z.string().optional() }))
       .default([]),
     summary: z.string(),
-    sources: z.array(z.string()).min(1, 'An event must cite at least one source.'),
+    sources: z.array(z.string()).default([]),
+    /** A poster for the event or call, shown beside it; used only with alternative text and a credit. */
+    poster: optionalFigure(image),
     registration: z.url().optional(),
     deadline: z.coerce.date().optional(),
     provenance: provenance.default('editorial-summary'),
