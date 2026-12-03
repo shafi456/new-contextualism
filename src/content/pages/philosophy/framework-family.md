@@ -1,16 +1,11 @@
 ---
 path: /philosophy/framework-family/
-intro: >-
-  New Contextualism provides an overarching intellectual foundation from which
-  specialised areas of research and application can develop.
-
-
-  As the philosophy continues to evolve, its principles can inform architectural design, urban development, heritage management, and other related fields. These areas require distinct methods of investigation while remaining connected through their shared concern for contextual understanding.
+intro: 'New Contextualism provides an overarching intellectual foundation from which specialised areas of research and application can develop.'
 updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-The platform’s structure names a family of frameworks developed from New Contextualism for particular fields. Of these, only New Contextualism itself is defined in published texts. The name New Contextual Heritage Management appears in the subtitle of a 2026 article. The others have not yet been defined in any source the editors have found. They are listed here with what the record does say about each field, and will be defined here once the founder has published or approved a definition.
+As the philosophy continues to evolve, its principles can inform architectural design, urban development, heritage management, and other related fields. These areas require distinct methods of investigation while remaining connected through their shared concern for contextual understanding.
 
 ## New Contextualism (NC)
 
@@ -24,6 +19,6 @@ New Contextual Urbanism extends the principles of New Contextualism into the pla
 
 New Contextual Heritage Management applies contextual thinking to the conservation, interpretation, and management of heritage environments. It considers heritage as more than the preservation of physical structures. Historical landscapes, cultural practices, community relationships, collective memory, and the continuing significance of a place are also essential considerations. Its emerging application seeks to connect heritage conservation with community participation, environmental responsibility, and sustainable development. See [Heritage Management](/methodologies/heritage-management/).
 
-## New Contextual Design Methodology (NCDM)
+## Contextual Intelligence (CI)
 
 Contextual Intelligence refers to the capacity to recognise, interpret, and respond to the complex conditions that influence a particular place. It involves understanding relationships between contextual dimensions, identifying their relative significance, and translating research into informed decisions. As a developing concept, it offers a potential direction for exploring how contextual knowledge can support architectural judgement, interdisciplinary collaboration, and responsible design. See [Contextual Intelligence](/methodologies/contextual-intelligence/).

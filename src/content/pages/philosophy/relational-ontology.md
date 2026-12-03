@@ -6,8 +6,6 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
->
-
 ## Understanding Context as Relational
 
 New Contextualism understands context as a dynamic system of relationships rather than a collection of independent physical or social characteristics.
@@ -17,8 +15,6 @@ A place is shaped by the continuous interaction of its people, landscape, climat
 For example, a settlement's geographical characteristics influence its ecological systems, patterns of occupation, economic activities, and infrastructure. These relationships subsequently affect its architectural forms, public spaces, and social organisation.
 
 Understanding context therefore requires examining not only individual conditions but also the relationships through which they influence one another.
-
-
 
 ## Interdependence of Contextual Conditions
 

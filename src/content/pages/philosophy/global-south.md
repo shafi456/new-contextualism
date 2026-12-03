@@ -1,22 +1,16 @@
 ---
 path: /philosophy/global-south/
-intro: >-
-  New Contextualism emerges from the architectural and geographical realities of
-  Bangladesh while engaging with broader international discussions on
-  architecture, urbanism, and sustainability.
-
-
-  Its development highlights the importance of recognising knowledge produced through local histories, environmental conditions, cultural practices, and everyday experiences.
-
-
-  Architectural discourse has frequently been influenced by universal models of modernisation and development. Although these models have contributed valuable knowledge and technological possibilities, their uncritical application can overlook the environmental, cultural, and socioeconomic differences between regions.
-
-
-  New Contextualism encourages a more critical engagement with such knowledge. It proposes that architectural ideas and methods should be evaluated through their relevance to the places in which they are applied.
+intro: 'New Contextualism emerges from the architectural and geographical realities of Bangladesh while engaging with broader international discussions on architecture, urbanism, and sustainability.'
 updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
+Its development highlights the importance of recognising knowledge produced through local histories, environmental conditions, cultural practices, and everyday experiences.
+
+Architectural discourse has frequently been influenced by universal models of modernisation and development. Although these models have contributed valuable knowledge and technological possibilities, their uncritical application can overlook the environmental, cultural, and socioeconomic differences between regions.
+
+New Contextualism encourages a more critical engagement with such knowledge. It proposes that architectural ideas and methods should be evaluated through their relevance to the places in which they are applied.
+
 ## Recognising Local Knowledge Systems
 
 Local and vernacular building traditions represent accumulated knowledge developed through generations of interaction with specific environments.
@@ -38,5 +32,3 @@ Different societies possess distinct environmental conditions, cultural systems,
 Its wider relevance lies in the possibility of applying a consistent analytical approach while allowing the interpretation and outcomes to respond to individual places.
 
 The philosophy therefore encourages dialogue between local knowledge and international architectural discourse, without treating either as universally sufficient.
-
-![]()

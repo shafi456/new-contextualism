@@ -7,7 +7,7 @@ approval: pending
 ---
 ## Purpose
 
-This platform represents a living philosophy and its originator. Readers should be able to tell where each statement comes from, so every factual statement is linked to a source.
+This platform represents a living philosophy and its originator. The texts of the Philosophy section are written or approved by the founder. Statements about projects, events, people and publications are linked to their sources, so that readers can tell where each comes from.
 
 ## Sources and citations
 
@@ -15,7 +15,7 @@ Citations follow the author–date system of *The Chicago Manual of Style*. Ever
 
 ## The site structure
 
-The platform is organised according to the structure of pages set out for it by those who commissioned it. Some of its headings name concepts that the published record does not yet define, such as a relational ontology or the frameworks related to New Contextualism. Where this is so, the page says so, sets out what the sources do say, and reserves a place for the founder’s definition. The structure is not itself a statement of the philosophy.
+The platform is organised according to the structure of pages set out for it by those who commissioned it. The structure is not itself a statement of the philosophy.
 
 ## What we do not publish
 
