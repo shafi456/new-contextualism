@@ -1,4 +1,5 @@
 {
+  "siteIcon": "../../assets/uploads/aj-10.jpg",
   "taglineApproved": false,
   "vision": {
     "text": "Built environments that are rooted in their places, just to the people who inhabit them, and prepared for the futures they will meet.",
@@ -16,7 +17,7 @@
   "institutionalLinks": [],
   "title": "New Contextualism",
   "showSources": false,
-  "prepublicationNote": "Texts are drawn from published sources and from editorial drafts awaiting the founder’s approval.",
+  "prepublicationNote": "",
   "contactEmail": "",
   "homeImage": {
     "src": "../../assets/uploads/all-diagrams-09.jpg",
