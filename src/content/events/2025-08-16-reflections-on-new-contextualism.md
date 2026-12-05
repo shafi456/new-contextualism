@@ -20,7 +20,7 @@ participants:
     role: MArch, London South Bank University; Architectural Assistant, Article 25
   - name: Rafa Mashiyat Zahid
     role: MArch, University of British Columbia
-  - name: Upama Das
+  - name: Upama Das Nitu
     role: Lecturer, BRAC University
 summary: An online symposium bringing together architects, educators and researchers to reflect on the approach in practice and pedagogy.
 sources: [contextbd-2025-symposium-listing, arch-bangla-2025-symposium-announcement]

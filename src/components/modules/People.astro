@@ -86,11 +86,6 @@ const ncWritings =
 {
   name === 'contributors' && (
     <div class="contributors">
-      <p class="small muted contributors__note">
-        Compiled automatically from the records, projects and events on this platform. Names are given as they appear in the
-        sources. Inclusion records a contribution; it does not imply membership of any organisation. A name links to the
-        person’s profile where there is one.
-      </p>
       <ol class="contributors__list" role="list">
         {contributors.map(([who, items]) => (
           <li>
@@ -125,9 +120,8 @@ const ncWritings =
             <figcaption class="small muted">{p.portrait.credit}</figcaption>
           </figure>
         ) : (
-          <div class="portrait-slot" role="img" aria-label="Placeholder: an approved portrait of the founder has not yet been supplied">
+          <div class="portrait-slot" aria-hidden="true">
             <span class="label">Portrait</span>
-            <span class="portrait-slot__note">An approved photograph of the founder will appear here.</span>
           </div>
         )}
       </div>
@@ -254,10 +248,6 @@ const ncWritings =
 
 <style>
   /* Contributors */
-  .contributors__note {
-    max-width: 34rem;
-    margin-bottom: 1.5rem;
-  }
 
   .contributors__list {
     margin: 0;
@@ -328,13 +318,6 @@ const ncWritings =
       var(--paper);
   }
 
-  .portrait-slot__note {
-    max-width: 14rem;
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: var(--ink-2);
-    background: var(--paper);
-  }
 
   .founder__main {
     display: grid;

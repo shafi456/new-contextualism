@@ -30,7 +30,6 @@ const SOURCE = {
 } as const;
 // A group whose page is not published is left out.
 const groups = Astro.props.groups.filter((k) => isPublic(SOURCE[k].path));
-const community = groups.some((k) => !SOURCE[k].pair);
 /** The group's name and subtitle: from the governance structure, or from its page. */
 const body = (k: Key) => {
   const b = governance.find((x) => x.path === SOURCE[k].path);
@@ -242,14 +241,6 @@ const sections = groups.map((k) => {
     ))
   }
 
-  {
-    !community && sections.some((s) => s.members.length > 0) && (
-      <p class="small muted members__note">
-        Profiles are compiled from publicly available sources and are being confirmed with each member. Contribution statements
-        describe each member’s role within the body; they are not a record of completed work.
-      </p>
-    )
-  }
 </div>
 
 <style>
@@ -459,12 +450,6 @@ const sections = groups.map((k) => {
     font-size: 0.6875rem;
   }
 
-  .members__note {
-    max-width: 40rem;
-    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-  }
 
   /* Profile panel */
   :global(html:has(dialog.mpanel[open])) {
