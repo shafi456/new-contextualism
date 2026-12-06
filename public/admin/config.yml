@@ -110,8 +110,8 @@ _sources: &sources
 
 _figure: &figure
   - { label: Image, name: src, widget: image, required: false, hint: Optional. Leave empty if there is no image yet. }
-  - { label: Alternative text (needed with an image), name: alt, widget: text, required: false, hint: Describe what the image shows for readers who cannot see it. }
-  - { label: Credit (needed with an image), name: credit, widget: string, required: false, hint: 'Author or rights holder, e.g. “Drawing: A. Rahman”.' }
+  - { label: 'Description (alt text) — REQUIRED for the image to appear', name: alt, widget: text, required: false, hint: 'Describe what the image shows, for people who cannot see it, e.g. “Site plan beside the Shitalaksya River”.' }
+  - { label: 'Credit — REQUIRED for the image to appear', name: credit, widget: string, required: false, hint: 'Who made the image or holds its rights, e.g. “Drawing: A. Rahman”. Without a description and a credit, the image is not shown.' }
   - { label: Caption, name: caption, widget: text, required: false }
 
 # The pages of the site structure. Their titles and numbers come from
@@ -371,8 +371,8 @@ collections:
               - { label: Designation, name: designation, widget: string, required: false }
               - { label: Affiliation, name: affiliation, widget: string, required: false }
               - { label: Portrait photograph, name: photo, widget: image, required: false, hint: 'JPG, PNG or WebP, ideally upright (4:5). The photograph appears only when a credit is filled in below; until then initials are shown.' }
-              - { label: Describe the photograph (alt text), name: photoAlt, widget: string, required: false }
-              - { label: Photograph credit (required with a photograph), name: photoCredit, widget: string, required: false }
+              - { label: Describe the photograph (alt text), name: photoAlt, widget: string, required: false, hint: 'e.g. “Portrait of Tanjina Khan”. If left empty, “Portrait of [name]” is used.' }
+              - { label: 'Photograph credit — REQUIRED for the photo to appear', name: photoCredit, widget: string, required: false, hint: 'Who took the photo, e.g. “Photo: A. Rahman” or “Courtesy of the member”. Without a credit, initials are shown instead of the photo.' }
               - { label: Biography, name: biography, widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], required: false }
               - label: Relevant work
                 name: work
