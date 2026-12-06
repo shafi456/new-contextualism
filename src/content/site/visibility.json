@@ -191,7 +191,7 @@
         {
           "title": "Timeline and Milestones",
           "path": "/community/timeline/",
-          "status": "published"
+          "status": "draft"
         },
         {
           "title": "Events",
@@ -231,7 +231,7 @@
         {
           "title": "Student Engagement and Opportunities",
           "path": "/community/students/",
-          "status": "published"
+          "status": "draft"
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "title": "Open Assembly",
           "path": "/governance/open-assembly/",
-          "status": "published"
+          "status": "draft"
         },
         {
           "title": "NC Student Nexus",
