@@ -44,6 +44,45 @@
   color-scheme: light;
 }
 
+/*
+ * Background presets, chosen by the editors in Site settings (palette). Each
+ * keeps body text, secondary text and the brick accent above WCAG AA contrast.
+ */
+:root[data-palette='white'] {
+  --paper: #ffffff;
+  --paper-2: #f3f2ef;
+  --rule: #dddbd5;
+  --ink-2: #65645d;
+}
+
+:root[data-palette='grey'] {
+  --paper: #eceeef;
+  --paper-2: #e2e5e7;
+  --rule: #cfd3d6;
+  --ink-2: #5f6163;
+  --sage: #b4b9b4;
+}
+
+:root[data-palette='sand'] {
+  --paper: #efe6d5;
+  --paper-2: #e6dac4;
+  --rule: #d4c7ae;
+  --ink-2: #5f5a50;
+  --brick: #9a4532;
+}
+
+:root[data-palette='dark'] {
+  --paper: #1d1d1a;
+  --paper-2: #2a2a26;
+  --ink: #ecebe4;
+  --ink-2: #b0aea5;
+  --grey: #8f8d85;
+  --rule: #3e3d37;
+  --brick: #e08f78;
+  --sage: #5d6052;
+  color-scheme: dark;
+}
+
 /* ------------------------------------------------------------------ Reset */
 
 *,

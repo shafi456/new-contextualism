@@ -40,6 +40,8 @@ const settingsSchema = z.object({
   /** Whether search engines may index the site. */
   searchEngines: z.boolean().default(false),
   prepublicationNote: z.string().default(''),
+  /** The site's background colour, chosen from presets (see src/styles/global.css). */
+  palette: z.enum(['paper', 'white', 'grey', 'sand', 'dark']).default('paper'),
   /** A picture for the top of the home page, in place of the drawing. Used only with alt text and a credit. */
   homeImage: z
     .object({ src: z.string().nullish(), alt: z.string().nullish(), credit: z.string().nullish(), caption: z.string().nullish() })

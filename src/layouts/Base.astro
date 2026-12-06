@@ -25,6 +25,8 @@ const fullTitle = title ? `${title} Â· ${settings.title}` : `${settings.title} â
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 // Search engines index the site only when the editors allow it (Site settings).
 const robots = noindex || !settings.searchEngines ? 'noindex, nofollow' : undefined;
+// The background chosen in Site settings; the colours are defined in global.css.
+const THEME_COLOR = { paper: '#f1efe9', white: '#ffffff', grey: '#eceeef', sand: '#efe6d5', dark: '#1d1d1a' } as const;
 // The site's icon: one uploaded in Site settings, as square PNGs, or the default mark.
 const iconAsset = uploadedImage(settings.siteIcon ?? undefined, 'Site icon');
 const icons = iconAsset
@@ -33,7 +35,7 @@ const icons = iconAsset
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-palette={settings.palette}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +49,7 @@ const icons = iconAsset
     <meta property="og:type" content={type} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#f1efe9" />
+    <meta name="theme-color" content={THEME_COLOR[settings.palette]} />
     <meta name="generator" content={Astro.generator} />
     {
       icons ? (

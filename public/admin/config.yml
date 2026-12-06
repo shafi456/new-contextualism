@@ -211,6 +211,18 @@ collections:
             required: false
             hint: When off, every page asks search engines not to list it.
           - { label: Pre-publication note, name: prepublicationNote, widget: string, required: false, hint: Shown in the notice when the pre-publication edition is on. }
+          - label: Background colour
+            name: palette
+            widget: select
+            default: paper
+            required: false
+            hint: The background of the whole site. Each choice keeps the text easy to read. The site updates about three minutes after publishing.
+            options:
+              - { label: 'Warm paper (original)', value: paper }
+              - { label: 'Pure white', value: white }
+              - { label: 'Cool grey', value: grey }
+              - { label: 'Soft sand', value: sand }
+              - { label: 'Dark (light text on charcoal)', value: dark }
           - label: Home page image (optional)
             name: homeImage
             widget: object
