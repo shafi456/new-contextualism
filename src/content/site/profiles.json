@@ -80,7 +80,9 @@
           "label": "LinkedIn profile",
           "url": "https://bd.linkedin.com/in/golam-ahammad-sunny-5950912ba"
         }
-      ]
+      ],
+      "photo": "../../assets/uploads/af4cf2e6-4d8a-4ca8-b82b-874cea4ff9be.png",
+      "photoAlt": "abc"
     },
     {
       "name": "Ruaida Akter",
