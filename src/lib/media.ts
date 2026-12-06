@@ -36,9 +36,9 @@ export function projectMedia(project: Project): Media {
   if (cover) {
     return {
       src: cover.src,
-      alt: cover.alt,
+      alt: cover.alt || `${project.data.title}`,
       caption: cover.caption ?? project.data.title,
-      credit: cover.credit,
+      credit: cover.credit || undefined,
       abstract: false,
     };
   }

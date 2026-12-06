@@ -215,9 +215,8 @@ people.forEach((p) => {
 /**
  * A group's published members, each with the person's shared profile. A
  * member whose person is missing from the list of people is left out, with a
- * warning in the build log. Every photograph needs a credit: one saved
- * without a credit is not shown (the profile shows initials), rather than
- * stopping the site from updating.
+ * warning in the build log. A photograph is shown as soon as it is uploaded;
+ * its credit is optional.
  */
 function members(json: unknown, where: string) {
   return groupSchema
@@ -229,8 +228,7 @@ function members(json: unknown, where: string) {
         console.warn(`${where}: "${m.person}" is not in the list of people, so is not shown.`);
         return [];
       }
-      const photo = p.photo && p.photoCredit?.trim() ? p.photo : undefined;
-      if (p.photo && !photo) console.warn(`${where}: the photograph of ${p.name} has no credit, so it is not shown.`);
+      const photo = p.photo || undefined;
       return [{ ...p, photo, status: m.status, publishAt: m.publishAt, contribution: m.contribution, role: m.role }];
     });
 }

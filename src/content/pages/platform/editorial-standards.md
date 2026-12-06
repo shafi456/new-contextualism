@@ -23,7 +23,7 @@ We do not publish quotations, manifestos, endorsements or affiliations that cann
 
 ## Images
 
-Every image carries a credit and alternative text. Drawings made for the platform are labelled as original editorial drawings. Abstract plates that accompany projects are not representations of those projects. Photographs and drawings of projects are published only with the permission of their authors.
+Images are credited to their makers wherever the credit is known. Drawings made for the platform are labelled as original editorial drawings. Abstract plates that accompany projects are not representations of those projects. Photographs and drawings of projects are published only with the permission of their authors.
 
 ## Corrections
 

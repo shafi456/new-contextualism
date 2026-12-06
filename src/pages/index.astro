@@ -84,8 +84,7 @@ const community = open([
 
 // The picture at the top: one chosen in Site settings, if it has alt text and a credit; otherwise the drawing.
 const home = settings.homeImage;
-const homeAsset = home?.alt?.trim() && home?.credit?.trim() ? uploadedImage(home.src ?? undefined, 'Home page image') : undefined;
-if (home?.src && !homeAsset) console.warn('Home page image: it needs alt text and a credit, so the drawing is shown instead.');
+const homeAsset = uploadedImage(home?.src ?? undefined, 'Home page image');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -129,7 +128,7 @@ const jsonLd = {
       </div>
       {
         homeAsset ? (
-          <Plate class="hero__plate" src={homeAsset} alt={home!.alt!} caption={home!.caption ?? undefined} credit={home!.credit!} eager reveal={false} sizes="100vw" />
+          <Plate class="hero__plate" src={homeAsset} alt={home?.alt?.trim() || home?.caption?.trim() || 'New Contextualism'} caption={home?.caption || undefined} credit={home?.credit?.trim() || undefined} eager reveal={false} sizes="100vw" />
         ) : (
           <Plate
             class="hero__plate"

@@ -64,7 +64,7 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
             {e.data.poster && (
               <figure class="event__poster">
                 <a href={posters.get(e.id)} target="_blank" rel="noopener" aria-label={`Open the poster for “${e.data.title}” full size`}>
-                  <Image src={e.data.poster.src} alt={e.data.poster.alt} widths={[320, 640]} sizes="(min-width: 900px) 18rem, 100vw" />
+                  <Image src={e.data.poster.src} alt={e.data.poster.alt || `Poster for “${e.data.title}”`} widths={[320, 640]} sizes="(min-width: 900px) 18rem, 100vw" />
                 </a>
                 <figcaption class="small muted">
                   {e.data.poster.caption && <>{e.data.poster.caption} </>}

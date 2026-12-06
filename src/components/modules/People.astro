@@ -116,8 +116,8 @@ const ncWritings =
       <div class="founder__portrait">
         {p.portrait ? (
           <figure>
-            <Image src={p.portrait.src} alt={p.portrait.alt} widths={[400, 800, 1200]} sizes="(min-width: 1080px) 24vw, 100vw" />
-            <figcaption class="small muted">{p.portrait.credit}</figcaption>
+            <Image src={p.portrait.src} alt={p.portrait.alt || `Portrait of ${p.name}`} widths={[400, 800, 1200]} sizes="(min-width: 1080px) 24vw, 100vw" />
+            {p.portrait.credit && <figcaption class="small muted">{p.portrait.credit}</figcaption>}
           </figure>
         ) : (
           <div class="portrait-slot" aria-hidden="true">

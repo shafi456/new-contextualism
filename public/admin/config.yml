@@ -110,8 +110,8 @@ _sources: &sources
 
 _figure: &figure
   - { label: Image, name: src, widget: image, required: false, hint: Optional. Leave empty if there is no image yet. }
-  - { label: 'Description (alt text) — REQUIRED for the image to appear', name: alt, widget: text, required: false, hint: 'Describe what the image shows, for people who cannot see it, e.g. “Site plan beside the Shitalaksya River”.' }
-  - { label: 'Credit — REQUIRED for the image to appear', name: credit, widget: string, required: false, hint: 'Who made the image or holds its rights, e.g. “Drawing: A. Rahman”. Without a description and a credit, the image is not shown.' }
+  - { label: Description (optional), name: alt, widget: text, required: false, hint: 'What the image shows, for people who cannot see it.' }
+  - { label: Credit (optional), name: credit, widget: string, required: false, hint: 'Who made the image, e.g. “Drawing: A. Rahman”.' }
   - { label: Caption, name: caption, widget: text, required: false }
 
 # The pages of the site structure. Their titles and numbers come from
@@ -228,7 +228,7 @@ collections:
             widget: object
             required: false
             collapsed: true
-            hint: The large picture at the top of the home page. Leave empty to show the drawing. The picture is used only when its description and credit are filled in.
+            hint: The large picture at the top of the home page. Leave empty to show the drawing.
             fields:
               - { label: Image, name: src, widget: image, required: false, hint: 'JPG, PNG or WebP, landscape, at least 1800 pixels wide.' }
               - { label: Describe the image (alt text), name: alt, widget: string, required: false }
@@ -370,9 +370,9 @@ collections:
               - { label: Name, name: name, widget: string }
               - { label: Designation, name: designation, widget: string, required: false }
               - { label: Affiliation, name: affiliation, widget: string, required: false }
-              - { label: Portrait photograph, name: photo, widget: image, required: false, hint: 'JPG, PNG or WebP, ideally upright (4:5). The photograph appears only when a credit is filled in below; until then initials are shown.' }
+              - { label: Portrait photograph, name: photo, widget: image, required: false, hint: 'JPG, PNG or WebP, ideally upright (4:5). Initials are shown until a photograph is added.' }
               - { label: Describe the photograph (alt text), name: photoAlt, widget: string, required: false, hint: 'e.g. “Portrait of Tanjina Khan”. If left empty, “Portrait of [name]” is used.' }
-              - { label: 'Photograph credit — REQUIRED for the photo to appear', name: photoCredit, widget: string, required: false, hint: 'Who took the photo, e.g. “Photo: A. Rahman” or “Courtesy of the member”. Without a credit, initials are shown instead of the photo.' }
+              - { label: Photograph credit (optional), name: photoCredit, widget: string, required: false, hint: 'Who took the photo, e.g. “Photo: A. Rahman”.' }
               - { label: Biography, name: biography, widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], required: false }
               - label: Relevant work
                 name: work
@@ -598,7 +598,7 @@ collections:
               - { label: Medium, value: medium }
               - { label: Low, value: low }
           - { label: Findings and implications, name: note, widget: markdown, modes: [raw], required: false }
-          - { label: Image (optional), name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: A map, diagram or photograph for this layer. It appears when its description and credit are filled in. }
+          - { label: Image (optional), name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: A map, diagram or photograph for this layer. }
 
       - { label: Design Decisions, name: decisions, widget: markdown, modes: [raw], required: false, hint: The main design decisions and why they were made. }
 
@@ -608,7 +608,7 @@ collections:
         required: false
         label_singular: image
         summary: '{{fields.caption}}'
-        hint: Concept, form generation and other diagrams, in order. Write each step in the caption. Each image needs a short description and a credit.
+        hint: Concept, form generation and other diagrams, in order. Write each step in the caption.
         fields: *figure
       - label: Plans
         name: plans
@@ -616,7 +616,7 @@ collections:
         required: false
         label_singular: image
         summary: '{{fields.caption}}'
-        hint: Add as many as you like. Each image needs a short description and a credit to appear. Visitors can click an image to see it full size.
+        hint: Add as many as you like. Visitors can click an image to see it full size.
         fields: *figure
       - label: Sections
         name: sections
@@ -624,7 +624,7 @@ collections:
         required: false
         label_singular: image
         summary: '{{fields.caption}}'
-        hint: Add as many as you like. Each image needs a short description and a credit to appear. Visitors can click an image to see it full size.
+        hint: Add as many as you like. Visitors can click an image to see it full size.
         fields: *figure
       - label: Other Images
         name: gallery
@@ -632,7 +632,7 @@ collections:
         required: false
         label_singular: image
         summary: '{{fields.caption}}'
-        hint: Renders, models, photographs and other images. Each image needs a short description and a credit.
+        hint: Renders, models, photographs and other images.
         fields: *figure
 
       - label: Publication Links
@@ -860,7 +860,7 @@ collections:
         widget: object
         required: false
         collapsed: true
-        hint: A poster or flyer for the event or call for papers, shown beside it. JPG, PNG or WebP, upright works best. It appears only when its description and credit are filled in; visitors can click it to see it full size.
+        hint: A poster or flyer for the event or call for papers, shown beside it. JPG, PNG or WebP, upright works best. Visitors can click it to see it full size.
         fields: *figure
       - { <<: *sources, required: false }
       - { label: Registration link (forthcoming events), name: registration, widget: string, required: false }

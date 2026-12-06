@@ -32,13 +32,13 @@ const full = await Promise.all(figures.map(async (f) => (await getImage({ src: f
       {figures.map((f, i) => (
         <li>
           <figure>
-            <a href={full[i]} target="_blank" rel="noopener" aria-label={`Open “${f.alt}” full size`}>
-              <Image src={f.src} alt={f.alt} widths={[480, 960, 1440]} sizes={wide || figures.length === 1 ? '(min-width: 1080px) 50vw, 100vw' : '(min-width: 1080px) 30vw, (min-width: 640px) 45vw, 100vw'} />
+            <a href={full[i]} target="_blank" rel="noopener" aria-label={`Open “${f.alt || f.caption || 'image'}” full size`}>
+              <Image src={f.src} alt={f.alt || f.caption || 'Project image'} widths={[480, 960, 1440]} sizes={wide || figures.length === 1 ? '(min-width: 1080px) 50vw, 100vw' : '(min-width: 1080px) 30vw, (min-width: 640px) 45vw, 100vw'} />
             </a>
             <figcaption>
               {numbered && <span class="figs__step label">Step {i + 1}</span>}
               {f.caption && <span class="figs__caption">{f.caption}</span>}
-              <span class="figs__credit small muted">{f.credit}</span>
+              {f.credit && <span class="figs__credit small muted">{f.credit}</span>}
             </figcaption>
           </figure>
         </li>

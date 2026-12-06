@@ -28,25 +28,15 @@ const md = (folder: string) =>
 const figure = (image: () => any) =>
   z.object({
     src: image(),
-    alt: z.string().min(1, 'Every image needs alternative text.'),
-    credit: z.string().min(1, 'Every image needs a credit.'),
+    // The description and credit are optional: an image is shown as soon as
+    // it is uploaded. Without a description, the caption or a generic one is used.
+    alt: z.string().default(''),
+    credit: z.string().default(''),
     caption: z.string().optional(),
   });
 
-/**
- * Images are optional in the editor: an entry saved without an image is
- * ignored. An image saved without its alternative text or credit is also left
- * out, with a warning in the build log, so the site keeps updating.
- */
-const hasImage = (v: unknown) => {
-  if (!v || typeof v !== 'object') return false;
-  const f = v as { src?: unknown; alt?: unknown; credit?: unknown };
-  if (!f.src) return false;
-  const ok = (x: unknown) => typeof x === 'string' && x.trim().length > 0;
-  if (ok(f.alt) && ok(f.credit)) return true;
-  console.warn(`Image ${String(f.src)} is not shown: it needs alternative text and a credit.`);
-  return false;
-};
+/** Images are optional in the editor: an entry saved without an image file is ignored. */
+const hasImage = (v: unknown) => !!v && typeof v === 'object' && !!(v as { src?: unknown }).src;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const optionalFigure = (image: () => any) => z.preprocess((v) => (hasImage(v) ? v : undefined), figure(image).optional());
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
