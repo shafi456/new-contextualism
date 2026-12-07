@@ -1,14 +1,22 @@
 ---
-title: "New Contextualism Part 02 — From Theory to Practice: Where Does Your Project Stand?"
+title: "New Contextualism Part 02 — From Theory to Practice: Where Does Your
+  Project Stand?"
 type: call-for-papers
 start: 2026-11-09
-deadline: 2026-11-25
+end: 1907-01-02
 format: online
-summary: An invitation to architecture students, academics, researchers and professionals to share how their projects respond to context and engage with the principles of New Contextualism, in the second part of the New Contextualism symposium.
-registration: https://forms.gle/TX7PYMidnZjWLfQg7
+programme: []
+summary: An invitation to architecture students, academics, researchers and
+  professionals to share how their projects respond to context and engage with
+  the principles of New Contextualism, in the second part of the New
+  Contextualism symposium.
 poster:
   src: ../../assets/uploads/new-contextualism-part-02-call-poster.jpg
-  alt: "Poster in yellow and charcoal: “How can New Contextualism offer a better way of responding to context in your field?”, with the speaker brief, who can apply, and how to submit an idea."
+  alt: "Poster in yellow and charcoal: “How can New Contextualism offer a better
+    way of responding to context in your field?”, with the speaker brief, who
+    can apply, and how to submit an idea."
+registration: https://forms.gle/TX7PYMidnZjWLfQg7
+deadline: 2026-11-25
 ---
 How does your architectural or urban design project respond to its context? How do your design decisions engage with the principles of New Contextualism?
 
