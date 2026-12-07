@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Provenance from '../../components/Provenance.astro';
@@ -8,7 +9,7 @@ import { citations, listed, registry } from '../../lib/content';
 import { isPublic } from '../../lib/visibility';
 import { apa, bibtex, chicago, pubYear, ris } from '../../lib/cite';
 import { displayName, formatDate, joinList } from '../../lib/format';
-import { COLLECTION_LABELS, TYPE_LABELS } from '../../lib/provenance';
+import { COLLECTION_LABELS, TYPE_LABELS, STAGE_LABELS } from '../../lib/provenance';
 import { to } from '../../lib/routes';
 import { url } from '../../lib/url';
 
@@ -75,7 +76,10 @@ const jsonLd = {
     {d.archived && <p class="pending archived">This record is archived. It is kept at this address for reference.</p>}
 
     <header class="record-page__header">
-      <p class="label">{typeLabel}{year ? ` · ${year}` : ''}</p>
+      <p class="label">
+        {typeLabel}
+        {d.stage !== 'published' ? ` · ${STAGE_LABELS[d.stage]}${d.expectedYear ? `, expected ${d.expectedYear}` : ''}` : year ? ` · ${year}` : ''}
+      </p>
       <h1 class="record-page__title">{d.title}</h1>
       {
         (d.authors.length > 0 || d.editors.length > 0) && (
@@ -92,6 +96,12 @@ const jsonLd = {
 
     <div class="grid record-page__body">
       <div class="record-page__main">
+        {d.cover && (
+          <figure class="record-page__cover">
+            <Image src={d.cover.src} alt={d.cover.alt || `Cover of “${d.title}”`} widths={[320, 640]} sizes="16rem" />
+            {d.cover.credit && <figcaption class="small muted">{d.cover.credit}</figcaption>}
+          </figure>
+        )}
         {
           abstract ? (
             <section aria-labelledby="abstract-title">
@@ -345,6 +355,18 @@ const jsonLd = {
 </Base>
 
 <style>
+  .record-page__cover {
+    max-width: 16rem;
+    margin: 0 0 2rem;
+  }
+
+  .record-page__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+
   .archived {
     margin-top: 1.5rem;
   }

@@ -4,7 +4,7 @@
  * nothing is sent to a server.
  */
 import type { APIRoute } from 'astro';
-import { listed, registry } from '../lib/content';
+import { forthcoming, listed, registry } from '../lib/content';
 import { displayName, slugify, stripMarkdown } from '../lib/format';
 import { EVENT_TYPE_LABELS, STATUS_LABELS, TYPE_LABELS } from '../lib/provenance';
 import { HOME, PLATFORM, SECTIONS, UTILITIES, isOverview, isPublic } from '../lib/ia';
@@ -78,7 +78,7 @@ export const GET: APIRoute = async () => {
     });
   }
 
-  for (const p of listed(reg.publications)) {
+  for (const p of [...listed(reg.publications), ...forthcoming(reg)]) {
     const d = p.data;
     out.push({
       t: d.title,

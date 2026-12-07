@@ -42,6 +42,7 @@ export const MODULES = {
   archive: [],
   bibliography: ['collection', 'grouped'],
   lectures: [],
+  forthcoming: [],
   events: ['type', 'empty'],
   contributors: [],
   'community-contributors': [],

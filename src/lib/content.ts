@@ -242,8 +242,17 @@ export function relationsFor(id: string): (Relation & { other: string })[] {
     .map((r) => ({ ...r, other: r.a === id ? r.b : r.a }));
 }
 
-export function listed<T extends { data: { archived?: boolean } }>(items: T[]): T[] {
-  return items.filter((i) => !i.data.archived);
+export function listed<T extends { data: { archived?: boolean; stage?: string } }>(items: T[]): T[] {
+  // Archived entries, and publications not yet published, leave the lists.
+  return items.filter((i) => !i.data.archived && (!i.data.stage || i.data.stage === 'published'));
+}
+
+/** Work not yet published: in press first, then under review, then in preparation. */
+export function forthcoming(reg: Registry): Publication[] {
+  const ORDER = ['in-press', 'under-review', 'in-preparation'];
+  return reg.publications
+    .filter((p) => !p.data.archived && p.data.stage !== 'published')
+    .sort((a, b) => ORDER.indexOf(a.data.stage) - ORDER.indexOf(b.data.stage) || (a.data.expectedYear ?? 9999) - (b.data.expectedYear ?? 9999));
 }
 
 export function archiveRecords(reg: Registry): Publication[] {

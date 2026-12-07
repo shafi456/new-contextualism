@@ -150,7 +150,7 @@ const projects = defineCollection({
 
 const publications = defineCollection({
   loader: md('publications'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     /** "Family, Given" for people; organisations as written. */
     authors: z.array(z.string()).default([]),
@@ -201,6 +201,15 @@ const publications = defineCollection({
     dimensions: z.array(z.string()).default([]),
     topics: z.array(z.string()).default([]),
     summary: z.string().optional(),
+    /**
+     * Where the work stands. Anything not yet published is listed under
+     * Forthcoming instead of with the published work.
+     */
+    stage: z.enum(['published', 'in-preparation', 'under-review', 'in-press']).default('published'),
+    /** For forthcoming work: the year it is expected. */
+    expectedYear: z.number().int().optional(),
+    /** A cover, e.g. of a forthcoming book. */
+    cover: optionalFigure(image),
     event: z.string().optional(),
     citedBy: z.array(z.string()).default([]),
     provenance: provenance.default('published-source'),

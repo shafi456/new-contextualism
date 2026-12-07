@@ -7,7 +7,7 @@ import Quote from '../components/Quote.astro';
 import DimensionGrid from '../components/DimensionGrid.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import RecordList from '../components/RecordList.astro';
-import { archiveRecords, eventIsUpcoming, listed, registry } from '../lib/content';
+import { archiveRecords, eventIsUpcoming, forthcoming, listed, registry } from '../lib/content';
 import { HERO_PLATE } from '../lib/media';
 import { uploadedImage } from '../lib/profiles';
 import { settings } from '../lib/site';
@@ -27,6 +27,7 @@ const counts = (['completed', 'ongoing', 'conceptual'] as const).map((s) => ({
 }));
 const allRecords = archiveRecords(reg);
 const latest = allRecords.slice(0, 5);
+const upcomingWork = forthcoming(reg).slice(0, 4);
 const years = allRecords.map((p) => pubYear(p) ?? 0).filter(Boolean);
 const types = new Set(allRecords.map((p) => p.data.type));
 const upcoming = reg.events.filter((e) => eventIsUpcoming(e));
@@ -386,7 +387,14 @@ const jsonLd = {
           </p>
         </div>
       </div>
+      {upcomingWork.length > 0 && (
+        <div class="archive__forthcoming" data-reveal>
+          <p class="label">Forthcoming</p>
+          <RecordList reg={reg} records={upcomingWork} compact />
+        </div>
+      )}
       <div data-reveal>
+        {upcomingWork.length > 0 && <p class="label archive__latest">Latest</p>}
         <RecordList reg={reg} records={latest} compact />
       </div>
       <p class="more">
@@ -767,6 +775,15 @@ const jsonLd = {
   }
 
   /* 0.8 Research */
+  .archive__forthcoming {
+    margin-bottom: 2.5rem;
+  }
+
+  .archive__forthcoming > .label,
+  .archive__latest {
+    margin-bottom: 0.5rem;
+  }
+
   .archive__stats {
     color: var(--ink);
   }

@@ -728,7 +728,19 @@ collections:
       - { label: Collection, field: collection }
       - { label: Type, field: type }
     fields:
-      - { label: Title, name: title, widget: string, hint: As published. }
+      - { label: Title, name: title, widget: string, hint: As published, or the working title. }
+      - label: Status
+        name: stage
+        widget: select
+        default: published
+        required: false
+        hint: Anything not yet published is shown under Forthcoming (on Research › Publications and the home page). When it is published, change this to Published and add the date and link.
+        options:
+          - { label: Published, value: published }
+          - { label: In preparation, value: in-preparation }
+          - { label: Under review, value: under-review }
+          - { label: In press, value: in-press }
+      - { label: Expected year (forthcoming work only), name: expectedYear, widget: number, value_type: int, required: false }
       - { label: Authors, name: authors, widget: list, required: false, hint: '“Family, Given” for people (e.g. “Reza, Mohammad Habib”); organisations as written.' }
       - { label: Editors, name: editors, widget: list, required: false }
       - label: Date of publication
@@ -793,6 +805,7 @@ collections:
       - *dimensions
       - { label: Topics, name: topics, widget: list, required: false }
       - { label: One-line summary, name: summary, widget: text, required: false }
+      - { label: Cover image (optional, e.g. of a book), name: cover, widget: object, required: false, collapsed: true, fields: *figure }
       - label: Event
         name: event
         widget: relation
@@ -804,7 +817,7 @@ collections:
       - { <<: *sources, label: Cited in, name: citedBy, required: false }
       - *draft
       - *archived
-      - { label: Abstract (editorial), name: body, widget: markdown, required: false }
+      - { label: Abstract, name: body, widget: markdown, required: false }
 
   - name: events
     label: Events

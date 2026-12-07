@@ -82,6 +82,14 @@ export const TYPE_LABELS: Record<string, string> = {
   thesis: 'Thesis',
 };
 
+/** Where a work stands, for forthcoming work. */
+export const STAGE_LABELS: Record<string, string> = {
+  published: 'Published',
+  'in-preparation': 'In preparation',
+  'under-review': 'Under review',
+  'in-press': 'In press',
+};
+
 export const COLLECTION_LABELS: Record<string, string> = {
   'new-contextualism': 'New Contextualism',
   founder: 'Founder’s earlier scholarship',

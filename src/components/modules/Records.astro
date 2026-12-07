@@ -5,7 +5,7 @@
  * whole collection; and lectures and presentations.
  */
 import type { Cite, Publication, Registry } from '../../lib/content';
-import { archiveRecords, founder, listed } from '../../lib/content';
+import { archiveRecords, forthcoming, founder, listed } from '../../lib/content';
 import { pubYear } from '../../lib/cite';
 import { displayName, familyName } from '../../lib/format';
 import { COLLECTION_LABELS, TYPE_LABELS } from '../../lib/provenance';
@@ -13,7 +13,7 @@ import RecordList from '../RecordList.astro';
 import Bibliography from '../Bibliography.astro';
 
 interface Props {
-  name: 'records' | 'archive' | 'bibliography' | 'lectures';
+  name: 'records' | 'archive' | 'bibliography' | 'lectures' | 'forthcoming';
   reg: Registry;
   cite: Cite;
   /** The page the list is on; on the Research and Publications pages each record shows its abstract. */
@@ -63,6 +63,9 @@ const bibKeys =
         .filter((p) => list(attrs.collection ?? 'reference').includes(p.data.collection))
         .map((p) => p.id)
     : [];
+
+// Forthcoming work
+const upcoming = name === 'forthcoming' ? forthcoming(reg) : [];
 
 // Lectures
 const lectures = name === 'lectures' ? archiveRecords(reg).filter((p) => p.data.type === 'lecture') : [];
@@ -168,6 +171,16 @@ const ref = (key: string) => {
   )
 }
 
+{
+  name === 'forthcoming' && upcoming.length > 0 && (
+    <section class="forthcoming" aria-labelledby="forthcoming-title">
+      <h2 id="forthcoming-title">Forthcoming</h2>
+      <p class="forthcoming__intro">Books, articles and other work in preparation, under review or in press.</p>
+      <RecordList reg={reg} records={upcoming} abstracts />
+    </section>
+  )
+}
+
 {name === 'bibliography' && <Bibliography reg={reg} keys={bibKeys} heading="" headingLevel={2} grouped={attrs.grouped !== 'false'} />}
 
 {
@@ -205,6 +218,15 @@ const ref = (key: string) => {
 }
 
 <style>
+  .forthcoming {
+    margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .forthcoming__intro {
+    margin: 0.5rem 0 1rem;
+    color: var(--ink-2);
+  }
+
   .archive-filters {
     margin-bottom: 2.5rem;
   }
