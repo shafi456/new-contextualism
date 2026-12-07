@@ -52,6 +52,9 @@ const DIRECTORY: Record<string, ModuleName> = {
   '/governance/nc-student-nexus/': 'student-nexus',
 };
 const segments = parseModules(entry.body, where);
+// Open calls (e.g. for university representatives) are announced on the pages they concern.
+const OPEN_CALL_PAGES = ['/governance/pedagogical-nodes/', '/governance/nc-student-nexus/', '/community/students/'];
+if (OPEN_CALL_PAGES.includes(entry.data.path)) segments.unshift({ kind: 'module', name: 'open-calls', attrs: { type: 'open-call' } });
 const has = (name: ModuleName) => segments.some((s) => s.kind === 'module' && s.name === name);
 const dir = DIRECTORY[entry.data.path];
 if (dir && !has(dir)) segments.push({ kind: 'module', name: dir, attrs: {} });

@@ -229,6 +229,7 @@ const events = defineCollection({
       'seminar',
       'conference',
       'call-for-papers',
+      'open-call',
       'exhibition',
     ]),
     start: z.coerce.date(),

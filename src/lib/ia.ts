@@ -366,7 +366,7 @@ export const ALL_SECTIONS: IaSection[] = [
         summary: 'Where the approach is taught and used.',
         items: ['Institutions and Programmes', 'Practitioners and Studios', 'Courses Using New Contextualism', 'Documented Use Cases'],
       },
-      { number: '5.7', title: 'Calls for Papers and Contributions', short: 'Calls for Papers', path: '/community/calls/', summary: 'Open calls.' },
+      { number: '5.7', title: 'Calls and Opportunities', path: '/community/calls/', summary: 'Calls for papers, university representatives and other contributions.' },
       { number: '5.8', title: 'Community Submissions', path: '/community/submissions/', summary: 'How to submit work to the platform.' },
       {
         number: '5.9',

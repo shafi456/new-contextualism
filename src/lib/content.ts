@@ -269,6 +269,17 @@ export function projectsForDimension(reg: Registry, id: string): Project[] {
   return listed(reg.projects).filter((p) => p.data.layers.includes(id));
 }
 
+/** Calls for papers and open calls. */
+export const CALL_TYPES = ['call-for-papers', 'open-call'];
+
+/** Calls whose deadline has not passed (a call without a deadline stays open). */
+export function openCalls(reg: Registry, types: string[] = CALL_TYPES, now = new Date()): EventEntry[] {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return reg.events.filter(
+    (e) => types.includes(e.data.type) && !e.data.archived && (!e.data.deadline || e.data.deadline.getTime() >= today),
+  );
+}
+
 export function eventIsUpcoming(e: EventEntry, now = new Date()): boolean {
   const end = e.data.end ?? e.data.start;
   return end.getTime() >= Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());

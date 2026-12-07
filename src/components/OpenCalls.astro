@@ -1,0 +1,73 @@
+---
+/**
+ * A short notice of the calls that are open now, linking to each on the Calls
+ * and Opportunities page. Shows nothing when no call is open; a call drops
+ * out at the first rebuild after its deadline (the site is rebuilt hourly).
+ */
+import type { Registry } from '../lib/content';
+import { CALL_TYPES, openCalls } from '../lib/content';
+import { EVENT_TYPE_LABELS } from '../lib/provenance';
+import { formatDate } from '../lib/format';
+import { isPublic } from '../lib/ia';
+import { url } from '../lib/url';
+
+interface Props {
+  reg: Registry;
+  /** Which kinds of call to show (default: all). */
+  types?: string[];
+}
+
+const { reg, types = CALL_TYPES } = Astro.props;
+const calls = isPublic('/community/calls/') ? openCalls(reg, types) : [];
+---
+
+{
+  calls.length > 0 && (
+    <aside class="open-calls" aria-label="Open calls">
+      {calls.map((e) => (
+        <a class="open-calls__item" href={url(`/community/calls/#${e.id}`)}>
+          <span class="label open-calls__kind">{EVENT_TYPE_LABELS[e.data.type]}</span>
+          <span class="open-calls__title">{e.data.title}</span>
+          <span class="open-calls__more">
+            {e.data.deadline ? `Apply by ${formatDate(e.data.deadline)}` : 'Apply now'} <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </aside>
+  )
+}
+
+<style>
+  .open-calls {
+    display: grid;
+    gap: 0.75rem;
+    margin: 2rem 0;
+  }
+
+  .open-calls__item {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--brick);
+    border-left-width: 4px;
+    text-decoration: none;
+  }
+
+  .open-calls__item:hover .open-calls__title {
+    color: var(--brick);
+  }
+
+  .open-calls__kind {
+    color: var(--brick);
+  }
+
+  .open-calls__title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  .open-calls__more {
+    font-size: 0.9375rem;
+  }
+</style>

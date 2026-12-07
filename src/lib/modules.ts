@@ -43,6 +43,7 @@ export const MODULES = {
   bibliography: ['collection', 'grouped'],
   lectures: [],
   forthcoming: [],
+  'open-calls': ['type'],
   events: ['type', 'empty'],
   contributors: [],
   'community-contributors': [],

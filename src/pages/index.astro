@@ -7,7 +7,8 @@ import Quote from '../components/Quote.astro';
 import DimensionGrid from '../components/DimensionGrid.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import RecordList from '../components/RecordList.astro';
-import { archiveRecords, eventIsUpcoming, forthcoming, listed, registry } from '../lib/content';
+import { archiveRecords, eventIsUpcoming, forthcoming, listed, openCalls, registry } from '../lib/content';
+import OpenCalls from '../components/OpenCalls.astro';
 import { HERO_PLATE } from '../lib/media';
 import { uploadedImage } from '../lib/profiles';
 import { settings } from '../lib/site';
@@ -78,7 +79,11 @@ const community = open([
         : 'No events are scheduled.',
     href: url('/community/events/'),
   },
-  { title: 'Calls for papers', text: 'There are no open calls at present.', href: url('/community/calls/') },
+  {
+    title: 'Calls and opportunities',
+    text: openCalls(reg).length ? `${openCalls(reg).length} open call${openCalls(reg).length === 1 ? '' : 's'}.` : 'Calls for papers, representatives and other contributions.',
+    href: url('/community/calls/'),
+  },
   { title: 'Students', text: 'Studios, theses and workshops in which the approach has been taught.', href: url('/community/students/') },
   { title: 'Discussions and responses', text: 'Critical questions raised about the approach, and how to add to them.', href: url('/community/discussions/') },
 ]);

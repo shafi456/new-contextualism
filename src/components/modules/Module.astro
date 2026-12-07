@@ -14,6 +14,7 @@ import People from './People.astro';
 import Platform from './Platform.astro';
 import Profiles from './Profiles.astro';
 import Members from './Members.astro';
+import OpenCalls from '../OpenCalls.astro';
 
 interface Props {
   name: ModuleName;
@@ -41,6 +42,7 @@ const PLATFORM = ['citation', 'downloads', 'glossary', 'faq', 'sitemap', 'feed',
   {RECORDS.includes(name) && <Records name={name as 'records'} reg={reg} cite={cite} attrs={attrs} path={path} />}
   {name === 'events' && <Events reg={reg} cite={cite} attrs={attrs} />}
   {(name === 'contributors' || name === 'founder') && <People name={name} reg={reg} cite={cite} />}
+  {name === 'open-calls' && <OpenCalls reg={reg} types={attrs.type ? attrs.type.split(',').map((t) => t.trim()) : undefined} />}
   {name === 'governance-members' && <Members groups={['nodes', 'council']} headed />}
   {name === 'community-contributors' && <Members groups={['contributors']} />}
   {name === 'early-adopters' && <Members groups={['adopters']} />}

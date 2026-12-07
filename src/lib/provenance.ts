@@ -104,5 +104,6 @@ export const EVENT_TYPE_LABELS: Record<string, string> = {
   seminar: 'Seminar',
   conference: 'Conference',
   'call-for-papers': 'Call for papers',
+  'open-call': 'Open call',
   exhibition: 'Exhibition',
 };

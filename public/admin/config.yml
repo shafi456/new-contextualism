@@ -841,6 +841,7 @@ collections:
           - { label: Seminar, value: seminar }
           - { label: Conference, value: conference }
           - { label: Call for papers, value: call-for-papers }
+          - { label: 'Open call (e.g. for university representatives)', value: open-call }
           - { label: Exhibition, value: exhibition }
       - { label: Start, name: start, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
       - { label: End, name: end, widget: datetime, required: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
@@ -876,7 +877,7 @@ collections:
         hint: A poster or flyer for the event or call for papers, shown beside it. JPG, PNG or WebP, upright works best. Visitors can click it to see it full size.
         fields: *figure
       - { <<: *sources, required: false }
-      - { label: Registration link (forthcoming events), name: registration, widget: string, required: false }
+      - { label: Link to register, submit or apply, name: registration, widget: string, required: false, hint: "Full address, e.g. a Google Form. Shown as Register (events), Submit your abstract (calls for papers) or Apply (open calls)." }
       - { label: Deadline (calls for papers), name: deadline, widget: datetime, required: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
       - *draft
       - *archived

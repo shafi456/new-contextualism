@@ -5,7 +5,7 @@
  * notice is shown.
  */
 import type { Cite, EventEntry, Registry } from '../../lib/content';
-import { eventIsUpcoming } from '../../lib/content';
+import { CALL_TYPES, eventIsUpcoming } from '../../lib/content';
 import { eventsFor } from '../../lib/modules';
 import { formatDate } from '../../lib/format';
 import { EVENT_TYPE_LABELS } from '../../lib/provenance';
@@ -41,7 +41,7 @@ const posters = new Map(
 
 // A call for papers is open until its deadline; other events are forthcoming until they end.
 const status = (e: EventEntry) => {
-  if (e.data.type === 'call-for-papers' && e.data.deadline) {
+  if (CALL_TYPES.includes(e.data.type) && e.data.deadline) {
     const today = new Date();
     return e.data.deadline.getTime() >= Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) ? 'Open' : 'Closed';
   }
@@ -74,7 +74,7 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
           <div class="event__body">
             <p class="label">
               {EVENT_TYPE_LABELS[e.data.type]}
-              {e.data.type !== 'call-for-papers' && <> · {FORMAT[e.data.format]}</>}
+              {!CALL_TYPES.includes(e.data.type) && <> · {FORMAT[e.data.format]}</>}
             </p>
             <h3 class="event__title" id={`${e.id}-title`}>
               {e.data.title}
@@ -135,17 +135,17 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
                   </dd>
                 </>
               )}
-              {e.data.registration && e.data.type === 'call-for-papers' && (
+              {e.data.registration && CALL_TYPES.includes(e.data.type) && (
                 <>
-                  <dt class="label">Submission</dt>
+                  <dt class="label">{e.data.type === 'open-call' ? 'Application' : 'Submission'}</dt>
                   <dd>
                     <a class="ext" href={e.data.registration}>
-                      Submit your abstract
+                      {e.data.type === 'open-call' ? 'Apply' : 'Submit your abstract'}
                     </a>
                   </dd>
                 </>
               )}
-              {e.data.registration && e.data.type !== 'call-for-papers' && eventIsUpcoming(e) && (
+              {e.data.registration && !CALL_TYPES.includes(e.data.type) && eventIsUpcoming(e) && (
                 <>
                   <dt class="label">Registration</dt>
                   <dd>
