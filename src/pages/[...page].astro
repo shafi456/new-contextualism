@@ -12,7 +12,8 @@ import Module from '../components/modules/Module.astro';
 import { citations, presentItems, registry } from '../lib/content';
 import { itemId } from '../lib/ia';
 import { citedKeys } from '../lib/markdown';
-import { moduleCitations, parseModules, type ModuleName } from '../lib/modules';
+import { eventsFor, moduleCitations, parseModules, type ModuleName } from '../lib/modules';
+import { slugify } from '../lib/format';
 import { pageByPath } from '../lib/ia';
 import { governance } from '../lib/site';
 
@@ -60,6 +61,15 @@ if (req && !has(req.name)) {
   if (req.end) segments.push(seg);
   else segments.unshift(seg);
 }
+// A list of events with nothing in it is left out, together with the heading
+// (and any text under it) that introduces it in the page text.
+for (let i = segments.length - 1; i >= 0; i--) {
+  const s = segments[i];
+  if (s.kind !== 'module' || s.name !== 'events' || eventsFor(reg, s.attrs.type).length) continue;
+  segments.splice(i, 1);
+  const prev = segments[i - 1];
+  if (prev?.kind === 'md') prev.text = prev.text.replace(/(^|\n)##\s[^\n]*\n(?:(?!##\s)[^\n]*\n?)*\s*$/, '\n');
+}
 for (const s of segments) {
   const keys = s.kind === 'md' ? citedKeys(s.text) : moduleCitations(reg, s);
   keys.forEach((k) => cite.add(k));
@@ -77,7 +87,9 @@ const outlineGap = segments.findIndex(
     !segments.slice(0, i).some((p) => p.kind === 'md' && /^##\s/m.test(p.text)),
 );
 const iaPage = pageByPath(entry.data.path);
-const items = presentItems(reg, entry.data.path, iaPage.items);
+// The sub-items the page still has as headings once empty lists are left out.
+const shown = segments.flatMap((s) => (s.kind === 'md' ? [...s.text.matchAll(/^##\s+(.+)$/gm)].map((m) => slugify(m[1].trim())) : []));
+const items = presentItems(reg, entry.data.path, iaPage.items).filter((item) => shown.includes(slugify(item)));
 const title = iaPage.title;
 // Governance describes the movement's own bodies, so it carries no editorial status labels.
 const plain = iaPage.introOnly || entry.data.path.startsWith('/governance/');

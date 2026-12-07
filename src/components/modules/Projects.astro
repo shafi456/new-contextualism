@@ -40,12 +40,7 @@ const categories = Object.entries(CATEGORY_LABELS).map(([key, label]) => ({
           </div>
         ))}
       </div>
-    ) : (
-      <p class="pending project-empty">
-        <span class="label">None documented</span>
-        {attrs.empty ?? 'No projects in this category have yet been documented on this platform.'}
-      </p>
-    ))
+    ) : null)
 }
 
 {
@@ -105,9 +100,6 @@ const categories = Object.entries(CATEGORY_LABELS).map(([key, label]) => ({
     padding-top: clamp(0rem, 6vw, 6rem);
   }
 
-  .project-empty {
-    max-width: 44rem;
-  }
 
   .project-legend {
     display: grid;

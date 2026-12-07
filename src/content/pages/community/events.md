@@ -5,7 +5,7 @@ updated: 2026-10-31
 provenance: editorial-summary
 approval: pending
 ---
-Events are listed when they can be documented from a published announcement or report. When this page was last updated, no event on New Contextualism was scheduled; the most recent was the online symposium of August 2025.
+Conferences, workshops, seminars and public lectures on New Contextualism.
 
 ## Conferences
 

@@ -52,19 +52,8 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
 ---
 
 {
-  events.length === 0 ? (
-    <p class="pending">
-      <span class="label">None recorded</span>
-      {attrs.empty ?? 'No events of this kind have yet been recorded on this platform.'}
-    </p>
-  ) : (
+  events.length === 0 ? null : (
     <div class="events-module">
-      {upcoming.length === 0 && (
-        <p class="pending events-module__none">
-          <span class="label">Forthcoming</span>
-          No events of this kind are currently scheduled. Past events are listed below.
-        </p>
-      )}
       {[...upcoming, ...past].map((e) => (
         <article class="event" id={e.id} aria-labelledby={`${e.id}-title`} data-reveal>
           <div class="event__when">
@@ -190,9 +179,6 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
 }
 
 <style>
-  .events-module__none {
-    max-width: 40rem;
-  }
 
   .event {
     display: grid;

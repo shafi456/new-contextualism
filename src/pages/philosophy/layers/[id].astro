@@ -160,23 +160,16 @@ const pager = {
     </p>
   </section>
 
-  <section class="layer-section" aria-labelledby="projects-title">
-    <h2 class="layer-section__title" id="projects-title">Related projects</h2>
-    {
-      projects.length ? (
+  {projects.length > 0 && (
+    <section class="layer-section" aria-labelledby="projects-title">
+      <h2 class="layer-section__title" id="projects-title">Related projects</h2>
         <div class="layer__projects">
           {projects.map((p) => (
             <ProjectCard project={p} dimensions={reg.dimensions} sizes="(min-width: 900px) 30vw, 100vw" />
           ))}
         </div>
-      ) : (
-        <p class="pending">
-          <span class="label">No projects yet</span>
-          No documented project foregrounds this layer.
-        </p>
-      )
-    }
-  </section>
+    </section>
+  )}
 </SectionPage>
 
 <style>
