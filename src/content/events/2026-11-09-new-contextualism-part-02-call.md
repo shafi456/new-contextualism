@@ -4,17 +4,21 @@ type: call-for-papers
 start: 2026-11-09
 deadline: 2026-11-25
 format: online
-summary: Following the first New Contextualism Symposium, which drew more than 280 registrants and 80 active participants, architecture students, academics, researchers and professionals were invited to share how their projects respond to context and engage with the principles of New Contextualism.
+summary: An invitation to architecture students, academics, researchers and professionals to share how their projects respond to context and engage with the principles of New Contextualism, in the second part of the New Contextualism symposium.
 registration: https://forms.gle/TX7PYMidnZjWLfQg7
 poster:
   src: ../../assets/uploads/new-contextualism-part-02-call-poster.jpg
   alt: "Poster in yellow and charcoal: “How can New Contextualism offer a better way of responding to context in your field?”, with the speaker brief, who can apply, and how to submit an idea."
 ---
-How does an architectural or urban design project respond to its context? How do its design decisions engage with the principles of New Contextualism? The second part of the New Contextualism symposium moves from theory to practice, inviting contributors to present their own projects and perspectives.
+How does your architectural or urban design project respond to its context? How do your design decisions engage with the principles of New Contextualism?
+
+Following the response to the first New Contextualism Symposium, with more than 280 registrants and 80 active participants, the conversation continues with Part 02. The first conversation brought together academics, professionals, alumni and emerging designers to explore the evolving discourse of New Contextualism. Part 02 moves from theory to practice: architecture students, academics, researchers and professionals are invited to share their perspectives and projects in the next chapter of this conversation.
 
 ## Submission
 
-An abstract of 150–300 words, demonstrating how the work reflects an understanding of context through the broader lens of New Contextualism. Submissions closed on 25 November 2026 at 11:59 pm.
+- **Call for abstracts:** 150–300 words, showing how your work reflects an understanding of context through the broader lens of New Contextualism.
+- **Deadline:** 25 November 2026, 11:59 pm.
+- **Submit your abstract:** [forms.gle/TX7PYMidnZjWLfQg7](https://forms.gle/TX7PYMidnZjWLfQg7)
 
 ## The speaker brief
 
@@ -28,3 +32,5 @@ Each speaker has about 15–20 minutes to answer four questions:
 ## Who can apply
 
 Researchers, practitioners, educators and professionals from all disciplines are welcome to submit their work and explore new perspectives on context.
+
+Let's move beyond theory and explore how context shapes the way we think, design and build. *Your project. Your perspective. A new conversation on context.*

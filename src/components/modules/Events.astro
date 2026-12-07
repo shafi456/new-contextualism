@@ -146,7 +146,17 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
                   </dd>
                 </>
               )}
-              {e.data.registration && eventIsUpcoming(e) && (
+              {e.data.registration && e.data.type === 'call-for-papers' && (
+                <>
+                  <dt class="label">Submission</dt>
+                  <dd>
+                    <a class="ext" href={e.data.registration}>
+                      Submit your abstract
+                    </a>
+                  </dd>
+                </>
+              )}
+              {e.data.registration && e.data.type !== 'call-for-papers' && eventIsUpcoming(e) && (
                 <>
                   <dt class="label">Registration</dt>
                   <dd>
