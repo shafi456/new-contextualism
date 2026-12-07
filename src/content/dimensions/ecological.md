@@ -25,7 +25,7 @@ The ecological layer is about nature: the living systems a place depends on, and
 
 **Why it matters**
 
-Architecture often treats nature as a backdrop. New Contextualism treats it as a lifeblood. Paving over wetlands causes floods, losing trees creates heat islands, and Dhaka’s rivers and canals are disappearing. Design must work with these systems and, where possible, restore them. New Contextualism 2.0 adds nature-inspired design and resilience to sea-level rise and storms.
+Architecture often treats nature as a backdrop. New Contextualism treats it as a lifeblood. Paving over wetlands causes floods, losing trees creates heat islands, and Dhaka’s rivers and canals are disappearing. Design must work with these systems and, where possible, restore them. The approach also calls for nature-inspired design and resilience to sea-level rise and storms.
 
 **How to read it on a site**
 

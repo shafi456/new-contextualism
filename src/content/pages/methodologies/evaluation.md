@@ -17,8 +17,8 @@ The principle of equity sets a limit on every choice. No project should strip aw
 
 ## Scenario Testing
 
-Anticipating the future is a principle of the approach. Design must anticipate the trajectory of societal needs, technological advancements and environmental shifts. Data analytics, scenario planning and expert insight serve this purpose, and big data and AI, used responsibly, provide tools to model scenarios, forecast stresses and anticipate needs. New Contextualism 2.0 adds proactive resilience: designing to anticipate and adapt to the impacts of climate change, such as sea-level rise and increasing storm intensity.
+Anticipating the future is a principle of the approach. Design must anticipate the trajectory of societal needs, technological advancements and environmental shifts. Data analytics, scenario planning and expert insight serve this purpose, and big data and AI, used responsibly, provide tools to model scenarios, forecast stresses and anticipate needs. The approach also calls for proactive resilience: designing to anticipate and adapt to the impacts of climate change, such as sea-level rise and increasing storm intensity.
 
 ## Monitoring and Learning
 
-New Contextualism 2.0 proposes mapping design intentions and outcomes explicitly against the Sustainable Development Goals of the United Nations. Monitoring the outcomes of built projects over time will allow the approach to learn from its own results.
+New Contextualism proposes mapping design intentions and outcomes explicitly against the Sustainable Development Goals of the United Nations. Monitoring the outcomes of built projects over time will allow the approach to learn from its own results.

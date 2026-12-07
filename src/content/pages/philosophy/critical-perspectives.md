@@ -33,4 +33,4 @@ When this page was last updated, the editors had not found published responses t
 
 ## Future directions
 
-The founder’s writing anticipates further development through New Contextualism 2.0 [@reza-2025-deltaic-bangladesh], and the 2023 essay was presented as a summary of a forthcoming article for a book dedicated to the philosophy [@reza-2023-new-contextualism-path].
+The founder’s writing anticipates the further development of the approach [@reza-2025-deltaic-bangladesh], and the 2023 essay was presented as a summary of a forthcoming article for a book dedicated to the philosophy [@reza-2023-new-contextualism-path].

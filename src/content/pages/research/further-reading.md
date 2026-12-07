@@ -31,4 +31,4 @@ Begin with the three essays in which the approach is set out: the founder’s es
 ## Justice and sustainability
 
 - Henri Lefebvre on the right to the city [@lefebvre-1968-droit-a-la-ville].
-- The United Nations 2030 Agenda and its Sustainable Development Goals, to which New Contextualism 2.0 aligns itself [@united-nations-2015-agenda-2030].
+- The United Nations 2030 Agenda and its Sustainable Development Goals, with which New Contextualism aligns itself [@united-nations-2015-agenda-2030].

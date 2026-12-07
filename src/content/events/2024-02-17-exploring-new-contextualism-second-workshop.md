@@ -1,5 +1,5 @@
 ---
-title: "Exploring New Contextualism 2.0: An Approach to Architecture and Urban Design"
+title: "Exploring New Contextualism: An Approach to Architecture and Urban Design"
 type: workshop
 start: 2024-02-17
 format: in-person
@@ -16,7 +16,7 @@ participants:
     role: Facilitator
   - name: Md Samiur Rahman Bhuiyan
     role: Facilitator
-summary: A design-thinking workshop on New Contextualism 2.0, combining lectures open to all with hands-on exercises.
+summary: The second workshop on New Contextualism, combining lectures open to all with hands-on design-thinking exercises.
 sources: [contextbd-2024-workshop-listing, arch-bangla-2024-workshop-report]
 provenance: editorial-summary
 ---

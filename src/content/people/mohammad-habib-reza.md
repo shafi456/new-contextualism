@@ -45,7 +45,7 @@ presentations:
     venue: 28th UIA World Congress of Architects, Copenhagen
     date: July 2023
     source: uia-2023-speaker
-  - title: Facilitator, ‘Exploring New Contextualism 2.0’
+  - title: Facilitator, second workshop on New Contextualism
     venue: Department of Architecture, BRAC University, Dhaka
     date: 17 February 2024
     source: contextbd-2024-workshop-listing

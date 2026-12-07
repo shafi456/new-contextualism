@@ -34,5 +34,5 @@ Every record in the [Bibliographic Archive](/research/archive/) links to its ori
 
 ## Frameworks and data referred to on this platform
 
-- [The 2030 Agenda for Sustainable Development, United Nations](https://sdgs.un.org/2030agenda), with which New Contextualism 2.0 aligns itself.
+- [The 2030 Agenda for Sustainable Development, United Nations](https://sdgs.un.org/2030agenda), with which New Contextualism aligns itself.
 - [Natural Earth](https://www.naturalearthdata.com/), the public-domain map data used for the Project Map.
