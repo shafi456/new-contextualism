@@ -39,6 +39,15 @@ const posters = new Map(
   ),
 );
 
+// A call for papers is open until its deadline; other events are forthcoming until they end.
+const status = (e: EventEntry) => {
+  if (e.data.type === 'call-for-papers' && e.data.deadline) {
+    const today = new Date();
+    return e.data.deadline.getTime() >= Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) ? 'Open' : 'Closed';
+  }
+  return eventIsUpcoming(e) ? 'Forthcoming' : 'Past event';
+};
+
 const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person and online' } as const;
 ---
 
@@ -60,7 +69,7 @@ const FORMAT = { 'in-person': 'In person', online: 'Online', hybrid: 'In person 
         <article class="event" id={e.id} aria-labelledby={`${e.id}-title`} data-reveal>
           <div class="event__when">
             <p class="event__date">{when(e)}</p>
-            <p class="label">{eventIsUpcoming(e) ? 'Forthcoming' : 'Past event'}</p>
+            <p class="label">{status(e)}</p>
             {e.data.poster && (
               <figure class="event__poster">
                 <a href={posters.get(e.id)} target="_blank" rel="noopener" aria-label={`Open the poster for “${e.data.title}” full size`}>
