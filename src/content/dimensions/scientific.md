@@ -1,7 +1,7 @@
 ---
 number: 8
 name: Scientific
-summary: What can be known and built — materials, technologies and tools of analysis.
+summary: "What can be known and built: material properties and technological possibilities."
 keywords: [material properties, technological possibilities]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,8 +12,23 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The scientific layer concerns what can be known and what can be built: material properties and technological possibilities [@reza-2025-deltaic-bangladesh]. It includes the material intelligence of earlier builders (the founder describes early Buddhist monasteries in Bengal that responded to climate and used local materials such as terracotta [@reza-2025-deltaic-bangladesh]) as well as contemporary tools of analysis.
+**What can be known and built: material properties and technological possibilities.**
 
-New Contextualist writing gives particular weight to prediction. Data analytics, scenario planning and expert insight are presented as ways of anticipating future scenarios [@reza-2023-new-contextualism-path]; big data and AI can model scenarios and forecast stresses if they are used responsibly [@reza-nitu-2025-people-place-justice], and their accuracy depends on an understanding of historical precedent [@reza-2025-deltaic-bangladesh].
+The scientific layer is about knowledge and making: what materials can do, what technology makes possible, and how we can anticipate what a place will need.
 
-Published formulations name this layer differently: ‘scientific’ in 2023 and April 2025, and ‘Scientific/Technological’ in the ten-layer lens of September 2025 [@reza-nitu-2025-people-place-justice].
+**What it looks at**
+
+- **Material properties:** the strength, durability and climatic behaviour of local and modern materials.
+- **Technological possibilities:** construction methods, building systems, and tools for analysis and prediction.
+
+**Why it matters**
+
+Earlier builders had deep knowledge of materials: the early Buddhist monasteries of Bengal used terracotta and other local materials suited to the climate. Today, data, scenario planning and AI can help anticipate future conditions, so that buildings stay useful after they open. Such tools are only as good as the understanding behind them, and must be used responsibly.
+
+**How to read it on a site**
+
+Identify the materials and building skills available locally; test environmental performance; and use data to model how the site may change.
+
+**Example**
+
+New Contextualism designs buildings and settlements not as fixed objects but as adaptable systems, prepared for changes in use and climate.

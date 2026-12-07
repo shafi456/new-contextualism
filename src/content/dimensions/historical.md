@@ -1,7 +1,7 @@
 ---
 number: 3
 name: Historical
-summary: What a place remembers — its layers of development, memory and significance.
+summary: "What a place remembers: its layers of development, memory and significance."
 keywords: [layers of development, memory, significance]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,6 +12,24 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The historical layer reads place as an accumulation of layers of development, memory and significance [@reza-2025-deltaic-bangladesh]. New Contextualism treats history as foundational knowledge rather than an optional pursuit: it illuminates how societies evolved, the successes and failures of earlier interventions, and the long-term consequences of design decisions [@reza-2025-deltaic-bangladesh].
+**What a place remembers: its layers of development, memory and significance.**
 
-History is also the basis of anticipation. The founder argues that the past provides ‘the essential data set’ on which meaningful prediction can be built [@reza-2025-deltaic-bangladesh]. At the same time the approach rejects ‘a retreat into uncritical nostalgia’ [@reza-2025-deltaic-bangladesh]: the task is to reinterpret the past intelligently, not to mimic old architectural styles [@reza-2023-new-contextualism-path].
+The historical layer reads a place as layers built up over time: what was there before, what changed, and what people remember.
+
+**What it looks at**
+
+- **Layers of development:** earlier settlements, buildings, paths and land uses, visible or buried.
+- **Memory:** what the place means to those who remember it.
+- **Significance:** the events, people and values connected with the place.
+
+**Why it matters**
+
+For New Contextualism, history is the foundation of design. It shows what earlier interventions achieved or got wrong, and the past is the data from which the future can be anticipated. But it is not nostalgia: the past is to be reinterpreted, not copied.
+
+**How to read it on a site**
+
+Study old maps, photographs and records; trace old routes and boundaries; and collect people’s memories of how the place used to be.
+
+**Example**
+
+In the Panatirtha thesis, historical and spatial readings traced community paths across the paddy fields and mapped the routes linking temple and settlement. These paths later became the skeleton of the new design.

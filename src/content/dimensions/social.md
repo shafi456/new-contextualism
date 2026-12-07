@@ -1,7 +1,7 @@
 ---
 number: 1
 name: Social
-summary: Who a place is for — its communities, people and ways of life.
+summary: "Who a place is for: its communities, people and ways of life."
 keywords: [community structures, demographics, lifestyles]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,6 +12,24 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The social layer asks who a place belongs to and how it is lived. It attends to community structures, demographics and lifestyles [@reza-2025-deltaic-bangladesh]: the networks, routines and forms of collective life through which people inhabit, share and contest space.
+**Who a place is for: its communities, people and ways of life.**
 
-In New Contextualist writing the social layer is bound to equity. Design ‘must protect the “right to the city,”’ ensuring that no project strips away people’s access to space, belonging or shared resources [@reza-nitu-2025-people-place-justice]. The same essay identifies social fragmentation (gentrification, high-rise isolation and the privatisation of public space) as one of the crises that contemporary practice has failed to address [@reza-nitu-2025-people-place-justice].
+The social layer is about people: who lives in, works in, passes through or depends on a place, and how they live together there.
+
+**What it looks at**
+
+- **Community structures:** families, neighbourhoods, groups and networks, and how they are organised.
+- **Demographics:** who the people are by age, income, gender, origin and occupation, and how this is changing.
+- **Lifestyles:** daily routines and habits of gathering, working, resting and moving.
+
+**Why it matters**
+
+In New Contextualism, the social layer is bound to equity. Every person has a right to the city: to space, belonging and shared resources. A design that looks beautiful but pushes people out, through gentrification, isolation in high-rise blocks or the privatisation of public space, has failed this layer.
+
+**How to read it on a site**
+
+Observe who uses the place at different times of day and year, talk to residents and users, map where people gather, and ask who is missing or has been displaced.
+
+**Example**
+
+The Panatirtha thesis studied both the pilgrims who visit once a year and the permanent community who live there all year, and designed for both.

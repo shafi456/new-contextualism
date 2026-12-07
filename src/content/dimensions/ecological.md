@@ -1,7 +1,7 @@
 ---
 number: 6
 name: Ecological
-summary: What a place depends on — climate, terrain, living systems and resources.
+summary: "What a place depends on: its climate, topography, biodiversity and resources."
 keywords: [climate, topography, biodiversity, resources]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,6 +12,25 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The ecological layer concerns the living systems a place depends on: climate, topography, biodiversity and resources [@reza-2025-deltaic-bangladesh]. In the deltaic setting from which New Contextualism emerged, it begins with water: monsoon rain, rivers and canals, and the settlement patterns they have shaped.
+**What a place depends on: its climate, topography, biodiversity and resources.**
 
-New Contextualist writing criticises architecture that ‘treats the environment as a backdrop rather than a lifeblood’, citing paved-over wetlands, urban heat islands and the loss of Dhaka’s river and canals to encroachment [@reza-nitu-2025-people-place-justice]. Its later formulation, New Contextualism 2.0, adds nature-inspired design, a deeper integration of sustainability and an emphasis on proactive resilience to sea-level rise and storms [@reza-2025-deltaic-bangladesh].
+The ecological layer is about nature: the living systems a place depends on, and that depend on it.
+
+**What it looks at**
+
+- **Climate:** sun, heat, wind, rain and seasons.
+- **Topography:** the shape of the land and how water moves across it.
+- **Biodiversity:** plants, animals, wetlands and green corridors.
+- **Resources:** water, soil, materials and energy.
+
+**Why it matters**
+
+Architecture often treats nature as a backdrop. New Contextualism treats it as a lifeblood. Paving over wetlands causes floods, losing trees creates heat islands, and Dhaka’s rivers and canals are disappearing. Design must work with these systems and, where possible, restore them. New Contextualism 2.0 adds nature-inspired design and resilience to sea-level rise and storms.
+
+**How to read it on a site**
+
+Map water, flooding, sun and wind; record vegetation and wildlife; study how conditions change across the seasons; and consider how climate change will affect the place.
+
+**Example**
+
+At Kallyanpur Khal, the canal was treated as an ecological system as well as a public space, combining flood management, green corridors and access to the water.

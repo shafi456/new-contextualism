@@ -1,7 +1,7 @@
 ---
 number: 7
 name: Geographical
-summary: Where a place sits — its location, connections and regional influences.
+summary: "Where a place sits: its location, connections and regional influences."
 keywords: [location, connectivity, regional influences]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,6 +12,24 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The geographical layer situates a place within wider territories: its location, connectivity and regional influences [@reza-2025-deltaic-bangladesh]. It reads a site at scales beyond the plot: the delta, the region, and the routes of trade, pilgrimage and movement that connect it to elsewhere.
+**Where a place sits: its location, connections and regional influences.**
 
-The founder offers an example from Bengal. Understanding the *al*, the raised earthen embankment crucial for agriculture and movement in the delta, informs approaches to infrastructure and settlement design in flood-prone areas: ‘a lesson derived directly from the geographical and historical context’ [@reza-2025-deltaic-bangladesh].
+The geographical layer places a site within the wider world: its region, its landscape, and its links to other places.
+
+**What it looks at**
+
+- **Location:** delta, riverbank, coast, hill or plain.
+- **Connectivity:** roads, rivers, railways, and routes of trade and pilgrimage.
+- **Regional influences:** the settlement patterns, climate and cultures of the wider region.
+
+**Why it matters**
+
+A site is never only its plot. Its position sets conditions the design must answer, and its connections decide what it can become. For New Contextualism, the region is the Bengal delta, shaped by rivers, the monsoon, and the ways people have learned to live with water.
+
+**How to read it on a site**
+
+Study the region’s maps and landscape; trace how people and goods reach the site; and identify the patterns it shares with similar places nearby.
+
+**Example**
+
+In Bengal, the *al*, a raised earthen embankment used for farming and for walking across flooded land, teaches how to build infrastructure and settlements in flood-prone areas.

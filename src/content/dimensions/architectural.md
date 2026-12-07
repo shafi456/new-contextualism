@@ -1,7 +1,7 @@
 ---
 number: 10
 name: Architectural
-summary: What has been built before — typologies, styles and precedents.
+summary: "What has been built before: typologies, styles and precedents."
 keywords: [typologies, styles, precedents]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,6 +12,24 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The architectural layer concerns the discipline’s own knowledge: typologies, styles and precedents [@reza-2025-deltaic-bangladesh]. It asks how earlier buildings solved comparable problems, and how their lessons can be carried forward without imitation.
+**What has been built before: typologies, styles and precedents.**
 
-The founder’s 2023 essay gives an example: the transitional semi-open spaces with which earlier buildings mitigated a hot, humid climate can be reinterpreted through sun-shading louvres, jalis and buffers [@reza-2023-new-contextualism-path]. The 2025 essay cites the Sultanate mosque in Bengal, with its curved cornice derived from bamboo construction, as an example of successful synthesis between imported typologies and local building traditions [@reza-2025-deltaic-bangladesh].
+The architectural layer is about the knowledge of architecture itself: how earlier buildings solved problems similar to those we face today.
+
+**What it looks at**
+
+- **Typologies:** building types such as courtyard houses, mosques, markets and monasteries.
+- **Styles:** the forms, proportions, materials and details of a place’s architecture.
+- **Precedents:** earlier projects, local or global, that offer lessons.
+
+**Why it matters**
+
+Older buildings often hold wisdom that modern practice has lost. New Contextualism carries these lessons forward without copying them, combining local tradition with universal knowledge.
+
+**How to read it on a site**
+
+Survey existing buildings; study local building types and how they respond to climate and use; and analyse precedents elsewhere.
+
+**Example**
+
+The semi-open transitional spaces that once cooled buildings in Bengal’s hot, humid climate can be reinterpreted today through sun-shading louvres, jalis and buffer spaces. The curved cornice of the Sultanate mosque, taken from bamboo construction, shows local and universal knowledge joined in one form.

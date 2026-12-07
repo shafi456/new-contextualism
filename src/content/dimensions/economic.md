@@ -1,7 +1,7 @@
 ---
 number: 5
 name: Economic
-summary: How a place sustains life — through work, exchange and affordability.
+summary: "How a place sustains life: through livelihoods, industries and affordability."
 keywords: [livelihoods, industries, affordability]
 keywordsSource: reza-2025-deltaic-bangladesh
 questions:
@@ -12,6 +12,24 @@ questions:
 provenance: editorial-summary
 approval: pending
 ---
-The economic layer concerns the ways a place sustains the people who depend on it: livelihoods, industries and affordability [@reza-2025-deltaic-bangladesh]. It reads the built environment as a field of work, exchange and value, from informal commerce in a historic market to the land values that decide who can remain.
+**How a place sustains life: through livelihoods, industries and affordability.**
 
-The published case studies show the economic layer working through others. In the Panatirtha thesis, social and cultural readings revealed how pilgrimage and tourism could sustain the economy of the permanent community [@reza-nitu-2025-people-place-justice]; the Chawk Bazar proposal integrated livelihoods into a strategy of phased intervention and adaptive reuse [@reza-2025-deltaic-bangladesh].
+The economic layer is about how a place supports the people who depend on it: how they earn, trade and afford to stay.
+
+**What it looks at**
+
+- **Livelihoods:** the work people do, formal and informal.
+- **Industries:** markets, workshops, farming, tourism and trade.
+- **Affordability:** land values, rents and costs, and who can afford to remain.
+
+**Why it matters**
+
+Change can create value for a community or take it away. New Contextualism asks who gains from a project and who pays for it, so that development supports local life rather than displacing it.
+
+**How to read it on a site**
+
+Map shops, markets and workplaces; observe informal trade; study land prices; and ask how a project will affect the people who earn their living there.
+
+**Example**
+
+The Chawk Bazar proposal in Old Dhaka kept its traders in place: livelihoods were built into phased redevelopment and the reuse of historic buildings.
