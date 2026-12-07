@@ -32,3 +32,5 @@ Identify the materials and building skills available locally; test environmental
 **Example**
 
 New Contextualism designs buildings and settlements not as fixed objects but as adaptable systems, prepared for changes in use and climate.
+
+*Reference:* Mohammad Habib Reza, “[New Contextualism: An architectural philosophy for deltaic Bangladesh](/research/reza-2025-deltaic-bangladesh/),” *The Daily Star*, 23 April 2025.

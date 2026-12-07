@@ -34,3 +34,5 @@ Record festivals, rituals, crafts and stories; note which places people treat as
 **Example**
 
 In the Panatirtha thesis, the philosophy of non-dualism shaped the plan itself: spaces for ritual and for community were woven together rather than separated.
+
+*Reference:* Mohammad Habib Reza and Upama Das Nitu, “[New Contextualism: Architecture and Urbanism for People, Place, and Justice](/research/reza-nitu-2025-people-place-justice/),” *Context BD*, 16 September 2025.

@@ -33,3 +33,5 @@ Study the region’s maps and landscape; trace how people and goods reach the si
 **Example**
 
 In Bengal, the *al*, a raised earthen embankment used for farming and for walking across flooded land, teaches how to build infrastructure and settlements in flood-prone areas.
+
+*Reference:* Mohammad Habib Reza, “[New Contextualism: An architectural philosophy for deltaic Bangladesh](/research/reza-2025-deltaic-bangladesh/),” *The Daily Star*, 23 April 2025.

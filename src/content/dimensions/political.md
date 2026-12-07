@@ -33,3 +33,5 @@ Identify landowners and authorities, study plans and regulations, review past at
 **Example**
 
 At Kallyanpur Khal, repeated efforts by the authorities to dredge the canal and clear encroachments had failed. The thesis therefore gave this layer great weight, and proposed a strategy that could be repeated for other canals.
+
+*Reference:* Mohammad Habib Reza and Upama Das Nitu, “[New Contextualism: Architecture and Urbanism for People, Place, and Justice](/research/reza-nitu-2025-people-place-justice/),” *Context BD*, 16 September 2025.

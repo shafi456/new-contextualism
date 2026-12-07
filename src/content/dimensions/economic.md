@@ -33,3 +33,5 @@ Map shops, markets and workplaces; observe informal trade; study land prices; an
 **Example**
 
 The Chawk Bazar proposal in Old Dhaka kept its traders in place: livelihoods were built into phased redevelopment and the reuse of historic buildings.
+
+*Reference:* Mohammad Habib Reza, “[New Contextualism: An architectural philosophy for deltaic Bangladesh](/research/reza-2025-deltaic-bangladesh/),” *The Daily Star*, 23 April 2025.

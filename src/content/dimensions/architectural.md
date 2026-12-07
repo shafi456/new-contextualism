@@ -33,3 +33,8 @@ Survey existing buildings; study local building types and how they respond to cl
 **Example**
 
 The semi-open transitional spaces that once cooled buildings in Bengal’s hot, humid climate can be reinterpreted today through sun-shading louvres, jalis and buffer spaces. The curved cornice of the Sultanate mosque, taken from bamboo construction, shows local and universal knowledge joined in one form.
+
+*References:*
+
+- Mohammad Habib Reza, “[New contextualism: A path to a sustainable and equitable future](/research/reza-2023-new-contextualism-path/),” *The Business Standard*, 19 December 2023.
+- Mohammad Habib Reza, “[New Contextualism: An architectural philosophy for deltaic Bangladesh](/research/reza-2025-deltaic-bangladesh/),” *The Daily Star*, 23 April 2025.

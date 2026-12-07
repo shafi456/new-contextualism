@@ -33,3 +33,5 @@ Observe who uses the place at different times of day and year, talk to residents
 **Example**
 
 The Panatirtha thesis studied both the pilgrims who visit once a year and the permanent community who live there all year, and designed for both.
+
+*Reference:* Mohammad Habib Reza and Upama Das Nitu, “[New Contextualism: Architecture and Urbanism for People, Place, and Justice](/research/reza-nitu-2025-people-place-justice/),” *Context BD*, 16 September 2025.

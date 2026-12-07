@@ -33,3 +33,5 @@ Study old maps, photographs and records; trace old routes and boundaries; and co
 **Example**
 
 In the Panatirtha thesis, historical and spatial readings traced community paths across the paddy fields and mapped the routes linking temple and settlement. These paths later became the skeleton of the new design.
+
+*Reference:* Mohammad Habib Reza and Upama Das Nitu, “[New Contextualism: Architecture and Urbanism for People, Place, and Justice](/research/reza-nitu-2025-people-place-justice/),” *Context BD*, 16 September 2025.

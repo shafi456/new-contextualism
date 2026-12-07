@@ -34,3 +34,5 @@ Map water, flooding, sun and wind; record vegetation and wildlife; study how con
 **Example**
 
 At Kallyanpur Khal, the canal was treated as an ecological system as well as a public space, combining flood management, green corridors and access to the water.
+
+*Reference:* Mohammad Habib Reza and Upama Das Nitu, “[New Contextualism: Architecture and Urbanism for People, Place, and Justice](/research/reza-nitu-2025-people-place-justice/),” *Context BD*, 16 September 2025.

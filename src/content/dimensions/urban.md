@@ -33,3 +33,5 @@ Map streets, movement, transit and open spaces; study density and land use; and 
 **Example**
 
 At Kallyanpur Khal, the neglected canal became a civic spine with boat transit, and a station was designed as the first point of contact with the water on people’s daily commute.
+
+*Reference:* Mohammad Habib Reza and Upama Das Nitu, “[New Contextualism: Architecture and Urbanism for People, Place, and Justice](/research/reza-nitu-2025-people-place-justice/),” *Context BD*, 16 September 2025.
