@@ -4,6 +4,7 @@ subtitle: Reviving a Forgotten Pilgrimage Landscape through Water, Memory, and
   Community Empowerment
 cover:
   src: ../../assets/uploads/screenshot-2026-12-08-125108.png
+  credit: GOLAM AHAMMAD SUNNY
 bigIdea: >-
   Beyond Pilgrimage: The Ripple Effect of Contextual Regeneration
 
@@ -12,9 +13,25 @@ bigIdea: >-
 
   Rather than restoring the site solely as a religious destination, the project creates a ripple effect that extends beyond pilgrimage and beyond its physical boundaries, reconnecting fragmented urban contexts and transforming the camp into an inclusive, adaptable and living civic landscape.
 status: conceptual
-plate: fabric
-featured: false
-order: 100
+categories:
+  - heritage-landscape
+  - urban
+  - architectural
+  - comparative
+layers:
+  - architectural
+  - ecological
+  - geographical
+  - cultural
+  - economic
+  - historical
+  - political
+  - scientific
+  - social
+  - urban
+plate: null
+featured: true
+order: 1
 draft: false
 archived: false
 ---
