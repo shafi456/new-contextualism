@@ -17,6 +17,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PROVENANCE } from './lib/provenance';
+import { optionalChoice } from './lib/choice';
 
 const provenance = z.enum(PROVENANCE);
 const approval = z.enum(['pending', 'approved']).default('pending');
@@ -72,7 +73,7 @@ const projects = defineCollection({
       // and is left out of the page while it is empty.
       title: z.string(),
       subtitle: z.string().optional(),
-      status: z.enum(['completed', 'ongoing', 'conceptual']).default('conceptual'),
+      status: optionalChoice(z.enum(['completed', 'ongoing', 'conceptual']).default('conceptual')),
       kind: z.string().default(''),
       year: z.number().int().optional(),
       /** Year of the earliest published account of the project. */
@@ -117,9 +118,11 @@ const projects = defineCollection({
        * documentation, teaching and studio work, and comparative and
        * experimental studies. A project may belong to several.
        */
-      categories: z
-        .array(z.enum(['architectural', 'urban', 'heritage-landscape', 'research', 'teaching', 'comparative']))
-        .default([]),
+      categories: optionalChoice(
+        z
+          .array(z.enum(['architectural', 'urban', 'heritage-landscape', 'research', 'teaching', 'comparative']))
+          .default([]),
+      ),
       /** Points for the project map, with the precision each can claim. */
       places: z
         .array(
@@ -134,9 +137,11 @@ const projects = defineCollection({
           }),
         )
         .default([]),
-      plate: z
-        .enum(['river', 'canal', 'fabric', 'megablock', 'waterfront', 'hilltop', 'village', 'strata', 'studio'])
-        .default('fabric'),
+      plate: optionalChoice(
+        z
+          .enum(['river', 'canal', 'fabric', 'megablock', 'waterfront', 'hilltop', 'village', 'strata', 'studio'])
+          .default('fabric'),
+      ),
       cover: optionalFigure(image),
       gallery: figureList(image),
       featured: z.boolean().default(false),
@@ -205,7 +210,7 @@ const publications = defineCollection({
      * Where the work stands. Anything not yet published is listed under
      * Forthcoming instead of with the published work.
      */
-    stage: z.enum(['published', 'in-preparation', 'under-review', 'in-press']).default('published'),
+    stage: optionalChoice(z.enum(['published', 'in-preparation', 'under-review', 'in-press']).default('published')),
     /** For forthcoming work: the year it is expected. */
     expectedYear: z.number().int().optional(),
     /** A cover, e.g. of a forthcoming book. */
