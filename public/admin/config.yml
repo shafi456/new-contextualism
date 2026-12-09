@@ -110,8 +110,8 @@ _sources: &sources
 
 _figure: &figure
   - { label: Image, name: src, widget: image, required: false, hint: Optional. Leave empty if there is no image yet. }
-  - { label: Description (optional), name: alt, widget: text, required: false, hint: 'What the image shows, for people who cannot see it.' }
-  - { label: Credit (optional), name: credit, widget: string, required: false, hint: 'Who made the image, e.g. “Drawing: A. Rahman”.' }
+  - { label: Description, name: alt, widget: text, required: false, hint: 'What the image shows, for people who cannot see it.' }
+  - { label: Credit, name: credit, widget: string, required: false, hint: 'Who made the image, e.g. “Drawing: A. Rahman”.' }
   - { label: Caption, name: caption, widget: text, required: false }
 
 # The pages of the site structure. Their titles and numbers come from
@@ -223,7 +223,7 @@ collections:
               - { label: 'Cool grey', value: grey }
               - { label: 'Soft sand', value: sand }
               - { label: 'Dark (light text on charcoal)', value: dark }
-          - label: Home page image (optional)
+          - label: Home page image
             name: homeImage
             widget: object
             required: false
@@ -234,7 +234,7 @@ collections:
               - { label: Describe the image (alt text), name: alt, widget: string, required: false }
               - { label: Credit, name: credit, widget: string, required: false, hint: 'Photographer or rights holder.' }
               - { label: Caption, name: caption, widget: string, required: false }
-          - label: Site icon (optional)
+          - label: Site icon
             name: siteIcon
             widget: image
             required: false
@@ -283,11 +283,11 @@ collections:
                 name: date
                 widget: string
                 pattern: ['^\d{4}(-\d{2}(-\d{2})?)?$', 'Use YYYY, YYYY-MM or YYYY-MM-DD']
-              - { label: Date as displayed (optional), name: dateLabel, widget: string, required: false, hint: 'e.g. 2004–2007' }
+              - { label: Date as displayed, name: dateLabel, widget: string, required: false, hint: 'e.g. 2004–2007' }
               - { label: Title, name: title, widget: string }
               - { label: Text, name: text, widget: text }
               - *sources
-              - { label: Link (optional), name: href, widget: string, required: false }
+              - { label: Link, name: href, widget: string, required: false }
 
       - name: relations
         label: Relations between the layers
@@ -303,7 +303,7 @@ collections:
               - { <<: *dimensions, label: Layer A, name: a, multiple: false, required: true }
               - { <<: *dimensions, label: Layer B, name: b, multiple: false, required: true }
               - { label: Relation, name: note, widget: text }
-              - { <<: *source, label: Example drawn from (optional), required: false }
+              - { <<: *source, label: Example drawn from, required: false }
 
       - name: glossary
         label: Glossary
@@ -372,7 +372,7 @@ collections:
               - { label: Affiliation, name: affiliation, widget: string, required: false }
               - { label: Portrait photograph, name: photo, widget: image, required: false, hint: 'JPG, PNG or WebP, ideally upright (4:5). Initials are shown until a photograph is added.' }
               - { label: Describe the photograph (alt text), name: photoAlt, widget: string, required: false, hint: 'e.g. “Portrait of Tanjina Khan”. If left empty, “Portrait of [name]” is used.' }
-              - { label: Photograph credit (optional), name: photoCredit, widget: string, required: false, hint: 'Who took the photo, e.g. “Photo: A. Rahman”.' }
+              - { label: Photograph credit, name: photoCredit, widget: string, required: false, hint: 'Who took the photo, e.g. “Photo: A. Rahman”.' }
               - { label: Biography, name: biography, widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], required: false }
               - label: Relevant work
                 name: work
@@ -463,9 +463,9 @@ collections:
             hint: Drag to reorder. A photograph is optional (JPG, PNG or WebP); initials are shown until one is added.
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Photograph (optional), name: photo, widget: image, required: false }
+              - { label: Photograph, name: photo, widget: image, required: false }
               - { label: University, name: university, widget: string }
-              - { label: Photograph credit (optional), name: photoCredit, widget: string, required: false }
+              - { label: Photograph credit, name: photoCredit, widget: string, required: false }
               - *status
               - *publish_at
 
@@ -598,7 +598,7 @@ collections:
               - { label: Medium, value: medium }
               - { label: Low, value: low }
           - { label: Findings and implications, name: note, widget: markdown, modes: [raw], required: false }
-          - { label: Image (optional), name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: A map, diagram or photograph for this layer. }
+          - { label: Image, name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: A map, diagram or photograph for this layer. }
 
       - { label: Design Decisions, name: decisions, widget: markdown, modes: [raw], required: false, hint: The main design decisions and why they were made. }
 
@@ -805,7 +805,7 @@ collections:
       - *dimensions
       - { label: Topics, name: topics, widget: list, required: false }
       - { label: One-line summary, name: summary, widget: text, required: false }
-      - { label: Cover image (optional, e.g. of a book), name: cover, widget: object, required: false, collapsed: true, fields: *figure }
+      - { label: Cover image (e.g. of a book), name: cover, widget: object, required: false, collapsed: true, fields: *figure }
       - label: Event
         name: event
         widget: relation
@@ -869,7 +869,7 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: Role, name: role, widget: string, required: false }
       - { label: Summary, name: summary, widget: text }
-      - label: Poster (optional)
+      - label: Poster
         name: poster
         widget: object
         required: false
