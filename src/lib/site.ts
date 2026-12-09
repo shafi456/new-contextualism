@@ -18,6 +18,7 @@ import adoptersJson from '../content/site/early-adopters.json';
 import profilesJson from '../content/site/profiles.json';
 import relationsJson from '../content/framework/relations.json';
 import { PROVENANCE } from './provenance';
+import { optionalChoice } from './choice';
 import { PLATFORM, SECTIONS, STRUCTURE_PAGES, UTILITIES, isPublic, pageByPath } from './ia';
 import { isLive, statusFields } from './visibility';
 import { url } from './url';
@@ -41,7 +42,7 @@ const settingsSchema = z.object({
   searchEngines: z.boolean().default(false),
   prepublicationNote: z.string().default(''),
   /** The site's background colour, chosen from presets (see src/styles/global.css). */
-  palette: z.enum(['paper', 'white', 'grey', 'sand', 'dark']).default('paper'),
+  palette: optionalChoice(z.enum(['paper', 'white', 'grey', 'sand', 'dark']).default('paper')),
   /** A picture for the top of the home page, in place of the drawing. Used only with alt text and a credit. */
   homeImage: z
     .object({ src: z.string().nullish(), alt: z.string().nullish(), credit: z.string().nullish(), caption: z.string().nullish() })
