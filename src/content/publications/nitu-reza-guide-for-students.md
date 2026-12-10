@@ -1,11 +1,22 @@
 ---
+provenance: published-source
 title: "New Contextualism: A Guide for Students and Beyond"
-editors: ["Nitu, Upama Das", "Reza, Mohammad Habib"]
+stage: in-preparation
+expectedYear: 2027
+editors:
+  - Rumki
+  - Sanjida Akter
+  - Nitu
+  - Upama Das
+  - Reza
+  - Mohammad Habib
+year: 1
 type: edited-book
 collection: new-contextualism
-stage: in-preparation
-topics: [teaching, students]
-summary: A guide to New Contextualism for students, co-edited by Upama Das Nitu in collaboration with the founder.
-provenance: published-source
+topics:
+  - teaching
+  - students
+summary: A guide to New Contextualism for students, co-edited by Sanjida Akter
+  Rumki & Upama Das Nitu in collaboration with the founder.
 ---
-A guide introducing New Contextualism to students of architecture and urban design, co-edited by Upama Das Nitu in collaboration with Mohammad Habib Reza. It is in preparation.
+A guide introducing New Contextualism to students of architecture and urban design, co-edited by Sanjida Akter Rumki & Upama Das Nitu in collaboration with Mohammad Habib Reza. It is in preparation.
