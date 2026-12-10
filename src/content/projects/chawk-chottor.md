@@ -1,5 +1,5 @@
 ---
-title: " CHAWK CHOTTOR"
+title: " Chawk Chottor"
 subtitle: Redevelopment of chawkbazar market complex as an impressionistic memory lanel
 cover:
   src: ../../assets/uploads/sdh.png
