@@ -17,7 +17,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PROVENANCE } from './lib/provenance';
-import { optionalChoice } from './lib/choice';
+import { allowBlank } from './lib/blank';
 
 const provenance = z.enum(PROVENANCE);
 const approval = z.enum(['pending', 'approved']).default('pending');
@@ -73,9 +73,9 @@ const projects = defineCollection({
       // and is left out of the page while it is empty.
       title: z.string(),
       subtitle: z.string().optional(),
-      status: optionalChoice(z.enum(['completed', 'ongoing', 'conceptual']).default('conceptual')),
+      status: allowBlank(z.enum(['completed', 'ongoing', 'conceptual']).default('conceptual')),
       kind: z.string().default(''),
-      year: z.number().int().optional(),
+      year: allowBlank(z.number().int().optional()),
       /** Year of the earliest published account of the project. */
       documented: z.number().int().optional(),
       location: z.string().default(''),
@@ -118,7 +118,7 @@ const projects = defineCollection({
        * documentation, teaching and studio work, and comparative and
        * experimental studies. A project may belong to several.
        */
-      categories: optionalChoice(
+      categories: allowBlank(
         z
           .array(z.enum(['architectural', 'urban', 'heritage-landscape', 'research', 'teaching', 'comparative']))
           .default([]),
@@ -137,7 +137,7 @@ const projects = defineCollection({
           }),
         )
         .default([]),
-      plate: optionalChoice(
+      plate: allowBlank(
         z
           .enum(['river', 'canal', 'fabric', 'megablock', 'waterfront', 'hilltop', 'village', 'strata', 'studio'])
           .default('fabric'),
@@ -145,7 +145,7 @@ const projects = defineCollection({
       cover: optionalFigure(image),
       gallery: figureList(image),
       featured: z.boolean().default(false),
-      order: z.number().default(100),
+      order: allowBlank(z.number().default(100)),
       provenance: provenance.default('editorial-summary'),
       approval,
       draft: z.boolean().default(false),
@@ -160,8 +160,8 @@ const publications = defineCollection({
     /** "Family, Given" for people; organisations as written. */
     authors: z.array(z.string()).default([]),
     editors: z.array(z.string()).default([]),
-    date: z.coerce.date().optional(),
-    year: z.number().int().optional(),
+    date: allowBlank(z.coerce.date().optional()),
+    year: allowBlank(z.number().int().optional()),
     type: z.enum([
       'book',
       'edited-book',
@@ -192,13 +192,13 @@ const publications = defineCollection({
     issue: z.string().optional(),
     pages: z.string().optional(),
     doi: z.string().optional(),
-    url: z.url().optional(),
-    accessed: z.coerce.date().optional(),
+    url: allowBlank(z.url().optional()),
+    accessed: allowBlank(z.coerce.date().optional()),
     alsoPublished: z
       .array(
         z.object({
           venue: z.string(),
-          date: z.coerce.date().optional(),
+          date: allowBlank(z.coerce.date().optional()),
           url: z.url(),
         }),
       )
@@ -210,9 +210,9 @@ const publications = defineCollection({
      * Where the work stands. Anything not yet published is listed under
      * Forthcoming instead of with the published work.
      */
-    stage: optionalChoice(z.enum(['published', 'in-preparation', 'under-review', 'in-press']).default('published')),
+    stage: allowBlank(z.enum(['published', 'in-preparation', 'under-review', 'in-press']).default('published')),
     /** For forthcoming work: the year it is expected. */
-    expectedYear: z.number().int().optional(),
+    expectedYear: allowBlank(z.number().int().optional()),
     /** A cover, e.g. of a forthcoming book. */
     cover: optionalFigure(image),
     event: z.string().optional(),
@@ -238,7 +238,7 @@ const events = defineCollection({
       'exhibition',
     ]),
     start: z.coerce.date(),
-    end: z.coerce.date().optional(),
+    end: allowBlank(z.coerce.date().optional()),
     time: z.string().optional(),
     format: z.enum(['in-person', 'online', 'hybrid']).default('in-person'),
     location: z.string().optional(),
@@ -259,8 +259,8 @@ const events = defineCollection({
     sources: z.array(z.string()).default([]),
     /** A poster for the event or call, shown beside it; used only with alternative text and a credit. */
     poster: optionalFigure(image),
-    registration: z.url().optional(),
-    deadline: z.coerce.date().optional(),
+    registration: allowBlank(z.url().optional()),
+    deadline: allowBlank(z.coerce.date().optional()),
     provenance: provenance.default('editorial-summary'),
     draft: z.boolean().default(false),
     archived: z.boolean().default(false),
@@ -290,7 +290,7 @@ const people = defineCollection({
           z.object({
             degree: z.string(),
             institution: z.string(),
-            year: z.number().int().optional(),
+            year: allowBlank(z.number().int().optional()),
             source: z.string(),
           }),
         )
@@ -325,7 +325,7 @@ const pages = defineCollection({
     /** The page's address, as listed in src/lib/ia.ts. */
     path: z.string().regex(/^\/([a-z0-9-]+\/)*$/, 'A path starts and ends with a slash, e.g. /philosophy/principles/'),
     intro: z.string().optional(),
-    updated: z.coerce.date().optional(),
+    updated: allowBlank(z.coerce.date().optional()),
     provenance: provenance.default('editorial-summary'),
     /** "none" for pages that make no claims needing the founder's approval, such as the sitemap. */
     approval: z.enum(['pending', 'approved', 'none']).default('pending'),
