@@ -2,7 +2,7 @@
 title: " CHAWK CHOTTOR"
 subtitle: Redevelopment of chawkbazar market complex as an impressionistic memory lanel
 cover:
-  src: ../../assets/uploads/screenshot-2026-12-10-135752.png
+  src: ../../assets/uploads/sdh.png
   credit: "ATHENA RAHMAN "
 bigIdea: The project reimagines Chawkbazar as a living heritage marketplace,
   where commercial regeneration and cultural preservation coexist. Rather than
