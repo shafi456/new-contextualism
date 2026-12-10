@@ -1,7 +1,7 @@
 ---
 title: Reviving Ram Mala Cultural Complex
 cover:
-  src: ../../assets/uploads/fq-01.jpg
+  src: ../../assets/uploads/dzfh.png
   credit: MONISHITA MUMTAHINA
 bigIdea: The project envisions the revival of the Rammala Cultural Complex
   through the idea of one thriving heritage breathing life into another fading
