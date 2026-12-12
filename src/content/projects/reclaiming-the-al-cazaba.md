@@ -47,6 +47,11 @@ layers:
   - political
   - ecological
   - scientific
+places:
+  - name: Calle de la Cruz de Piedra 24, 18500 Guadix, Granada, Spain
+    lat: 37.298673
+    lon: -3.137483
+    precision: locality
 plate: fabric
 featured: false
 order: 97
