@@ -1,4 +1,10 @@
 ---
+/**
+ * A project page, laid out for long texts on a black background: the title,
+ * one large image, the project's details on one line, a short introduction,
+ * then the text in a single column, with each drawing at full width followed
+ * by its caption. Classification and credits close the page.
+ */
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
@@ -36,12 +42,20 @@ const WEIGHT = { high: 'High', medium: 'Medium', low: 'Low' } as const;
 const matrix = [...d.matrix].sort((a, b) => LAYER_ORDER.indexOf(a.layer as never) - LAYER_ORDER.indexOf(b.layer as never));
 /** The image sections, in order. Each is shown only when it has images. */
 const imageSections = [
-  { id: 'diagrams', title: 'Diagrams', figures: d.diagrams, wide: false },
-  { id: 'plans', title: 'Plans', figures: d.plans, wide: true },
-  { id: 'sections', title: 'Sections', figures: d.sections, wide: true },
-  { id: 'gallery', title: 'Other Images', figures: d.gallery, wide: false },
+  { id: 'diagrams', title: 'Diagrams', figures: d.diagrams },
+  { id: 'plans', title: 'Plans', figures: d.plans },
+  { id: 'sections', title: 'Sections', figures: d.sections },
+  { id: 'gallery', title: 'Other Images', figures: d.gallery },
 ].filter((x) => x.figures.length);
+const diagrams = imageSections.filter((x) => x.id === 'diagrams');
+const laterImages = imageSections.filter((x) => x.id !== 'diagrams');
+// Captions are rendered inside FigureGrid, after the bibliography's list of
+// sources is read; render them once here so their citations are counted.
+imageSections.forEach((x) => x.figures.forEach((f) => f.caption && md(f.caption)));
 d.sources.forEach((k) => cite.add(k));
+const when = d.year ? String(d.year) : d.documented ? `Documented ${d.documented}` : '';
+const hasFacts = [when, d.location, d.kind, d.studio, d.institution].some(Boolean);
+const roughPlace = d.places.some((pl) => pl.precision === 'district' || pl.precision === 'region' || pl.note);
 
 const related = listed(reg.projects)
   .filter((p) => p.id !== project.id)
@@ -66,7 +80,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={d.title} description={d.summary} type="article" jsonLd={jsonLd}>
+<Base title={d.title} description={d.summary || d.subtitle || undefined} type="article" jsonLd={jsonLd} palette="black">
   <Breadcrumbs
     trail={[
       { href: url('/'), label: 'Home' },
@@ -76,20 +90,16 @@ const jsonLd = {
     ]}
   />
   <article class="project">
-    <header class="wrap project__header">
-      {d.archived && <p class="pending archived">This record is archived. It is kept at this address for reference.</p>}
-      <p class="label project__status">
-        <span class={`status status--${d.status}`}>{STATUS_LABELS[d.status]}</span>
-        {d.kind && <span class="project__kind">{d.kind}</span>}
-      </p>
-      <h1 class="project__title">{d.title}</h1>
-      {d.subtitle && <p class="project__subtitle">{d.subtitle}</p>}
-      {(d.location || d.year || d.documented) && (
-        <p class="project__where">
-          {[d.location, d.year ?? (d.documented ? `Documented ${d.documented}` : '')].filter(Boolean).join(' · ')}
+    <header class="wrap">
+      <div class="project__col project__header">
+        {d.archived && <p class="pending archived">This record is archived. It is kept at this address for reference.</p>}
+        <p class="label project__status">
+          <span class={`status status--${d.status}`}>{STATUS_LABELS[d.status]}</span>
+          {d.kind && <span class="project__kind">{d.kind}</span>}
         </p>
-      )}
-      {d.summary && <p class="lede project__summary">{d.summary}</p>}
+        <h1 class="project__title">{d.title}</h1>
+        {d.subtitle && <p class="project__subtitle">{d.subtitle}</p>}
+      </div>
     </header>
 
     <div class="wrap project__figure">
@@ -108,114 +118,58 @@ const jsonLd = {
       />
     </div>
 
-    <div class="wrap grid project__body">
-      <aside class="project__facts" aria-label="Project facts">
-        <dl class="facts">
-          <dt class="label">Status</dt>
-          <dd>
-            {STATUS_LABELS[d.status]}. <span class="muted">{STATUS_DESCRIPTIONS[d.status]}</span>
-          </dd>
+    <div class="wrap">
+      <div class="project__col">
+        {/* The project's details on one line, as in a magazine's project sheet. */}
+        {hasFacts && (
+        <dl class="pfacts">
+          {when && (
+            <div class="pfacts__item">
+              <dt class="label">Year</dt>
+              <dd>{when}</dd>
+            </div>
+          )}
+          {d.location && (
+            <div class="pfacts__item">
+              <dt class="label">Location</dt>
+              <dd>
+                {d.location}
+                {d.places.length > 0 && (
+                  <>
+                    {' '}
+                    <a class="small" href={to.projects({ view: 'map' })}>On the map</a>
+                    {roughPlace && (
+                      <span class="small muted"> ({d.places.map((pl) => pl.note ?? PRECISION_LABELS[pl.precision]).join(' ')})</span>
+                    )}
+                  </>
+                )}
+              </dd>
+            </div>
+          )}
           {d.kind && (
-            <>
+            <div class="pfacts__item">
               <dt class="label">Type</dt>
               <dd>{d.kind}</dd>
-            </>
+            </div>
           )}
           {d.studio && (
-            <>
+            <div class="pfacts__item">
               <dt class="label">Studio or course</dt>
               <dd>{d.studio}</dd>
-            </>
+            </div>
           )}
           {d.institution && (
-            <>
+            <div class="pfacts__item">
               <dt class="label">Institution</dt>
               <dd>{d.institution}</dd>
-            </>
-          )}
-          {
-            d.categories.length > 0 && (
-              <>
-                <dt class="label">Classification</dt>
-                <dd>
-                  {d.categories.map((c, i) => (
-                    <>
-                      {i > 0 && ' · '}
-                      <a href={to.projects({ category: c })}>{CATEGORY_LABELS[c]}</a>
-                    </>
-                  ))}
-                </dd>
-              </>
-            )
-          }
-          {
-            d.year && (
-              <>
-                <dt class="label">Year</dt>
-                <dd>{d.year}</dd>
-              </>
-            )
-          }
-          {d.location && (
-          <>
-          <dt class="label">Location</dt>
-          <dd>
-            {d.location}
-            {
-              d.places.length > 0 && (
-                <>
-                  {' '}
-                  <a class="small" href={to.projects({ view: 'map' })}>
-                    On the map
-                  </a>
-                  {d.places.some((pl) => pl.precision === 'district' || pl.precision === 'region' || pl.note) && (
-                    <span class="small muted">
-                      {' '}
-                      ({d.places.map((pl) => pl.note ?? PRECISION_LABELS[pl.precision]).join(' ')})
-                    </span>
-                  )}
-                </>
-              )
-            }
-          </dd>
-          </>
-          )}
-          {
-            d.team.length > 0 && (
-              <>
-                <dt class="label">{d.team.length > 1 ? 'Team' : 'Author'}</dt>
-                <dd>
-                  <ul role="list" class="team">
-                    {d.team.map((t) => (
-                      <li>{t.role ? `${t.name}, ${t.role.toLowerCase()}` : t.name}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </>
-            )
-          }
-          {cite.shown && (
-            <>
-              <dt class="label">Sources</dt>
-              <dd>
-                {d.sources.map((k, i) => (
-                  <>{i > 0 && '; '}<a href={`#ref-${k}`}>{cite.label(k)}</a></>
-                ))}
-              </dd>
-            </>
+            </div>
           )}
         </dl>
-        {
-          marked.length > 0 && (
-            <div class="project__layers">
-              <LayerSignature dimensions={reg.dimensions} active={marked} basis={d.layersBasis} detailed />
-            </div>
-          )
-        }
-      </aside>
+        )}
 
-      <div class="project__main">
+        {d.summary && <p class="lede project__intro">{d.summary}</p>}
         <Provenance kind={d.provenance} approval={d.approval} note="Compiled from the cited sources" />
+
         {/* Each section is shown only when it has content. */}
         {d.bigIdea && (
           <section class="psec" id="big-idea" aria-labelledby="idea-title">
@@ -250,6 +204,13 @@ const jsonLd = {
           </section>
         )}
 
+        {diagrams.map((x) => (
+          <section class="psec" id={x.id} aria-labelledby={`${x.id}-title`}>
+            <h2 class="psec__title" id={`${x.id}-title`}>{x.title}</h2>
+            <FigureGrid figures={x.figures} stacked md={md} />
+          </section>
+        ))}
+
         {d.decisions && (
           <section class="psec" id="design-decisions" aria-labelledby="decisions-title">
             <h2 class="psec__title" id="decisions-title">Design Decisions</h2>
@@ -257,10 +218,10 @@ const jsonLd = {
           </section>
         )}
 
-        {imageSections.map((x) => (
+        {laterImages.map((x) => (
           <section class="psec" id={x.id} aria-labelledby={`${x.id}-title`}>
             <h2 class="psec__title" id={`${x.id}-title`}>{x.title}</h2>
-            <FigureGrid figures={x.figures} wide={x.wide} />
+            <FigureGrid figures={x.figures} stacked md={md} />
           </section>
         ))}
 
@@ -275,19 +236,45 @@ const jsonLd = {
           </section>
         )}
 
-        <section class="psec" id="contributors" aria-labelledby="contributors-title">
-          <h2 class="psec__title" id="contributors-title">
-            Credits
-          </h2>
-          <div class="psec__body">
-            {
-              d.team.length ? (
-                <p>{joinList(d.team.map((t) => (t.role ? `${t.name} (${t.role.toLowerCase()})` : t.name)))}.</p>
-              ) : null
-            }
-          </div>
-          {cite.shown && <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />}
+        <section class="psec" id="classification" aria-labelledby="classification-title">
+          <h2 class="psec__title" id="classification-title">Classification</h2>
+          <dl class="facts psec__body">
+            <dt class="label">Status</dt>
+            <dd>
+              {STATUS_LABELS[d.status]}. <span class="muted">{STATUS_DESCRIPTIONS[d.status]}</span>
+            </dd>
+            {d.categories.length > 0 && (
+              <>
+                <dt class="label">Category</dt>
+                <dd>
+                  {d.categories.map((c, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a href={to.projects({ category: c })}>{CATEGORY_LABELS[c]}</a>
+                    </>
+                  ))}
+                </dd>
+              </>
+            )}
+          </dl>
+          {marked.length > 0 && (
+            <div class="project__layers">
+              <LayerSignature dimensions={reg.dimensions} active={marked} basis={d.layersBasis} detailed />
+            </div>
+          )}
         </section>
+
+        {(d.team.length > 0 || (cite.shown && cite.cited().length > 0)) && (
+          <section class="psec" id="contributors" aria-labelledby="contributors-title">
+            <h2 class="psec__title" id="contributors-title">Credits</h2>
+            {d.team.length > 0 && (
+              <div class="psec__body">
+                <p>{joinList(d.team.map((t) => (t.role ? `${t.name} (${t.role.toLowerCase()})` : t.name)))}.</p>
+              </div>
+            )}
+            {cite.shown && <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />}
+          </section>
+        )}
       </div>
     </div>
 
@@ -335,9 +322,15 @@ const jsonLd = {
 </Base>
 
 <style>
+  /* One column for the whole article: drawings use its full width, text keeps
+     a comfortable line length within it. */
+  .project__col {
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
   .project__header {
-    padding-top: 0;
-    padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
   }
 
   .archived {
@@ -353,7 +346,7 @@ const jsonLd = {
     white-space: nowrap;
   }
 
-  .project__status .status::after {
+  .project__status .status:not(:last-child)::after {
     content: '·';
     margin: 0 0.75em;
     color: var(--grey);
@@ -366,64 +359,8 @@ const jsonLd = {
     max-width: 20ch;
   }
 
-  .project__where {
-    margin-top: 1.5rem;
-    color: var(--ink-2);
-  }
-
-  .project__summary {
-    margin-top: 1.5rem;
-    max-width: 40rem;
-  }
-
-  .project__body {
-    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
-    align-items: start;
-  }
-
-  .project__facts {
-    grid-column: 1 / span 4;
-    position: sticky;
-    top: calc(var(--header-h) + 1.5rem);
-  }
-
-  .team {
-    margin: 0;
-  }
-
-  .project__layers {
-    margin-top: 2rem;
-  }
-
-  .project__layers-note {
-    margin-top: 1.25rem;
-  }
-
-  .project__main {
-    grid-column: 6 / span 7;
-  }
-
-  .psec {
-    padding-top: 1.25rem;
-    margin-top: 3rem;
-    border-top: 1px solid var(--ink);
-    scroll-margin-top: calc(var(--header-h) + 1.5rem);
-  }
-
-  .psec__title {
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-    font-size: var(--fs-h3);
-  }
-
-  .psec__body {
-    margin-top: 1.25rem;
-    font-size: 1.0625rem;
-  }
-
   .project__subtitle {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
     max-width: 36ch;
     font-family: var(--serif);
     font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
@@ -431,8 +368,68 @@ const jsonLd = {
     color: var(--ink-2);
   }
 
+  /* Details on one line: label above value, wrapping on narrow screens. */
+  .pfacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(1.5rem, 1rem + 2vw, 3rem);
+    margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .pfacts__item {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    max-width: 22rem;
+  }
+
+  .pfacts dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .project__intro {
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    max-width: 44rem;
+  }
+
+  .project__layers {
+    margin-top: 2rem;
+  }
+
+  .psec {
+    padding-top: 1.25rem;
+    margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  /* Section names stay small, so the text leads. */
+  .psec__title {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .psec__body {
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .psec__body :global(h3) {
+    font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+    margin-top: 2em;
+  }
+
   .matrix {
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
     border-top: 1px solid var(--ink);
     font-size: 0.9375rem;
   }
@@ -541,23 +538,12 @@ const jsonLd = {
   }
 
   @media (max-width: 1080px) {
-    .project__facts,
-    .project__main {
-      grid-column: 1 / -1;
-      position: static;
-    }
-
-    .project__main {
-      margin-top: 1rem;
-    }
-
     .related__item {
       grid-column: span 6;
     }
   }
 
   @media (max-width: 640px) {
-
     .related__item {
       grid-column: 1 / -1;
     }

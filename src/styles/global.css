@@ -83,6 +83,23 @@
   color-scheme: dark;
 }
 
+/*
+ * Black, for the project pages: long texts and drawings read best on it. Not
+ * offered in Site settings. Text, secondary text and the accent stay above
+ * WCAG AA contrast on the black.
+ */
+:root[data-palette='black'] {
+  --paper: #0e0e0d;
+  --paper-2: #1a1a18;
+  --ink: #ecebe4;
+  --ink-2: #b0aea5;
+  --grey: #8f8d85;
+  --rule: #34332e;
+  --brick: #e08f78;
+  --sage: #5d6052;
+  color-scheme: dark;
+}
+
 /* ------------------------------------------------------------------ Reset */
 
 *,
