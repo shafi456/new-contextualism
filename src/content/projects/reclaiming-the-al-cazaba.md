@@ -3,6 +3,22 @@ title: Reclaiming the Al-Cazaba
 subtitle: ""
 cover:
   src: ../../assets/uploads/screenshot-2026-12-10-144750.png
+kind: "Competition Entry "
+status: conceptual
+year: ""
+location: Spain
+institution: Minister of Transport, Mobility and Urban Agenda (Spain) and INTBAU
+team:
+  - name: Mohammad Habib Reza
+    role: Design Lead
+  - name: Mohammad Zillur Rahman
+    role: Designer
+  - name: " Itminan Tasnia"
+    role: Designer
+  - name: Tanima Uddin
+    role: Designer
+  - name: Ishtiaque Hossain Chowdhury
+    role: Designer
 bigIdea: The project envisions the regeneration of Al-Cazaba de Guadix by
   transforming its disconnected historic neighbourhood into an interconnected
   cultural and civic landscape. Through a network of public plazas, pedestrian
@@ -17,13 +33,9 @@ bigIdea: The project envisions the regeneration of Al-Cazaba de Guadix by
 links:
   - url: https://contextbd.com/reclaiming-the-al-cazaba/
     label: "contexbd "
-kind: "Competition Entry "
-status: conceptual
-year: ""
-location: Spain
-institution: Minister of Transport, Mobility and Urban Agenda (Spain) and INTBAU
 categories:
   - urban
+  - heritage-landscape
 layers:
   - cultural
   - geographical
