@@ -7,9 +7,11 @@
  */
 import type { Project, Registry } from '../../lib/content';
 import { listed } from '../../lib/content';
+import { projectMedia } from '../../lib/media';
 import { CATEGORY_LABELS, STATUS_LABELS } from '../../lib/provenance';
 import { to } from '../../lib/routes';
 import LayerSignature from '../LayerSignature.astro';
+import Plate from '../Plate.astro';
 import ProjectMap from './ProjectMap.astro';
 
 interface Props {
@@ -97,6 +99,15 @@ const when = (p: Project) => (p.data.year ? String(p.data.year) : p.data.documen
             data-status={p.data.status}
             data-text={`${p.data.title} ${p.data.kind} ${p.data.location} ${p.data.summary} ${p.data.team.map((t) => t.name).join(' ')}`.toLowerCase()}
           >
+            {/* The cover, or the labelled abstract plate when there is no cover yet. */}
+            <a class="plist__media" href={to.project(p.id)} tabindex="-1" aria-hidden="true">
+              {(() => {
+                const m = projectMedia(p);
+                return (
+                  <Plate src={m.src} alt="" width={m.width} height={m.height} ratio="4 / 3" tag={m.tag} sizes="(min-width: 900px) 14rem, 100vw" reveal={false} />
+                );
+              })()}
+            </a>
             <div class="plist__main">
               <a class="plist__title" href={to.project(p.id)}>
                 {p.data.title}
@@ -179,7 +190,7 @@ const when = (p: Project) => (p.data.year ? String(p.data.year) : p.data.documen
 
   .plist__item {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 14rem) minmax(0, 7fr) minmax(0, 4fr);
     gap: 1rem var(--col-gap);
     padding: 1.35rem 0;
     border-bottom: 1px solid var(--rule);
@@ -228,9 +239,45 @@ const when = (p: Project) => (p.data.year ? String(p.data.year) : p.data.documen
     margin-top: 1.5rem;
   }
 
+  .plist__media {
+    display: block;
+    align-self: start;
+  }
+
+  .plist__media :global(img) {
+    transition: transform 1.2s var(--ease);
+  }
+
+  .plist__item:hover .plist__media :global(img) {
+    transform: scale(1.025);
+  }
+
+  @media (max-width: 1100px) {
+    .plist__item {
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    }
+
+    .plist__media {
+      grid-row: span 2;
+    }
+
+    .plist__side {
+      grid-column: 2;
+    }
+  }
+
   @media (max-width: 900px) {
     .plist__item {
       grid-template-columns: 1fr;
+    }
+
+    .plist__side {
+      grid-column: auto;
+    }
+
+    .plist__media {
+      grid-row: auto;
+      max-width: 28rem;
     }
   }
 </style>

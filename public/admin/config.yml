@@ -110,9 +110,17 @@ _sources: &sources
 
 _figure: &figure
   - { label: Image, name: src, widget: image, required: false, hint: Optional. Leave empty if there is no image yet. }
-  - { label: Description, name: alt, widget: text, required: false, hint: 'What the image shows, for people who cannot see it.' }
+  - { label: Alt text (not shown on the page), name: alt, widget: text, required: false, hint: 'One short sentence saying what the image shows, read aloud to people who cannot see it.' }
   - { label: Credit, name: credit, widget: string, required: false, hint: 'Who made the image, e.g. “Drawing: A. Rahman”.' }
-  - { label: Caption, name: caption, widget: text, required: false }
+  - { label: Caption, name: caption, widget: text, required: false, hint: 'A short line. Only some pages show it, such as a project’s cover.' }
+
+# The images of a project's Diagrams, Plans, Sections and Other Images. The
+# project page shows each caption under its image as running text.
+_project_figure: &project_figure
+  - { label: Image, name: src, widget: image, required: false, hint: Optional. Leave empty if there is no image yet. }
+  - { label: Caption (shown under the image), name: caption, widget: text, required: false, hint: 'Text shown under the image. It can run to several paragraphs: start each one on a new line.' }
+  - { label: Credit, name: credit, widget: string, required: false, hint: 'Who made the image, e.g. “Drawing: A. Rahman”.' }
+  - { label: Alt text (not shown on the page), name: alt, widget: text, required: false, hint: 'One short sentence saying what the image shows, read aloud to people who cannot see it. Text for readers goes in the Caption.' }
 
 # The pages of the site structure. Their titles and numbers come from
 # src/lib/ia.ts; the address must not be changed. The text is edited as plain
@@ -573,80 +581,13 @@ collections:
       - { label: Ongoing research, field: status, pattern: ongoing }
       - { label: Conceptual proposals, field: status, pattern: conceptual }
     fields:
+      # The basics
       - { label: Title, name: title, widget: string }
       - { label: Subtitle, name: subtitle, widget: string, required: false, hint: One line under the title saying what the project does. }
+      - { label: Intro, name: summary, widget: text, required: false, hint: 'A short paragraph at the top of the project page, also shown in project lists. Two or three sentences.' }
       - { label: Cover image, name: cover, widget: object, required: false, collapsed: true, fields: *figure, hint: The large picture at the top of the project page. }
 
-      - { label: Big Idea, name: bigIdea, widget: markdown, modes: [raw], required: false, hint: The central idea of the project in a few sentences. }
-
-      - { label: Issue Mapping (text), name: issueText, widget: markdown, modes: [raw], required: false, hint: The issues found on the site and how the ten layers were read. }
-      - label: Ten-Fold Analysis
-        name: matrix
-        widget: list
-        required: false
-        label_singular: layer
-        summary: '{{fields.layer}} · {{fields.weight}}'
-        hint: Add one row for each layer studied. Layers marked High or Medium are shown as the project's ten marks.
-        fields:
-          - { <<: *dimensions, label: Layer, name: layer, multiple: false, required: true }
-          - label: Weight
-            name: weight
-            widget: select
-            required: false
-            options:
-              - { label: High, value: high }
-              - { label: Medium, value: medium }
-              - { label: Low, value: low }
-          - { label: Findings and implications, name: note, widget: markdown, modes: [raw], required: false }
-          - { label: Image, name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: A map, diagram or photograph for this layer. }
-
-      - { label: Design Decisions, name: decisions, widget: markdown, modes: [raw], required: false, hint: The main design decisions and why they were made. }
-
-      - label: Diagrams
-        name: diagrams
-        widget: list
-        required: false
-        label_singular: image
-        summary: '{{fields.caption}}'
-        hint: Concept, form generation and other diagrams, in order. Write each step in the caption.
-        fields: *figure
-      - label: Plans
-        name: plans
-        widget: list
-        required: false
-        label_singular: image
-        summary: '{{fields.caption}}'
-        hint: Add as many as you like. Visitors can click an image to see it full size.
-        fields: *figure
-      - label: Sections
-        name: sections
-        widget: list
-        required: false
-        label_singular: image
-        summary: '{{fields.caption}}'
-        hint: Add as many as you like. Visitors can click an image to see it full size.
-        fields: *figure
-      - label: Other Images
-        name: gallery
-        widget: list
-        required: false
-        label_singular: image
-        summary: '{{fields.caption}}'
-        hint: Renders, models, photographs and other images.
-        fields: *figure
-
-      - label: Publication Links
-        name: links
-        widget: list
-        required: false
-        label_singular: link
-        summary: '{{fields.label}}'
-        hint: Where the project has been published.
-        fields:
-          - { label: Name, name: label, widget: string, hint: 'e.g. Arch-Bangla, 2025' }
-          - { label: Address, name: url, widget: string, hint: 'In full, starting with https://' }
-
-      - { label: Short summary (for project cards and lists), name: summary, widget: text, required: false }
+      # Details (the team is listed under Credits)
       - { label: 'Details: type', name: kind, widget: string, required: false, hint: 'e.g. Undergraduate thesis, Studio project, Competition entry' }
       - label: 'Details: status'
         name: status
@@ -668,6 +609,82 @@ collections:
         fields:
           - { label: Name, name: name, widget: string }
           - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Designer, Supervisor' }
+
+      # The text
+      - { label: Big Idea, name: bigIdea, widget: markdown, modes: [raw], required: false, hint: 'The central idea of the project in a few paragraphs. Shown first, under the introduction.' }
+      - { label: Issue Mapping (text), name: issueText, widget: markdown, modes: [raw], required: false, hint: The issues found on the site and how the ten layers were read. }
+      - label: Ten-Fold Analysis
+        name: matrix
+        widget: list
+        required: false
+        label_singular: layer
+        summary: '{{fields.layer}} · {{fields.weight}}'
+        hint: Add one row for each layer studied. Layers marked High or Medium are shown as the project's ten marks.
+        fields:
+          - { <<: *dimensions, label: Layer, name: layer, multiple: false, required: true }
+          - label: Weight
+            name: weight
+            widget: select
+            required: false
+            options:
+              - { label: High, value: high }
+              - { label: Medium, value: medium }
+              - { label: Low, value: low }
+          - { label: Findings and implications, name: note, widget: markdown, modes: [raw], required: false }
+          - { label: Image, name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: 'A map, diagram or photograph for this layer.' }
+      - { label: Design Decisions, name: decisions, widget: markdown, modes: [raw], required: false, hint: 'The main design decisions and why they were made, e.g. each step with its issue, intervention and justification.' }
+
+      # Images
+      - label: Diagrams
+        minimize_collapsed: true
+        hint: 'Concept, form generation and other diagrams, in order. The Caption of each image is shown under it: write each step there.'
+        name: diagrams
+        widget: list
+        required: false
+        label_singular: image
+        summary: "{{fields.caption | truncate(60, '…')}}"
+        fields: *project_figure
+      - label: Plans
+        minimize_collapsed: true
+        hint: 'Add as many as you like. The Caption of each image is shown under it, and visitors can click an image to see it full size.'
+        name: plans
+        widget: list
+        required: false
+        label_singular: image
+        summary: "{{fields.caption | truncate(60, '…')}}"
+        fields: *project_figure
+      - label: Sections
+        minimize_collapsed: true
+        hint: 'Add as many as you like. The Caption of each image is shown under it, and visitors can click an image to see it full size.'
+        name: sections
+        widget: list
+        required: false
+        label_singular: image
+        summary: "{{fields.caption | truncate(60, '…')}}"
+        fields: *project_figure
+      - label: Other Images
+        minimize_collapsed: true
+        hint: 'Renders, models, photographs and other images. The Caption of each image is shown under it.'
+        name: gallery
+        widget: list
+        required: false
+        label_singular: image
+        summary: "{{fields.caption | truncate(60, '…')}}"
+        fields: *project_figure
+
+      # Where it was published
+      - label: Publication Links
+        name: links
+        widget: list
+        required: false
+        label_singular: link
+        summary: '{{fields.label}}'
+        hint: Where the project has been published.
+        fields:
+          - { label: Name, name: label, widget: string, hint: 'e.g. Arch-Bangla, 2025' }
+          - { label: Address, name: url, widget: string, hint: 'In full, starting with https://' }
+
+      # Settings
       - label: 'Settings: classification'
         name: categories
         widget: select
