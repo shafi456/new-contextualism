@@ -5,7 +5,8 @@ title: "New Contextualism in Architecture and Urban Design: Theory, Methodology
 stage: in-preparation
 expectedYear: 2027
 editors:
-  - <a href=/governance/curatorial-core/#profile>Mohammad Habib Reza</a>
+  - <a href="/governance/curatorial-core/#profile">Mohammad Habib Reza</a>
+  - editor
 year: 2027
 type: edited-book
 collection: new-contextualism
