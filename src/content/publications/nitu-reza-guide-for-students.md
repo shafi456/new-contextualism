@@ -1,16 +1,15 @@
 ---
 provenance: published-source
-title: "New Contextualism: A Guide for Students and Beyond"
+title: "New Contextualism in Architecture and Urban Design: Theory, Methodology
+  and Applications"
 stage: in-preparation
 expectedYear: 2027
 editors:
-  - Rumki
-  - Sanjida Akter
-  - Nitu
-  - Upama Das
   - Reza
-  - Mohammad Habib
-year: 1
+  - Mohammad Habib; Rumki
+  - Sanjida Akter; Nitu
+  - Upama Das
+year: 2027
 type: edited-book
 collection: new-contextualism
 topics:
