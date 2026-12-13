@@ -5,8 +5,9 @@ title: "New Contextualism in Architecture and Urban Design: Theory, Methodology
 stage: in-preparation
 expectedYear: 2027
 editors:
-  - "[Mohammad Habib Reza](/governance/curatorial-core/#profile)"
-  - editor
+  - Mohammad Habib Reza
+  - Sanjida Akter Rumki
+  - Upama Das Nitu
 year: 2027
 type: edited-book
 collection: new-contextualism
