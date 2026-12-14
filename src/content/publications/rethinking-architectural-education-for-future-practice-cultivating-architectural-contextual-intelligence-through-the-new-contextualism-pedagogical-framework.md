@@ -5,7 +5,7 @@ title: "Rethinking Architectural Education for Future Practice: Cultivating
 stage: published
 expectedYear: ""
 authors:
-  - Mohamamd Habib Reza
+  - Mohammad Habib Reza
 editors:
   - Sharif Shams Imon
 date: ""
