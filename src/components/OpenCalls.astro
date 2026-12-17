@@ -1,9 +1,10 @@
 ---
 /**
  * A short notice of the calls that are open now, linking to each on the Calls
- * and Opportunities page. Shows nothing when no call is open; a call drops
+ * and Opportunities page, with its poster if it has one. Shows nothing when no call is open; a call drops
  * out at the first rebuild after its deadline (the site is rebuilt hourly).
  */
+import { Image } from 'astro:assets';
 import type { Registry } from '../lib/content';
 import { CALL_TYPES, openCalls } from '../lib/content';
 import { EVENT_TYPE_LABELS } from '../lib/provenance';
@@ -25,11 +26,23 @@ const calls = isPublic('/community/calls/') ? openCalls(reg, types) : [];
   calls.length > 0 && (
     <aside class="open-calls" aria-label="Open calls">
       {calls.map((e) => (
-        <a class="open-calls__item" href={url(`/community/calls/#${e.id}`)}>
-          <span class="label open-calls__kind">{EVENT_TYPE_LABELS[e.data.type]}</span>
-          <span class="open-calls__title">{e.data.title}</span>
-          <span class="open-calls__more">
-            {e.data.deadline ? `${e.data.type === 'call-for-papers' ? 'Submit' : 'Apply'} by ${formatDate(e.data.deadline)}` : e.data.type === 'call-for-papers' ? 'Submit now' : 'Apply now'}&nbsp;<span aria-hidden="true">→</span>
+        <a class:list={['open-calls__item', { 'open-calls__item--poster': e.data.poster }]} href={url(`/community/calls/#${e.id}`)}>
+          {e.data.poster && (
+            <Image
+              class="open-calls__poster"
+              src={e.data.poster.src}
+              alt={e.data.poster.alt || `Poster for “${e.data.title}”`}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 900px) 50vw, 100vw"
+            />
+          )}
+          <span class="open-calls__body">
+            <span class="label open-calls__kind">{EVENT_TYPE_LABELS[e.data.type]}</span>
+            <span class="open-calls__title">{e.data.title}</span>
+            {e.data.poster && <span class="open-calls__text">{e.data.summary}</span>}
+            <span class="open-calls__more">
+              {e.data.deadline ? `${e.data.type === 'call-for-papers' ? 'Submit' : 'Apply'} by ${formatDate(e.data.deadline)}` : e.data.type === 'call-for-papers' ? 'Submit now' : 'Apply now'}&nbsp;<span aria-hidden="true">→</span>
+            </span>
           </span>
         </a>
       ))}
@@ -44,9 +57,46 @@ const calls = isPublic('/community/calls/') ? openCalls(reg, types) : [];
     margin: 2rem 0;
   }
 
-  .open-calls__item {
+  .open-calls__body {
     display: grid;
     gap: 0.3rem;
+    align-content: center;
+  }
+
+  .open-calls__item--poster {
+    display: grid;
+    gap: 1.25rem var(--col-gap);
+  }
+
+  .open-calls__item--poster .open-calls__body {
+    gap: 0.75rem;
+  }
+
+  .open-calls__item--poster .open-calls__title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  .open-calls__poster {
+    width: 100%;
+    height: auto;
+    max-height: 34rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .open-calls__text {
+    max-width: 34rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 900px) {
+    .open-calls__item--poster {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .open-calls__item {
     padding: 1rem 1.25rem;
     border: 1px solid var(--brick);
     border-left-width: 4px;
