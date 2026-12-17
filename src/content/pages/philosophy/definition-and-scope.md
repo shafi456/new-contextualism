@@ -7,7 +7,9 @@ approval: pending
 ---
 ## What Is New Contextualism?
 
-New Contextualism is a developing philosophy of architecture and urbanism that places contextual understanding at the centre of the design process. It seeks to establish a meaningful relationship between the conditions inherited from the past, the realities of the present, and the possibilities of the future.
+New Contextualism is a future-oriented philosophy of architecture, urban design and the broader built environment. It understands context as multidimensional, multiscalar, temporal and relational, with equity as a fundamental concern.
+
+Through contextual reasoning, it connects the understanding of places, the anticipation of change and the development of interventions that respond to the particularities of each context and its possible futures.
 
 The philosophy considers architecture not simply as the production of buildings, but as an active process of shaping relationships between human communities and their environments. A building, public space, neighbourhood, or city is understood through the wider systems in which it exists.
 

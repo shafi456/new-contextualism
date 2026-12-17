@@ -5,7 +5,11 @@ updated: 2026-11-19
 provenance: published-source
 approval: approved
 ---
-New Contextualism is an evolving architectural and urban design philosophy developed by Mohammad Habib Reza. It proposes a comprehensive way of understanding the relationship between the built environment, people, nature, culture, and time.
+New Contextualism is a future-oriented philosophy of architecture, urban design and the broader built environment. It understands context as multidimensional, multiscalar, temporal and relational, with equity as a fundamental concern.
+
+Through contextual reasoning, it connects the understanding of places, the anticipation of change and the development of interventions that respond to the particularities of each context and its possible futures.
+
+It was developed by Mohammad Habib Reza.
 
 Rather than approaching architecture as an isolated physical intervention, New Contextualism considers design as a response to the complex conditions that shape a particular place. These conditions extend beyond the immediate site and include social structures, cultural practices, historical memory, political systems, economic realities, ecological processes, geographical characteristics, technological developments, urban relationships, and architectural traditions.
 
