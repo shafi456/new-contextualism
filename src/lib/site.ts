@@ -22,7 +22,7 @@ import { allowBlank } from './blank';
 import { PLATFORM, SECTIONS, STRUCTURE_PAGES, UTILITIES, isPublic, pageByPath } from './ia';
 import { isLive, statusFields } from './visibility';
 import { url } from './url';
-import { slugify } from './format';
+import { slugify, sameName } from './format';
 
 const statement = z.object({
   text: z.string(),
@@ -243,11 +243,10 @@ export type Profile = (typeof contributors)[number];
 
 /**
  * The address of a person's published profile, found by name (ignoring
- * case): first among the contributors, then the early adopters, the
+ * capitals and extra spaces): first among the contributors, then the early adopters, the
  * Pedagogical Nodes and the Practice & Policy Council.
  */
 export function profileHref(name: string): string | undefined {
-  const wanted = name.trim().toLowerCase();
   const groups: [Profile[], string, string][] = [
     [contributors, '/community/contributors/', 'contributors'],
     [earlyAdopters, '/community/adopters/', 'adopters'],
@@ -255,7 +254,7 @@ export function profileHref(name: string): string | undefined {
     [practiceCouncil, '/governance/practice-and-policy-council/', 'council'],
   ];
   for (const [list, path, key] of groups) {
-    const p = list.find((x) => x.name.trim().toLowerCase() === wanted);
+    const p = list.find((x) => sameName(x.name, name));
     if (p && isPublic(path)) return `${url(path)}#${key}-${slugify(p.name)}`;
   }
   return undefined;

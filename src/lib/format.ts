@@ -59,6 +59,12 @@ export function displayName(value: string): string {
   return n.literal ?? `${n.given} ${n.family}`;
 }
 
+/** Whether two names are the same, ignoring capitals and extra spaces. */
+export function sameName(a: string, b: string): boolean {
+  const plain = (n: string) => n.split(' ').filter(Boolean).join(' ').toLowerCase();
+  return plain(a) === plain(b);
+}
+
 export function familyName(value: string): string {
   const n = parseName(value);
   return n.literal ?? n.family ?? value;

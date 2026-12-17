@@ -607,7 +607,7 @@ collections:
         required: false
         summary: '{{fields.name}} · {{fields.role}}'
         fields:
-          - { label: Name, name: name, widget: string }
+          - { label: Name, name: name, widget: string, hint: 'Spell it as in the People list, and the name links to the profile by itself.' }
           - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Designer, Supervisor' }
 
       # The text

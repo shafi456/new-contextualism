@@ -8,11 +8,12 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildLabels, pubYear, type Publication } from './cite';
 import { renderInline, renderMarkdown, type CiteContext } from './markdown';
-import { chronology, relations, settings, type Relation } from './site';
+import { chronology, profileHref, relations, settings, type Relation } from './site';
 import { DEDICATED, STRUCTURE_PAGES, isPublic, itemId } from './ia';
 import { LISTED_PATHS } from './visibility';
 import { headings, parseModules } from './modules';
-import { slugify } from './format';
+import { sameName, slugify } from './format';
+import { to } from './routes';
 
 export type Dimension = CollectionEntry<'dimensions'>;
 export type Project = CollectionEntry<'projects'>;
@@ -287,4 +288,19 @@ export function eventIsUpcoming(e: EventEntry, now = new Date()): boolean {
 
 export function founder(reg: Registry): Person | undefined {
   return reg.people.find((p) => p.id === 'mohammad-habib-reza');
+}
+
+/** The address of a person's profile, the founder's included, if one is published. */
+export function personHref(reg: Registry, name: string): string | undefined {
+  const f = founder(reg);
+  if (f && sameName(f.data.name, name)) return isPublic('/governance/curatorial-core/') ? to.founder() : undefined;
+  return profileHref(name);
+}
+
+/** The listed projects that name a person in their team, with the person's role. */
+export function projectsBy(reg: Registry, name: string): { title: string; role?: string; href: string }[] {
+  return listed(reg.projects).flatMap((p) => {
+    const member = p.data.team.find((t) => sameName(t.name, name));
+    return member ? [{ title: p.data.title, role: member.role, href: to.project(p.id) }] : [];
+  });
 }

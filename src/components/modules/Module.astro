@@ -43,11 +43,11 @@ const PLATFORM = ['citation', 'downloads', 'glossary', 'faq', 'sitemap', 'feed',
   {name === 'events' && <Events reg={reg} cite={cite} attrs={attrs} />}
   {(name === 'contributors' || name === 'founder') && <People name={name} reg={reg} cite={cite} />}
   {name === 'open-calls' && <OpenCalls reg={reg} types={attrs.type ? attrs.type.split(',').map((t) => t.trim()) : undefined} />}
-  {name === 'governance-members' && <Members groups={['nodes', 'council']} headed />}
-  {name === 'community-contributors' && <Members groups={['contributors']} />}
-  {name === 'early-adopters' && <Members groups={['adopters']} />}
-  {name === 'pedagogical-nodes' && <Members groups={['nodes']} />}
-  {name === 'practice-policy-council' && <Members groups={['council']} />}
+  {name === 'governance-members' && <Members reg={reg} groups={['nodes', 'council']} headed />}
+  {name === 'community-contributors' && <Members reg={reg} groups={['contributors']} />}
+  {name === 'early-adopters' && <Members reg={reg} groups={['adopters']} />}
+  {name === 'pedagogical-nodes' && <Members reg={reg} groups={['nodes']} />}
+  {name === 'practice-policy-council' && <Members reg={reg} groups={['council']} />}
   {PROFILES.includes(name) && <Profiles name={name as 'student-nexus'} path={path} />}
   {PLATFORM.includes(name) && <Platform name={name as 'citation'} reg={reg} cite={cite} path={path} attrs={attrs} />}
 </div>

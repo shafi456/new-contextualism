@@ -10,18 +10,20 @@ import { Image } from 'astro:assets';
 import { contributors, earlyAdopters, governance, pedagogicalNodes, practiceCouncil } from '../../lib/site';
 import { isPublic, pageByPath } from '../../lib/ia';
 import { profilePhoto } from '../../lib/profiles';
+import { projectsBy, type Registry } from '../../lib/content';
 import { slugify } from '../../lib/format';
 import { url } from '../../lib/url';
 import { renderPlain } from '../../lib/markdown';
 
 type Key = 'nodes' | 'council' | 'contributors' | 'adopters';
 interface Props {
+  reg: Registry;
   groups: Key[];
   /** With headings, subtitles and the relation between the two bodies (the Governance overview). */
   headed?: boolean;
 }
 
-const { headed = false } = Astro.props;
+const { reg, headed = false } = Astro.props;
 const SOURCE = {
   nodes: { path: '/governance/pedagogical-nodes/', entries: pedagogicalNodes, pair: 'council' },
   council: { path: '/governance/practice-and-policy-council/', entries: practiceCouncil, pair: 'nodes' },
@@ -59,6 +61,7 @@ const sections = groups.map((k) => {
       photoData: m.photo ? profilePhoto(m.photo) : undefined,
       alt: m.photoAlt || `Portrait of ${m.name}`,
       initials: initials(m.name),
+      projects: projectsBy(reg, m.name),
       also: o && inOther ? { name: body(o).name, id: idOf(o, m.name), here: groups.includes(o), href: `${url(SOURCE[o].path)}#${idOf(o, m.name)}` } : undefined,
       prev: all[(i - 1 + all.length) % all.length],
       next: all[(i + 1) % all.length],
@@ -175,7 +178,7 @@ const sections = groups.map((k) => {
                 </div>
               </header>
 
-              {m.biography || m.contribution || m.role ? (
+              {m.biography || m.contribution || m.role || m.projects.length > 0 ? (
                 <div class="mpanel__body">
                   {m.biography && (
                     <section>
@@ -193,6 +196,19 @@ const sections = groups.map((k) => {
                     <section>
                       <h3 class="label">Contribution to New Contextualism</h3>
                       <div class="prose" set:html={renderPlain(m.contribution)} />
+                    </section>
+                  )}
+                  {m.projects.length > 0 && (
+                    <section>
+                      <h3 class="label">Projects</h3>
+                      <ul class="mpanel__list" role="list">
+                        {m.projects.map((p) => (
+                          <li>
+                            <a href={p.href}>{p.title}</a>
+                            {p.role && <span class="muted">, {p.role.toLowerCase()}</span>}
+                          </li>
+                        ))}
+                      </ul>
                     </section>
                   )}
                   {m.work.length > 0 && (

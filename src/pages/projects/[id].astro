@@ -15,10 +15,9 @@ import Bibliography from '../../components/Bibliography.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FigureGrid from '../../components/FigureGrid.astro';
 import { LAYER_ORDER } from '../../lib/ia';
-import { citations, listed, registry } from '../../lib/content';
+import { citations, listed, personHref, registry } from '../../lib/content';
 import { projectMedia } from '../../lib/media';
 import { CATEGORY_LABELS, PRECISION_LABELS, STATUS_DESCRIPTIONS, STATUS_LABELS } from '../../lib/provenance';
-import { joinList } from '../../lib/format';
 import { to } from '../../lib/routes';
 import { url } from '../../lib/url';
 
@@ -68,12 +67,14 @@ const all = listed(reg.projects);
 const idx = all.findIndex((p) => p.id === project.id);
 const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx > -1 && idx < all.length - 1 ? all[idx + 1] : undefined;
+/** The team: a name with a published profile links to it. */
+const team = d.team.map((t) => ({ name: t.name.trim(), role: t.role?.trim().toLowerCase(), href: personHref(reg, t.name) }));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
   name: d.title,
   description: d.summary,
-  creator: d.team.map((t) => ({ '@type': 'Person', name: t.name })),
+  creator: team.map((t) => ({ '@type': 'Person', name: t.name, url: t.href && new URL(t.href, Astro.site).href })),
   locationCreated: d.location,
   dateCreated: d.year ? String(d.year) : undefined,
   creativeWorkStatus: STATUS_LABELS[d.status],
@@ -269,7 +270,7 @@ const jsonLd = {
             <h2 class="psec__title" id="contributors-title">Credits</h2>
             {d.team.length > 0 && (
               <div class="psec__body">
-                <p>{joinList(d.team.map((t) => (t.role ? `${t.name} (${t.role.toLowerCase()})` : t.name)))}.</p>
+                <p>{team.map((t, i) => <>{i > 0 && (i === team.length - 1 ? ' and ' : ', ')}{t.href ? <a href={t.href}>{t.name}</a> : t.name}{t.role && ` (${t.role})`}</>)}.</p>
               </div>
             )}
             {cite.shown && <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />}

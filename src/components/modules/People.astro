@@ -7,7 +7,7 @@
  */
 import { Image } from 'astro:assets';
 import type { Cite, Registry } from '../../lib/content';
-import { founder, listed } from '../../lib/content';
+import { founder, listed, projectsBy } from '../../lib/content';
 import { displayName } from '../../lib/format';
 import { pubYear } from '../../lib/cite';
 import { EVENT_TYPE_LABELS } from '../../lib/provenance';
@@ -69,6 +69,7 @@ const ref = (k: string) => {
   cite.add(k);
   return cite.label(k);
 };
+const projects = name === 'founder' ? projectsBy(reg, FOUNDER) : [];
 const scholarship =
   name === 'founder' ? reg.publications.filter((x) => x.data.collection === 'founder' && !x.data.archived) : [];
 const ncWritings =
@@ -198,6 +199,21 @@ const ncWritings =
               ))}
             </ul>
           </div>
+          {projects.length > 0 && (
+            <div class="fact-group">
+              <h3 class="label">Projects</h3>
+              <ul role="list">
+                {projects.map((x) => (
+                  <li>
+                    <a class="fact-group__main" href={x.href}>
+                      {x.title}
+                    </a>
+                    {x.role && <span class="fact-group__meta">{x.role}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div class="fact-group">
             <h3 class="label">Writing on New Contextualism</h3>
             <ul role="list">
