@@ -80,7 +80,7 @@ export function headlines(reg: Registry, max = 4, now = new Date()): Headline[] 
     .map((n) => ({
       title: n.title,
       label: n.date ? formatDate(n.date) : 'News',
-      text: clip(stripMarkdown(n.body), 260),
+      text: clip(stripMarkdown(n.body), 320),
       image: n.image,
       href: n.link?.href ?? url(`/community/news/#${n.id}`),
       external: n.link?.external ?? false,
