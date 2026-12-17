@@ -3,6 +3,17 @@ title: Reviving Ram Mala Cultural Complex
 cover:
   src: ../../assets/uploads/dzfh.png
   credit: MONISHITA MUMTAHINA
+team:
+  - name: Monishita Mumtahina
+    role: Designer
+  - name: Mohammad Habib Reza
+    role: Supervisor
+  - name: Mohammad Zillur Rahman
+    role: Supervisor
+year: "2023"
+location: Shaktola, Comilla, Bangladesh
+institution: BRAC University
+kind: Undergraduate thesis
 bigIdea: The project envisions the revival of the Rammala Cultural Complex
   through the idea of one thriving heritage breathing life into another fading
   heritage. By establishing a pedestrian connection between Rani Dighi and

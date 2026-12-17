@@ -2,6 +2,13 @@
 title: Redevelopment of RDA Market
 cover:
   src: ../../assets/uploads/694f07a6-d0a1-4664-9f4c-125d32b18399.png
+team:
+  - name: Ruaida Akter
+    role: Designer
+year: "2023"
+location: Shaheb Bazar, Rajshahi, Bangladesh
+institution: BRAC University
+kind: Undergraduate thesis
 bigIdea: The project envisions the regeneration of Shaheb Bazar by transforming
   a conventional commercial marketplace into a vibrant hybrid urban civic space.
   Drawing inspiration from Rajshahi’s historical trading identity, the design

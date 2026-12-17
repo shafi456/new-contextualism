@@ -597,7 +597,7 @@ collections:
         fields:
           - { label: Name, name: name, widget: string, hint: 'Spell it as in the People list, and the name links to the profile by itself. An office or studio can be entered too.' }
           - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Designer, Supervisor' }
-      - { label: 'Details: year', name: year, widget: number, value_type: int, required: false }
+      - { label: 'Details: year', name: year, widget: string, required: false, hint: 'e.g. 2025, or 2019–2020' }
       - { label: 'Details: location', name: location, widget: string, required: false, hint: 'Place, city, country' }
       - { label: 'Details: client', name: client, widget: string, required: false, hint: 'The client, competition or university studio, e.g. “WaterAid (design competition proposal)”' }
       - { label: 'Details: institution', name: institution, widget: string, required: false }

@@ -5,6 +5,13 @@ subtitle: Reviving a Forgotten Pilgrimage Landscape through Water, Memory, and
 cover:
   src: ../../assets/uploads/screenshot-2026-12-08-125108.png
   credit: GOLAM AHAMMAD SUNNY
+team:
+  - name: Golam Ahammad Sunny
+    role: Designer
+year: "2023"
+location: Pahartali, Chattogram, Bangladesh
+institution: BRAC University
+kind: Undergraduate thesis
 bigIdea: |-
   **Beyond Pilgrimage: The Ripple Effect of Contextual Regeneration**
 

@@ -75,7 +75,8 @@ const projects = defineCollection({
       subtitle: z.string().optional(),
       status: allowBlank(z.enum(['completed', 'ongoing', 'conceptual']).default('conceptual')),
       kind: z.string().default(''),
-      year: allowBlank(z.number().int().optional()),
+      /** A year, or a span such as 2019–2020. */
+      year: allowBlank(z.coerce.string().trim().optional()),
       /** Year of the earliest published account of the project. */
       documented: z.number().int().optional(),
       location: z.string().default(''),

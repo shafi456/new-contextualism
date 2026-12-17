@@ -85,7 +85,7 @@ const jsonLd = {
   description: d.summary,
   creator: team.map((t) => ({ '@type': 'Person', name: t.name, url: t.href && new URL(t.href, Astro.site).href })),
   locationCreated: d.location,
-  dateCreated: d.year ? String(d.year) : undefined,
+  dateCreated: d.year?.replace('–', '/'),
   creativeWorkStatus: STATUS_LABELS[d.status],
 };
 ---

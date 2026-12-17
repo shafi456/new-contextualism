@@ -2,6 +2,13 @@
 title: Redesigning Dhaka Airport Railway Station as a Multimodal Transport Hub
 cover:
   src: ../../assets/uploads/ex3.webp
+team:
+  - name: Mohammad Zillur Rahman
+    role: Designer
+year: "2017"
+location: Airport Railway Station, Dhaka, Bangladesh
+institution: BRAC University
+kind: Undergraduate thesis
 bigIdea: The project envisions an integrated multimodal transportation hub that
   transforms the complexity of urban movement into an organized, efficient, and
   pedestrian-oriented system. By integrating BRT, MRT, railway, and airport

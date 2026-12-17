@@ -4,6 +4,13 @@ subtitle: Redevelopment of chawkbazar market complex as an impressionistic memor
 cover:
   src: ../../assets/uploads/sdh.png
   credit: "ATHENA RAHMAN "
+team:
+  - name: Athena Rahman
+    role: Designer
+year: "2023"
+location: Chawk Bazar, Old Dhaka, Bangladesh
+institution: BRAC University
+kind: Undergraduate thesis
 bigIdea: The project reimagines Chawkbazar as a living heritage marketplace,
   where commercial regeneration and cultural preservation coexist. Rather than
   replacing the organically evolved urban fabric, the design integrates existing

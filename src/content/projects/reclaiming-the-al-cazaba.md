@@ -3,11 +3,12 @@ title: Reclaiming the Al-Cazaba
 subtitle: ""
 cover:
   src: ../../assets/uploads/screenshot-2026-12-10-144750.png
-kind: "Competition Entry "
+kind: Competition entry
 status: conceptual
-year: ""
-location: Spain
-institution: Minister of Transport, Mobility and Urban Agenda (Spain) and INTBAU
+year: 2019–2020
+location: Guadix, Spain
+client: Minister of Transport, Mobility and Urban Agenda (Spain) and INTBAU
+  (Richard H. Driehaus Architecture Competition)
 team:
   - name: Mohammad Habib Reza
     role: Design Lead
