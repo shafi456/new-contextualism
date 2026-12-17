@@ -58,9 +58,9 @@ decisionImages:
   - src: ../../assets/uploads/ram-mala-heritage-block.webp
     caption: The heritage block before and after
     alt: Two exploded drawings of the old courtyard building, the second with a museum, a new hall, a gateway and a plaza.
-  - src: ../../assets/uploads/ram-mala-academic-zone.webp
-    caption: The sunken court of the academic zone
-    alt: View over a round brick court with stepped seating, a painted floor and a bridge behind.
+  - src: ../../assets/uploads/ram-mala-zoning.webp
+    caption: Uses of the site, existing and proposed
+    alt: Two labelled aerial drawings of the site with buildings coloured by use.
   - src: ../../assets/uploads/ram-mala-plaza-uses.webp
     caption: The same plaza on a school day, at a festival and during the book fair
     alt: Three arches framing children at play, people praying with lamps, and two readers beside book stalls.
@@ -80,31 +80,6 @@ diagrams:
   - src: ../../assets/uploads/ram-mala-form.webp
     caption: How the form developed, in nine steps
     alt: Nine small aerial drawings, from the old buildings on the site to the final design.
-  - src: ../../assets/uploads/ram-mala-zoning.webp
-    caption: Uses of the site, existing and proposed
-    alt: Two labelled aerial drawings of the site with buildings coloured by use.
-gallery:
-  - src: ../../assets/uploads/ram-mala-entry-plaza.webp
-    caption: Entry plaza
-    alt: Brick plaza with a painted floor, a drummer and dancers, and the old arcades behind.
-  - src: ../../assets/uploads/ram-mala-main-plaza.webp
-    caption: Main plaza during a festival
-    alt: Dancers and a drummer on a patterned brick plaza below the arcaded building.
-  - src: ../../assets/uploads/ram-mala-nat-mandir.webp
-    caption: The new Nat Mandir
-    alt: Long concrete hall with sloping walls, roof lights and garlands.
-  - src: ../../assets/uploads/ram-mala-loknath-puja.webp
-    caption: Loknath Puja in the new hall
-    alt: Garlanded figure of Loknath in a concrete hall open to the arcades on both sides.
-  - src: ../../assets/uploads/ram-mala-bridge.webp
-    caption: The bridge leading to the library
-    alt: Curved bridge with a painted underside above a brick path and lawns.
-  - src: ../../assets/uploads/ram-mala-library.webp
-    caption: Inside the library
-    alt: Wide stair with seated readers between walls of bookshelves, under a roof light.
-  - src: ../../assets/uploads/ram-mala-amphitheatre.webp
-    caption: Open-air seating and lawns
-    alt: People sitting in groups on lawns and brick steps around a round court.
 conclusion: |-
   Seen through New Contextualism, the project is strongest in the way it connects. A short walk from Rani Dighi brings people, and with them life, back to a heritage that was being forgotten.
 
