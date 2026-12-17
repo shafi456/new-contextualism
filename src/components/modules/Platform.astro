@@ -291,6 +291,9 @@ const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponen
     (email ? (
       <div class="contact-module">
         <p class="label">Write to the editors</p>
+        <p class="contact-module__email">
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
         <ul class="enquiries" role="list">
           {enquiries.map((e) => (
             <li id={slugify(e.title)}>
@@ -305,7 +308,7 @@ const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponen
           ))}
         </ul>
         <p class="small muted">
-          Each link opens a message to <a href={`mailto:${email}`}>{email}</a> in your email application.
+          Each link opens a message to this address in your email application.
         </p>
       </div>
     ) : (
@@ -353,6 +356,14 @@ const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponen
 }
 
 <style>
+  .contact-module__email {
+    margin: 0.5rem 0 1.75rem;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1rem + 2vw, 2.25rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
   /* Citation tools */
   .citation-tools {
     display: grid;
