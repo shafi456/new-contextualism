@@ -41,6 +41,8 @@ const layerName = (id: string) => reg.dimension.get(id)?.data.name ?? id;
 const WEIGHT = { high: 'High', medium: 'Medium', low: 'Low' } as const;
 /** The matrix in the order of the ten layers. */
 const matrix = d.matrix.filter((r) => r.weight || r.note || r.image).sort((a, b) => LAYER_ORDER.indexOf(a.layer as never) - LAYER_ORDER.indexOf(b.layer as never));
+/** The weight column is shown only when a layer has a weight. */
+const weighted = matrix.some((r) => r.weight);
 /** The image sections, in order. Each is shown only when it has images. */
 const imageSections = [
   { id: 'diagrams', title: 'Diagrams', figures: d.diagrams },
@@ -176,16 +178,16 @@ const jsonLd = {
             <h2 class="psec__title" id="issues-title">Ten-Fold Issue Mapping</h2>
             {d.issueText && <div class="prose psec__body" set:html={md(d.issueText)} />}
             {matrix.length > 0 && (
-              <div class="matrix" role="table" aria-label="Ten-fold analysis by layer">
+              <div class:list={['matrix', { 'matrix--plain': !weighted }]} role="table" aria-label="Ten-fold analysis by layer">
                 <div class="matrix__row matrix__head" role="row">
                   <span role="columnheader">Layer</span>
-                  <span role="columnheader">Weight</span>
+                  {weighted && <span role="columnheader">Weight</span>}
                   <span role="columnheader">Findings and implications</span>
                 </div>
                 {matrix.map((r) => (
                   <div class="matrix__row" role="row">
                     <span class="matrix__layer" role="rowheader">{layerName(r.layer)}</span>
-                    <span role="cell" data-label="Weight" class:list={['matrix__weight', r.weight && `matrix__weight--${r.weight}`]}>{r.weight ? WEIGHT[r.weight] : ''}</span>
+                    {weighted && <span role="cell" data-label="Weight" class:list={['matrix__weight', r.weight && `matrix__weight--${r.weight}`]}>{r.weight ? WEIGHT[r.weight] : ''}</span>}
                     <span role="cell">
                       {r.note && <span class="prose" set:html={md(r.note)} />}
                       {r.image && <FigureGrid figures={[r.image]} />}
@@ -421,6 +423,10 @@ const jsonLd = {
     border-bottom: 1px solid var(--rule);
   }
 
+  .matrix--plain .matrix__row {
+    grid-template-columns: 10rem 1fr;
+  }
+
   .matrix__head {
     font-size: 0.6875rem;
     font-weight: 500;
@@ -447,7 +453,7 @@ const jsonLd = {
       display: none;
     }
 
-    .matrix__row {
+    .matrix .matrix__row {
       grid-template-columns: 1fr;
       gap: 0.35rem;
     }
