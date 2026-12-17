@@ -3,7 +3,7 @@ title: "New Contextualism Part 02 — From Theory to Practice: Where Does Your
   Project Stand?"
 type: call-for-papers
 start: 2026-11-09
-end: 1907-01-02
+end: 2027-01-02
 format: online
 programme: []
 summary: An invitation to architecture students, academics, researchers and
