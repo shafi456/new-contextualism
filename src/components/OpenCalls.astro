@@ -103,6 +103,12 @@ const calls = isPublic('/community/calls/') ? openCalls(reg, types) : [];
     text-decoration: none;
   }
 
+  /* The poster draws the eye by itself, so the outline is left to calls without one. */
+  .open-calls__item.open-calls__item--poster {
+    padding: 0;
+    border: 0;
+  }
+
   .open-calls__item:hover .open-calls__title {
     color: var(--brick);
   }
