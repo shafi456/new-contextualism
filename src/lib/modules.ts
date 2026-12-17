@@ -45,6 +45,7 @@ export const MODULES = {
   forthcoming: [],
   'open-calls': ['type'],
   events: ['type', 'empty'],
+  news: [],
   contributors: [],
   'community-contributors': [],
   'early-adopters': [],

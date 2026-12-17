@@ -9,6 +9,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import RecordList from '../components/RecordList.astro';
 import { archiveRecords, eventIsUpcoming, forthcoming, listed, openCalls, registry } from '../lib/content';
 import OpenCalls from '../components/OpenCalls.astro';
+import LatestNews from '../components/LatestNews.astro';
 import { HERO_PLATE } from '../lib/media';
 import { uploadedImage } from '../lib/profiles';
 import { settings } from '../lib/site';
@@ -152,6 +153,8 @@ const jsonLd = {
       }
     </div>
   </section>
+
+  <LatestNews reg={reg} />
 
   <!-- 0.1 Start here -->
   <section class="section start" aria-labelledby="start-title">

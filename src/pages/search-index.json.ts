@@ -6,6 +6,7 @@
 import type { APIRoute } from 'astro';
 import { forthcoming, listed, registry } from '../lib/content';
 import { displayName, slugify, stripMarkdown } from '../lib/format';
+import { newsItems } from '../lib/news';
 import { EVENT_TYPE_LABELS, STATUS_LABELS, TYPE_LABELS } from '../lib/provenance';
 import { HOME, PLATFORM, SECTIONS, UTILITIES, isOverview, isPublic } from '../lib/ia';
 import { glossary } from '../lib/site';
@@ -98,6 +99,16 @@ export const GET: APIRoute = async () => {
       s: e.data.summary,
       b: clip(stripMarkdown(e.body ?? '')),
       x: [...e.data.participants.map((p) => p.name), ...e.data.programme.map((p) => `${p.title} ${p.speaker ?? ''}`), e.data.location ?? ''].join(' '),
+    });
+
+  for (const n of newsItems(reg))
+    out.push({
+      t: n.title,
+      u: url(`/community/news/#${n.id}`),
+      k: 'News',
+      s: clip(stripMarkdown(n.body)),
+      b: '',
+      x: '',
     });
 
   for (const person of reg.people)

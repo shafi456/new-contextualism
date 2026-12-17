@@ -189,6 +189,11 @@
       "status": "published",
       "pages": [
         {
+          "title": "News",
+          "path": "/community/news/",
+          "status": "published"
+        },
+        {
           "title": "Timeline and Milestones",
           "path": "/community/timeline/",
           "status": "draft"

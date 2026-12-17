@@ -10,6 +10,9 @@ const prev = new Map();
 for (const s of old) { if (s.path) prev.set(s.path, s); for (const p of s.pages || []) prev.set(p.path, p); prev.set('group:' + s.title, s); }
 const keep = (key) => { const o = prev.get(key); return { status: o?.status ?? 'published', ...(o?.publishAt ? { publishAt: o.publishAt } : {}) }; };
 
+// A title already in the list is kept.
+const named = (p) => prev.get(p.path)?.title ?? p.title;
+
 const region = (from, to) => ia.slice(ia.indexOf(from), to ? ia.indexOf(to) : undefined);
 const pairs = (src) => {
   const out = []; let title;
@@ -20,16 +23,16 @@ const pairs = (src) => {
 };
 const sections = [];
 let cur;
-for (const p of pairs(region('export const SECTIONS', 'export const UTILITIES'))) {
+for (const p of pairs(region('export const ALL_SECTIONS', 'const ALL_UTILITIES'))) {
   // A section is declared before its pages; its overview page repeats the section's address.
-  if (!cur || !p.path.startsWith(cur.path)) { cur = { title: p.title, path: p.path, ...keep(p.path), pages: [] }; sections.push(cur); }
-  else if (p.path !== cur.path) cur.pages.push({ title: p.title, path: p.path, ...keep(p.path) });
+  if (!cur || !p.path.startsWith(cur.path)) { cur = { title: named(p), path: p.path, ...keep(p.path), pages: [] }; sections.push(cur); }
+  else if (p.path !== cur.path) cur.pages.push({ title: named(p), path: p.path, ...keep(p.path) });
 }
 const flat = (title, from, to, skip = [], own) => ({
   title, ...(own ? { path: own } : {}), ...keep('group:' + title),
-  pages: pairs(region(from, to)).filter((p) => !skip.includes(p.path)).map((p) => ({ title: p.title, path: p.path, ...keep(p.path) })),
+  pages: pairs(region(from, to)).filter((p) => !skip.includes(p.path)).map((p) => ({ title: named(p), path: p.path, ...keep(p.path) })),
 });
-sections.push(flat('Utilities', 'export const UTILITIES', 'export const PLATFORM:', ['/search/']));
-sections.push(flat('Platform (website information)', 'export const PLATFORM:', 'export const PLATFORM_SECTION', ['/about/'], '/about/'));
+sections.push(flat('Utilities', 'const ALL_UTILITIES', 'const ALL_PLATFORM', ['/search/']));
+sections.push(flat('Platform (website information)', 'const ALL_PLATFORM', 'export const PLATFORM_SECTION', ['/about/'], '/about/'));
 fs.writeFileSync(file, JSON.stringify({ sections }, null, 2) + '\n');
 console.log(sections.map((s) => `${s.title}: ${s.pages.length}`).join('\n'));

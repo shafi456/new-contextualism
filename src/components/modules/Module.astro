@@ -10,6 +10,7 @@ import ProjectBrowser from './ProjectBrowser.astro';
 import ProjectMap from './ProjectMap.astro';
 import Records from './Records.astro';
 import Events from './Events.astro';
+import News from './News.astro';
 import People from './People.astro';
 import Platform from './Platform.astro';
 import Profiles from './Profiles.astro';
@@ -41,6 +42,7 @@ const PLATFORM = ['citation', 'downloads', 'glossary', 'faq', 'sitemap', 'feed',
   {name === 'project-map' && <ProjectMap reg={reg} />}
   {RECORDS.includes(name) && <Records name={name as 'records'} reg={reg} cite={cite} attrs={attrs} path={path} />}
   {name === 'events' && <Events reg={reg} cite={cite} attrs={attrs} />}
+  {name === 'news' && <News reg={reg} cite={cite} />}
   {(name === 'contributors' || name === 'founder') && <People name={name} reg={reg} cite={cite} />}
   {name === 'open-calls' && <OpenCalls reg={reg} types={attrs.type ? attrs.type.split(',').map((t) => t.trim()) : undefined} />}
   {name === 'governance-members' && <Members reg={reg} groups={['nodes', 'council']} headed />}

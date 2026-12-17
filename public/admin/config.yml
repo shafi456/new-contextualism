@@ -858,6 +858,26 @@ collections:
       - *archived
       - { label: Abstract, name: body, widget: markdown, required: false }
 
+  - name: news
+    label: News
+    label_singular: News item
+    description: Short news. The newest three appear on the home page; all of them on Movement and Community › News. Open calls and forthcoming events join the home page list by themselves, so please do not enter them here.
+    folder: src/content/news
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [date, title]
+    summary: '{{date}} · {{title}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, required: false, default: '{{now}}', format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
+      - { label: Picture, name: image, widget: image, required: false }
+      - { label: Text, name: body, widget: markdown, required: false, modes: [raw], hint: Two or three sentences are enough. }
+      - { label: Link, name: link, widget: string, required: false, hint: 'Where visitors can read more. Paste a full address, or a page of this site such as /projects/chawk-chottor/.' }
+      - { label: Keep at top, name: pinned, widget: boolean, default: false, required: false }
+      - *draft
+
   - name: events
     label: Events
     label_singular: Event

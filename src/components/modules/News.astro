@@ -1,0 +1,86 @@
+---
+/** All news, newest first. Each item has an address of its own (#its file name). */
+import type { Cite, Registry } from '../../lib/content';
+import { newsItems } from '../../lib/news';
+import { formatDate } from '../../lib/format';
+import Plate from '../Plate.astro';
+
+interface Props {
+  reg: Registry;
+  cite: Cite;
+}
+
+const { reg, cite } = Astro.props;
+const items = newsItems(reg);
+---
+
+{
+  items.length > 0 && (
+    <div class="news-list">
+      {items.map((n) => (
+        <article class="news-item" id={n.id} aria-labelledby={`${n.id}-title`}>
+          <div class="news-item__side">
+            {n.date && <p class="label">{formatDate(n.date)}</p>}
+            {n.image && <Plate class="news-item__image" src={n.image} alt={n.title} sizes="(min-width: 900px) 22rem, 100vw" />}
+          </div>
+          <div>
+            <h3 class="news-item__title" id={`${n.id}-title`}>
+              {n.link ? <a href={n.link.href}>{n.title}</a> : n.title}
+            </h3>
+            {n.body && <div class="prose news-item__text" set:html={cite.md(n.body)} />}
+            {n.link && (
+              <p class="news-item__more">
+                <a class="arrow-link" href={n.link.href} aria-label={`Read more: ${n.title}`}>
+                  Read more <span class="arrow" aria-hidden="true">{n.link.external ? '↗' : '→'}</span>
+                </a>
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .news-item {
+    display: grid;
+    gap: 1.25rem var(--col-gap);
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .news-item:target {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sage) 28%, transparent), transparent 12rem);
+  }
+
+  .news-item__side > :global(.news-item__image) {
+    margin-top: 1rem;
+  }
+
+  .news-item__title {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    line-height: 1.12;
+  }
+
+  .news-item__title a {
+    text-decoration: none;
+  }
+
+  .news-item__title a:hover {
+    color: var(--brick);
+  }
+
+  .news-item__text,
+  .news-item__more {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .news-item {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    }
+  }
+</style>

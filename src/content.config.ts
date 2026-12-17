@@ -340,7 +340,24 @@ const pages = defineCollection({
   }),
 });
 
+/** News: short items, shown on the home page (the newest three) and on the News page. */
+const news = defineCollection({
+  loader: md('news'),
+  schema: ({ image }) => z.object({
+    title: allowBlank(z.string().default('')),
+    /** Without a date, the one at the start of the file name is used. */
+    date: allowBlank(z.coerce.date().optional()),
+    image: allowBlank(image().optional()),
+    /** A page of this site ("/projects/…") or a full address. */
+    link: allowBlank(z.string().optional()),
+    /** Kept first, and on the home page, however old it is. */
+    pinned: allowBlank(z.boolean().default(false)),
+    draft: allowBlank(z.boolean().default(false)),
+  }),
+});
+
 export const collections = {
+  news,
   dimensions,
   projects,
   publications,

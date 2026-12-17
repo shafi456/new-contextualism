@@ -10,6 +10,8 @@ import { EVENT_TYPE_LABELS, TYPE_LABELS } from '../lib/provenance';
 import { settings } from '../lib/site';
 import { url } from '../lib/url';
 import { pubYear } from '../lib/cite';
+import { stripMarkdown } from '../lib/format';
+import { newsItems } from '../lib/news';
 
 export const GET: APIRoute = async ({ site }) => {
   const reg = await registry();
@@ -31,6 +33,11 @@ export const GET: APIRoute = async ({ site }) => {
         kind: `${EVENT_TYPE_LABELS[e.data.type]}, ${formatDate(e.data.start)}`,
         summary: e.data.summary,
       })),
+    ...newsItems(reg).flatMap((n) =>
+      n.date
+        ? [{ id: abs(`/community/news/#${n.id}`), title: n.title, date: n.date, kind: 'News', summary: stripMarkdown(n.body) }]
+        : [],
+    ),
   ]
     .sort((a, b) => b.date.getTime() - a.date.getTime())
     .slice(0, 40);

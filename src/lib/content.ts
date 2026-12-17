@@ -19,6 +19,7 @@ import { to } from './routes';
 export type Dimension = CollectionEntry<'dimensions'>;
 export type Project = CollectionEntry<'projects'>;
 export type EventEntry = CollectionEntry<'events'>;
+export type NewsEntry = CollectionEntry<'news'>;
 export type Person = CollectionEntry<'people'>;
 export type Page = CollectionEntry<'pages'>;
 export type { Publication };
@@ -35,6 +36,7 @@ export interface Registry {
   labels: Map<string, string>;
   events: EventEntry[];
   event: Map<string, EventEntry>;
+  news: NewsEntry[];
   people: Person[];
   pages: Page[];
   /** Pages by path, e.g. "/philosophy/principles/". */
@@ -51,11 +53,12 @@ export function registry(): Promise<Registry> {
 }
 
 async function load(): Promise<Registry> {
-  const [dimensions, projects, publications, events, people, pages] = await Promise.all([
+  const [dimensions, projects, publications, events, news, people, pages] = await Promise.all([
     getCollection('dimensions'),
     getCollection('projects', notDraft),
     getCollection('publications', notDraft),
     getCollection('events', notDraft),
+    getCollection('news', notDraft),
     getCollection('people'),
     getCollection('pages'),
   ]);
@@ -80,6 +83,7 @@ async function load(): Promise<Registry> {
     labels: buildLabels(publications),
     events,
     event: new Map(events.map((e) => [e.id, e])),
+    news,
     people,
     pages,
     page: new Map(pages.map((p) => [p.data.path, p])),
