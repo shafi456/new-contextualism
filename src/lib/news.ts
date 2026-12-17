@@ -73,14 +73,14 @@ const YEAR = 365 * 24 * 60 * 60 * 1000;
  * The home page's list: news of the past year (kept-at-top items stay longer),
  * with up to two open calls or forthcoming events among them.
  */
-export function headlines(reg: Registry, max = 3, now = new Date()): Headline[] {
+export function headlines(reg: Registry, max = 4, now = new Date()): Headline[] {
   if (!isPublic('/community/news/')) return [];
   const news = newsItems(reg)
     .filter((n) => n.pinned || (n.date && now.getTime() - n.date.getTime() < YEAR))
     .map((n) => ({
       title: n.title,
       label: n.date ? formatDate(n.date) : 'News',
-      text: clip(stripMarkdown(n.body), 180),
+      text: clip(stripMarkdown(n.body), 260),
       image: n.image,
       href: n.link?.href ?? url(`/community/news/#${n.id}`),
       external: n.link?.external ?? false,

@@ -340,7 +340,7 @@ const pages = defineCollection({
   }),
 });
 
-/** News: short items, shown on the home page (the newest three) and on the News page. */
+/** News: short items, shown on the home page (the newest four) and on the News page. */
 const news = defineCollection({
   loader: md('news'),
   schema: ({ image }) => z.object({

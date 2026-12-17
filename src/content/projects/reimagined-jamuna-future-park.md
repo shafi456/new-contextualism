@@ -111,6 +111,6 @@ status: conceptual
 plate: fabric
 featured: false
 order: 100
-draft: false
+draft: true
 archived: false
 ---

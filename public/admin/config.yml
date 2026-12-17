@@ -861,7 +861,7 @@ collections:
   - name: news
     label: News
     label_singular: News item
-    description: Short news. The newest three appear on the home page; all of them on Movement and Community › News. Open calls and forthcoming events join the home page list by themselves, so please do not enter them here.
+    description: Short news. The newest four appear on the home page; all of them on Movement and Community › News. Open calls and forthcoming events join the home page list by themselves, so please do not enter them here.
     folder: src/content/news
     create: true
     extension: md

@@ -22,7 +22,7 @@ const items = headlines(Astro.props.reg);
       <div class="wrap">
         <SectionHead label="Latest News" id="news" />
         <h2 class="visually-hidden" id="news-title">Latest News</h2>
-        <ul class="latest-news__list" role="list">
+        <ul class:list={['latest-news__list', { 'latest-news__list--four': items.length > 3 }]} role="list">
           {items.map((n) => (
             <li class="latest-news__item" data-reveal>
               {n.image && (
@@ -91,9 +91,25 @@ const items = headlines(Astro.props.reg);
     margin-top: 2.5rem;
   }
 
+  @media (min-width: 640px) {
+    .latest-news__list--four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (min-width: 900px) {
     .latest-news__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .latest-news__list--four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .latest-news__list--four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
