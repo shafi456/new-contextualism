@@ -111,7 +111,8 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
         }
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    // Any part on screen is enough, so that very tall blocks are revealed too.
+    { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
   revealables.forEach((el) => io.observe(el));
 }
