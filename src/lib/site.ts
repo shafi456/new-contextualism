@@ -207,6 +207,8 @@ const studentSchema = z.object({
 });
 
 const people = peopleSchema.parse(profilesJson).entries;
+/** Everyone in the shared list of people. */
+export const peopleNames = people.map((p) => p.name);
 const seen = new Set<string>();
 people.forEach((p) => {
   if (seen.has(p.name)) throw new Error(`People: "${p.name}" is entered twice; keep one entry.`);
