@@ -45,7 +45,10 @@ decisionImages:
   - src: ../../assets/uploads/from-myth-to-matter-axes.webp
     caption: The main routes through the complex, some old and some new
     alt: Aerial drawing with six axes marked, linking the neighbourhood trails, the plazas, the Advaita complex and the ghat.
-conclusion: The thesis shows that a sacred place can be protected by being used. When design starts from what a community believes and remembers, its context does more than survive. It grows.
+conclusion: |-
+  New Contextualism values meaning as much as form, and this is where the project stands out. Belief, memory and landscape are the starting point of the design, and the idea of oneness shapes how its buildings and courts belong together.
+
+  Familiar paths keep the place recognisable, while markets, festivals and community rooms bring life and income in every season. Faith and daily life strengthen each other, and people of every background are welcome. The sacred site is protected by being used, understood and shared.
 links:
   - label: uni.xyz, Best in Region entry of UnIATA ’25
     url: https://uni.xyz/projects/from-myth-to-matter-desc-this-project--1

@@ -105,7 +105,10 @@ gallery:
   - src: ../../assets/uploads/ram-mala-amphitheatre.webp
     caption: Open-air seating and lawns
     alt: People sitting in groups on lawns and brick steps around a round court.
-conclusion: The thesis proposes that heritage survives when people have a reason to visit. By borrowing the life of Rani Dighi and giving it new places to go, Ram Mala can once more become the heart of its city.
+conclusion: |-
+  Seen through New Contextualism, the project is strongest in the way it connects. A short walk from Rani Dighi brings people, and with them life, back to a heritage that was being forgotten.
+
+  The historical, cultural and social layers support each other: the old arcades stay, learning returns to the centre, and one plaza serves school days, worship and book fairs. The founder’s gift to learning is carried forward in a form that suits today. Heritage is cared for through use, and Ram Mala can once more become the heart of its city.
 links:
   - label: Arch-Bangla, 2023
     url: https://arch-bangla.com/reviving-ram-mala-complex-comilla/

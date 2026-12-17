@@ -1,7 +1,6 @@
 ---
 title: Re-envisioning the Hajj Camp
-subtitle: Reviving a Forgotten Pilgrimage Landscape through Water, Memory, and
-  Community Empowerment
+subtitle: Reviving a Forgotten Pilgrimage Landscape through Water, Memory, and Community Empowerment
 cover:
   src: ../../assets/uploads/screenshot-2026-12-08-125108.png
   credit: GOLAM AHAMMAD SUNNY
@@ -18,6 +17,10 @@ bigIdea: |-
   Rooted in the philosophy of New Contextualism, the project reimagines the forgotten Hajj Camp as a catalyst for urban regeneration, where spirituality, historical memory, water ecology, local economy and community life converge.
 
   Rather than restoring the site solely as a religious destination, the project creates a ripple effect that extends beyond pilgrimage and beyond its physical boundaries, reconnecting fragmented urban contexts and transforming the camp into an inclusive, adaptable and living civic landscape.
+conclusion: |-
+  Through the lens of New Contextualism, the main strength of the project is its method. Each of the twelve steps starts from an issue found in the place, so the final form can be traced back to its context.
+
+  History returns through the water route and the memorial axis. The bazar, the station and the central field tie the camp to the daily life of the city, and courtyards bring in light and air. A place once made for a single purpose becomes open, adaptable and shared, with its spiritual memory still at the centre.
 decisions: |-
   **Issue, intervention and justification**
 
@@ -120,7 +123,7 @@ decisions: |-
   **Justification:** The final form becomes a consequence of contextual negotiations, responding simultaneously to the site's historical identity, contemporary needs and future aspirations.
 diagrams:
   - src: ../../assets/uploads/screenshot-2026-12-08-125950.png
-    alt: "Twelve-step strategy diagram, from reconnecting the site to the port through the canal (step 1) to the final form (step 12), drawn as site maps and aerial views."
+    alt: Twelve-step strategy diagram, from reconnecting the site to the port through the canal (step 1) to the final form (step 12), drawn as site maps and aerial views.
     credit: "Golam Ahammad Sunny "
     caption: "STRATEGY "
 plans:
@@ -144,7 +147,7 @@ plans:
 
       The masterplan is not merely about reclaiming an abandoned site; it is about restoring relationships between people, place, history, and the city.
     credit: ""
-    alt: "Strategic masterplan of the Hajj Camp, reconnecting the site with the city."
+    alt: Strategic masterplan of the Hajj Camp, reconnecting the site with the city.
 status: conceptual
 categories:
   - heritage-landscape

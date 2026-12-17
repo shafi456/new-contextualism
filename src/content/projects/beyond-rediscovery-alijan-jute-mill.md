@@ -157,7 +157,10 @@ gallery:
   - src: ../../assets/uploads/alijan-jute-mill-view-atrium.webp
     caption: The central hall
     alt: Interior of the market, with planted galleries on several floors around a hall lit from above.
-conclusion: The thesis argues that an empty mill is not finished. With care for its history, its river and its people, it can work again, earn again and belong to its town again. Many other abandoned factories could follow the same path.
+conclusion: |-
+  Read through New Contextualism, the project is strong because it answers all ten layers with one connected idea. The old mill keeps its history and gains new work. Makers sell directly to buyers, workers have homes nearby, and the river has room to recover.
+
+  Heritage, livelihood and ecology support one another here, where they were once handled separately. The result respects the past without copying it and prepares the place for what comes next. It also offers a way of thinking that other disused mills could follow.
 links:
   - label: Sthapattya O Nirman, 2025
     url: https://sthapattya-o-nirman.com/en/student-projects/brac-student-project-2025

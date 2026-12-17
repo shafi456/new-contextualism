@@ -78,7 +78,10 @@ gallery:
   - src: ../../assets/uploads/al-cazaba-panel-4.webp
     caption: Competition panel 4
     alt: Panel with plans of the cultural complex, elevations, a construction detail and three views.
-conclusion: By repairing the plazas that exist, adding new ones and linking them by streets and footpaths, the proposal aims to renew the whole neighbourhood and not just its monument.
+conclusion: |-
+  Evaluated through New Contextualism, the proposal shows how a monument and its city can renew each other. Its Roman, Arab and local layers are read together, and each plaza draws on a tradition that belongs to the place, from the courtyard to the merchants’ inn.
+
+  New work supports the historic buildings and does not compete with them. Apartments for visitors, shops, a market and space for potters bring social and economic life back to the neighbourhood. The citadel becomes part of daily life again, which is the continuity New Contextualism seeks.
 links:
   - label: Context BD, 2022
     url: https://contextbd.com/reclaiming-the-al-cazaba/

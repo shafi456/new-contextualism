@@ -97,7 +97,10 @@ gallery:
   - src: ../../assets/uploads/airport-station-model-2.webp
     caption: Model of the station
     alt: Close view of the model showing the long roofs and the bridges over the tracks.
-conclusion: The project treats a transport problem as a question of place. By following the paths people had already chosen, it shows that a busy interchange can also serve its neighbourhood as a public space.
+conclusion: |-
+  Through the lens of New Contextualism, the project is convincing because it learns from people first. A shortcut that residents had made for themselves becomes the spine of a major station, so local knowledge guides advanced infrastructure.
+
+  The urban, social and scientific layers work as one: transport is stacked clearly, walking comes first, and the ground is given back to the neighbourhood as a park and plaza. The station is ready for a growing city and still fair to those who live beside it. It moves people, and it also gives them a place to belong.
 links:
   - label: Context BD, 2022
     url: https://contextbd.com/redesigning-dhaka-airport-railway-station-as-a-multimodal-transport-hub/
