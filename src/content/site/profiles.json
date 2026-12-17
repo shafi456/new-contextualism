@@ -94,13 +94,16 @@
     },
     {
       "name": "Rafa Mashiyat Zahid",
-      "designation": "Architecture alumna",
-      "affiliation": "BRAC University",
-      "biography": "BRAC University architecture alumna recognised for her undergraduate thesis ‘PalokPolli: Rehabilitation Center for Victims of Domestic Violence’, which received the SHAH Cement DOT Student Design Award in 2022. The project explored a healing environment for women affected by violence, using spatial privacy, landscape, water and light to support safety and recovery.",
+      "designation": "Architect at Perkins&Will Vancouver",
+      "biography": "Architect with interests in contextual design, urbanism and socially responsive architecture. She holds a Master of Architecture from the University of British Columbia, and her professional experience spans urban, institutional and residential projects across Bangladesh and Canada. She received the 2022 SHAH Cement DOT Student Design Award for her undergraduate thesis, PalokPolli: Rehabilitation Center for Victims of Domestic Violence, which explored architecture as a means of safety, healing and recovery.",
       "work": [
         "‘PalokPolli: Rehabilitation Center for Victims of Domestic Violence’, undergraduate thesis. SHAH Cement DOT Student Design Award, 2022"
       ],
       "links": [
+        {
+          "label": "LinkedIn profile",
+          "url": "https://www.linkedin.com/in/rafa-mashiyat-zahid"
+        },
         {
           "label": "BRAC University award announcement",
           "url": "https://www.bracu.ac.bd/news/architecture-alumna-awarded-shah-cement-dot-student-design-award"
