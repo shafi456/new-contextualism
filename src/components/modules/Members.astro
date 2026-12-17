@@ -204,8 +204,7 @@ const sections = groups.map((k) => {
                       <ul class="mpanel__list" role="list">
                         {m.projects.map((p) => (
                           <li>
-                            <a href={p.href}>{p.title}</a>
-                            {p.role && <span class="muted">, {p.role.toLowerCase()}</span>}
+                            <a href={p.href}>{p.title}</a>{p.role && <span class="muted">, {p.role.toLowerCase()}</span>}
                           </li>
                         ))}
                       </ul>
