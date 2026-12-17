@@ -4,7 +4,7 @@
  * by the archive filters; without JavaScript the full list is shown.
  */
 import type { Registry, Publication } from '../lib/content';
-import { citations } from '../lib/content';
+import { citations, linkedNames } from '../lib/content';
 import { settings } from '../lib/site';
 import { displayName, formatDate } from '../lib/format';
 import { pubYear } from '../lib/cite';
@@ -30,6 +30,12 @@ const byline = (p: Publication) => {
   const people = p.data.authors.length ? p.data.authors : p.data.editors;
   const names = people.map(displayName);
   const who = names.length > 3 ? `${names.slice(0, 3).join(', ')} et al.` : names.join(', ');
+  return p.data.editors.length && !p.data.authors.length ? `${who} (eds)` : who;
+};
+/** The same line with each name linked to its profile. */
+const bylineHtml = (p: Publication) => {
+  const people = p.data.authors.length ? p.data.authors : p.data.editors;
+  const who = linkedNames(reg, people.slice(0, 3).map((name) => ({ name }))) + (people.length > 3 ? ' et al.' : '');
   return p.data.editors.length && !p.data.authors.length ? `${who} (eds)` : who;
 };
 const where = (p: Publication) => p.data.venue ?? p.data.container ?? p.data.publisher ?? '';
@@ -70,7 +76,7 @@ const attr = (list: string[]) => list.map((s) => s.toLowerCase()).join('|');
             {p.data.title}
           </a>
           <p class="record__by">
-            {byline(p)}
+            <Fragment set:html={bylineHtml(p)} />
             {where(p) && (
               <>
                 <span class="record__sep" aria-hidden="true">

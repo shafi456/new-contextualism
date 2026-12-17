@@ -5,10 +5,10 @@ import Base from '../../layouts/Base.astro';
 import Provenance from '../../components/Provenance.astro';
 import RecordList from '../../components/RecordList.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { citations, listed, registry } from '../../lib/content';
+import { citations, linkedNames, listed, personHref, registry } from '../../lib/content';
 import { isPublic } from '../../lib/visibility';
 import { apa, bibtex, chicago, pubYear, ris } from '../../lib/cite';
-import { displayName, formatDate, joinList } from '../../lib/format';
+import { displayName, formatDate } from '../../lib/format';
 import { COLLECTION_LABELS, TYPE_LABELS, STAGE_LABELS } from '../../lib/provenance';
 import { to } from '../../lib/routes';
 import { url } from '../../lib/url';
@@ -24,7 +24,11 @@ const d = rec.data;
 const label = reg.labels.get(rec.id)!;
 const cite = citations(reg, `research/${rec.id}`);
 const abstract = cite.md(rec.body);
-const names = (list: string[]) => joinList(list.map(displayName));
+const names = (list: string[]) => linkedNames(reg, list.map((name) => ({ name })), true);
+const profileUrl = (name: string) => {
+  const href = personHref(reg, displayName(name));
+  return href && new URL(href, Astro.site).href;
+};
 const year = pubYear(rec);
 const event = d.event ? reg.event.get(d.event) : undefined;
 const citedBy = d.citedBy.map((k) => reg.publication.get(k)!).filter(Boolean);
@@ -53,8 +57,8 @@ const jsonLd = {
   '@type': schemaType,
   name: d.title,
   headline: d.title,
-  author: d.authors.map((a) => ({ '@type': a.includes(',') ? 'Person' : 'Organization', name: displayName(a) })),
-  editor: d.editors.length ? d.editors.map((a) => ({ '@type': 'Person', name: displayName(a) })) : undefined,
+  author: d.authors.map((a) => ({ '@type': a.includes(',') || profileUrl(a) ? 'Person' : 'Organization', name: displayName(a), url: profileUrl(a) })),
+  editor: d.editors.length ? d.editors.map((a) => ({ '@type': 'Person', name: displayName(a), url: profileUrl(a) })) : undefined,
   datePublished: d.date ? d.date.toISOString().slice(0, 10) : year ? String(year) : undefined,
   publisher: d.publisher ?? d.venue,
   url: d.doi ? `https://doi.org/${d.doi}` : d.url,
@@ -83,9 +87,10 @@ const jsonLd = {
       <h1 class="record-page__title">{d.title}</h1>
       {
         (d.authors.length > 0 || d.editors.length > 0) && (
-          <p class="record-page__by">
-            {d.authors.length ? names(d.authors) : `${names(d.editors)}, ${d.editors.length > 1 ? 'editors' : 'editor'}`}
-          </p>
+          <p
+            class="record-page__by"
+            set:html={d.authors.length ? names(d.authors) : `${names(d.editors)}, ${d.editors.length > 1 ? 'editors' : 'editor'}`}
+          />
         )
       }
       <p class="record-page__where">

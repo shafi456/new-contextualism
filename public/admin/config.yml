@@ -758,8 +758,8 @@ collections:
           - { label: Under review, value: under-review }
           - { label: In press, value: in-press }
       - { label: Expected year (forthcoming work only), name: expectedYear, widget: number, value_type: int, required: false }
-      - { label: Authors, name: authors, widget: list, required: false, hint: '“Family, Given” for people (e.g. “Reza, Mohammad Habib”); organisations as written.' }
-      - { label: Editors, name: editors, widget: list, required: false }
+      - { label: Authors, name: authors, widget: list, required: false, hint: '“Family, Given” for people (e.g. “Reza, Mohammad Habib”); organisations as written. A name in the People list links to the profile by itself.' }
+      - { label: Editors, name: editors, widget: list, required: false, hint: 'Written in the same way as authors.' }
       - label: Date of publication
         name: date
         widget: datetime

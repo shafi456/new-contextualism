@@ -10,7 +10,7 @@ import { Image } from 'astro:assets';
 import { contributors, earlyAdopters, governance, pedagogicalNodes, practiceCouncil } from '../../lib/site';
 import { isPublic, pageByPath } from '../../lib/ia';
 import { profilePhoto } from '../../lib/profiles';
-import { projectsBy, type Registry } from '../../lib/content';
+import { projectsBy, publicationsBy, type Registry } from '../../lib/content';
 import { slugify } from '../../lib/format';
 import { url } from '../../lib/url';
 import { renderPlain } from '../../lib/markdown';
@@ -62,6 +62,7 @@ const sections = groups.map((k) => {
       alt: m.photoAlt || `Portrait of ${m.name}`,
       initials: initials(m.name),
       projects: projectsBy(reg, m.name),
+      publications: publicationsBy(reg, m.name),
       also: o && inOther ? { name: body(o).name, id: idOf(o, m.name), here: groups.includes(o), href: `${url(SOURCE[o].path)}#${idOf(o, m.name)}` } : undefined,
       prev: all[(i - 1 + all.length) % all.length],
       next: all[(i + 1) % all.length],
@@ -178,7 +179,7 @@ const sections = groups.map((k) => {
                 </div>
               </header>
 
-              {m.biography || m.contribution || m.role || m.projects.length > 0 ? (
+              {m.biography || m.contribution || m.role || m.projects.length > 0 || m.publications.length > 0 ? (
                 <div class="mpanel__body">
                   {m.biography && (
                     <section>
@@ -205,6 +206,18 @@ const sections = groups.map((k) => {
                         {m.projects.map((p) => (
                           <li>
                             <a href={p.href}>{p.title}</a>{p.role && <span class="muted">, {p.role.toLowerCase()}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+                  {m.publications.length > 0 && (
+                    <section>
+                      <h3 class="label">Publications and lectures</h3>
+                      <ul class="mpanel__list" role="list">
+                        {m.publications.map((p) => (
+                          <li>
+                            <a href={p.href}>{p.title}</a><span class="muted">{[p.editor ? ', editor' : '', p.type, p.when].filter(Boolean).join(', ').replace(/^(?!,)/, ', ').toLowerCase()}</span>
                           </li>
                         ))}
                       </ul>

@@ -7,7 +7,7 @@
  */
 import { Image } from 'astro:assets';
 import type { Cite, Registry } from '../../lib/content';
-import { founder, listed, projectsBy } from '../../lib/content';
+import { founder, listed, personHref, projectsBy, publicationsBy } from '../../lib/content';
 import { displayName } from '../../lib/format';
 import { pubYear } from '../../lib/cite';
 import { EVENT_TYPE_LABELS } from '../../lib/provenance';
@@ -36,7 +36,8 @@ if (name === 'contributors') {
   for (const pub of listed(reg.publications)) {
     if (pub.data.collection !== 'new-contextualism') continue;
     for (const a of pub.data.authors) {
-      if (!a.includes(',')) continue;
+      // A name without a comma is an organisation, unless it has a profile.
+      if (!a.includes(',') && !personHref(reg, a)) continue;
       const role = pub.data.type === 'lecture' ? 'Lecture' : pub.data.authors.length > 1 ? 'Co-author' : 'Author';
       add(displayName(a), { text: `${role}: ‘${pub.data.title}’ (${pubYear(pub)})`, href: to.record(pub.id) });
     }
@@ -74,13 +75,7 @@ const scholarship =
   name === 'founder' ? reg.publications.filter((x) => x.data.collection === 'founder' && !x.data.archived) : [];
 const ncWritings =
   name === 'founder'
-    ? reg.publications.filter(
-        (x) =>
-          x.data.collection === 'new-contextualism' &&
-          !x.data.archived &&
-          x.data.authors.includes('Reza, Mohammad Habib') &&
-          x.data.type !== 'lecture',
-      )
+    ? publicationsBy(reg, FOUNDER).filter(({ publication: { data } }) => data.collection === 'new-contextualism' && data.type !== 'lecture')
     : [];
 ---
 
@@ -219,11 +214,11 @@ const ncWritings =
             <ul role="list">
               {ncWritings.map((w) => (
                 <li>
-                  <a class="fact-group__main" href={to.record(w.id)}>
-                    {w.data.title}
+                  <a class="fact-group__main" href={w.href}>
+                    {w.title}
                   </a>
                   <span class="fact-group__meta">
-                    <i>{w.data.venue}</i>, {pubYear(w)}
+                    {w.publication.data.venue && <><i>{w.publication.data.venue}</i>, </>}{w.when}
                   </span>
                 </li>
               ))}

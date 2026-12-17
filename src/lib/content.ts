@@ -12,7 +12,8 @@ import { chronology, profileHref, relations, settings, type Relation } from './s
 import { DEDICATED, STRUCTURE_PAGES, isPublic, itemId } from './ia';
 import { LISTED_PATHS } from './visibility';
 import { headings, parseModules } from './modules';
-import { sameName, slugify } from './format';
+import { displayName, escapeHtml, sameName, slugify } from './format';
+import { STAGE_LABELS, TYPE_LABELS } from './provenance';
 import { to } from './routes';
 
 export type Dimension = CollectionEntry<'dimensions'>;
@@ -295,6 +296,44 @@ export function personHref(reg: Registry, name: string): string | undefined {
   const f = founder(reg);
   if (f && sameName(f.data.name, name)) return isPublic('/governance/curatorial-core/') ? to.founder() : undefined;
   return profileHref(name);
+}
+
+/**
+ * Names as HTML, separated by commas (and a last "and" if asked), each linked
+ * to the person's profile if one is published. A note follows in brackets.
+ */
+export function linkedNames(reg: Registry, people: { name: string; note?: string }[], and = false): string {
+  return people
+    .map(({ name, note }, i) => {
+      const who = displayName(name.trim());
+      const href = personHref(reg, who);
+      const before = i === 0 ? '' : and && i === people.length - 1 ? ' and ' : ', ';
+      const text = href ? `<a href="${escapeHtml(href)}">${escapeHtml(who)}</a>` : escapeHtml(who);
+      return before + text + (note ? ` (${escapeHtml(note)})` : '');
+    })
+    .join('');
+}
+
+/** The publications that name a person as author or editor, forthcoming ones first, then the newest. */
+export function publicationsBy(reg: Registry, name: string) {
+  const names = (list: string[]) => list.some((n) => sameName(displayName(n), name));
+  return reg.publications
+    .filter((p) => !p.data.archived && isPublic(`/research/${p.id}/`) && (names(p.data.authors) || names(p.data.editors)))
+    .map((p) => {
+      const forthcoming = p.data.stage !== 'published';
+      const year = pubYear(p);
+      return {
+        publication: p,
+        title: p.data.title,
+        href: to.record(p.id),
+        type: TYPE_LABELS[p.data.type],
+        /** Named as an editor only. */
+        editor: !names(p.data.authors),
+        when: forthcoming ? STAGE_LABELS[p.data.stage] : year ? String(year) : '',
+        order: forthcoming ? Infinity : (year ?? 0),
+      };
+    })
+    .sort((a, b) => (a.order === b.order ? 0 : b.order > a.order ? 1 : -1));
 }
 
 /** The listed projects that name a person in their team, with the person's role. */
