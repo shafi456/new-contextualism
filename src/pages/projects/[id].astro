@@ -1,9 +1,10 @@
 ---
 /**
- * A project page, laid out for long texts on a black background: the title,
- * one large image, the project's details on one line, a short introduction,
- * then the text in a single column, with each drawing at full width followed
- * by its caption. Classification and credits close the page.
+ * A project page on a black background: the title, one large image, a table of
+ * facts (name, year, location, client), a short introduction, then the story:
+ * the Big Idea, the ten-fold issue mapping and the Design Decisions, with
+ * images between the paragraphs, followed by the drawings and a conclusion.
+ * Every part is optional and is left out while it is empty.
  */
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
@@ -14,10 +15,11 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Bibliography from '../../components/Bibliography.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FigureGrid from '../../components/FigureGrid.astro';
+import Story from '../../components/Story.astro';
 import { LAYER_ORDER } from '../../lib/ia';
 import { citations, linkedNames, listed, personHref, registry } from '../../lib/content';
 import { projectMedia } from '../../lib/media';
-import { CATEGORY_LABELS, PRECISION_LABELS, STATUS_DESCRIPTIONS, STATUS_LABELS } from '../../lib/provenance';
+import { CATEGORY_LABELS, PRECISION_LABELS, STATUS_LABELS } from '../../lib/provenance';
 import { to } from '../../lib/routes';
 import { url } from '../../lib/url';
 
@@ -38,7 +40,7 @@ const marked = d.layers;
 const layerName = (id: string) => reg.dimension.get(id)?.data.name ?? id;
 const WEIGHT = { high: 'High', medium: 'Medium', low: 'Low' } as const;
 /** The matrix in the order of the ten layers. */
-const matrix = [...d.matrix].sort((a, b) => LAYER_ORDER.indexOf(a.layer as never) - LAYER_ORDER.indexOf(b.layer as never));
+const matrix = d.matrix.filter((r) => r.weight || r.note || r.image).sort((a, b) => LAYER_ORDER.indexOf(a.layer as never) - LAYER_ORDER.indexOf(b.layer as never));
 /** The image sections, in order. Each is shown only when it has images. */
 const imageSections = [
   { id: 'diagrams', title: 'Diagrams', figures: d.diagrams },
@@ -46,14 +48,22 @@ const imageSections = [
   { id: 'sections', title: 'Sections', figures: d.sections },
   { id: 'gallery', title: 'Other Images', figures: d.gallery },
 ].filter((x) => x.figures.length);
-const diagrams = imageSections.filter((x) => x.id === 'diagrams');
-const laterImages = imageSections.filter((x) => x.id !== 'diagrams');
-// Captions are rendered inside FigureGrid, after the bibliography's list of
-// sources is read; render them once here so their citations are counted.
-imageSections.forEach((x) => x.figures.forEach((f) => f.caption && md(f.caption)));
+// The story and captions are rendered inside components, after the
+// bibliography's list of sources is read; render them once here so their
+// citations are counted.
+[d.bigIdea, d.decisions, ...[d.bigIdeaImages, d.decisionImages, ...imageSections.map((x) => x.figures)].flat().map((f) => f.caption)].forEach((t) => t && md(t));
 d.sources.forEach((k) => cite.add(k));
 const when = d.year ? String(d.year) : d.documented ? `Documented ${d.documented}` : '';
-const hasFacts = [when, d.location, d.kind, d.studio, d.institution].some(Boolean);
+/** The rows of the facts table; empty ones are left out. */
+const facts = [
+  { label: 'Name', html: linkedNames(reg, d.team.map((t) => ({ name: t.name, note: t.role?.trim().toLowerCase() })), true) },
+  { label: 'Year', text: when },
+  { label: 'Location', text: d.location, place: d.places.length > 0 },
+  { label: 'Client', text: d.client?.trim() },
+  { label: 'Studio or course', text: d.studio },
+  { label: 'Institution', text: d.institution },
+  { label: 'Category', categories: d.categories },
+].filter((x) => x.html || x.text || x.categories?.length);
 const roughPlace = d.places.some((pl) => pl.precision === 'district' || pl.precision === 'region' || pl.note);
 
 const related = listed(reg.projects)
@@ -120,67 +130,50 @@ const jsonLd = {
 
     <div class="wrap">
       <div class="project__col">
-        {/* The project's details on one line, as in a magazine's project sheet. */}
-        {hasFacts && (
-        <dl class="pfacts">
-          {when && (
-            <div class="pfacts__item">
-              <dt class="label">Year</dt>
-              <dd>{when}</dd>
-            </div>
-          )}
-          {d.location && (
-            <div class="pfacts__item">
-              <dt class="label">Location</dt>
-              <dd>
-                {d.location}
-                {d.places.length > 0 && (
-                  <>
-                    {' '}
-                    <a class="small" href={to.projects({ view: 'map' })}>On the map</a>
-                    {roughPlace && (
-                      <span class="small muted"> ({d.places.map((pl) => pl.note ?? PRECISION_LABELS[pl.precision]).join(' ')})</span>
-                    )}
-                  </>
-                )}
-              </dd>
-            </div>
-          )}
-          {d.kind && (
-            <div class="pfacts__item">
-              <dt class="label">Type</dt>
-              <dd>{d.kind}</dd>
-            </div>
-          )}
-          {d.studio && (
-            <div class="pfacts__item">
-              <dt class="label">Studio or course</dt>
-              <dd>{d.studio}</dd>
-            </div>
-          )}
-          {d.institution && (
-            <div class="pfacts__item">
-              <dt class="label">Institution</dt>
-              <dd>{d.institution}</dd>
-            </div>
-          )}
-        </dl>
+        {/* The facts, label beside value, as on a magazine's project page. */}
+        {facts.length > 0 && (
+          <dl class="pfacts">
+            {facts.map((x) => (
+              <div class="pfacts__row">
+                <dt>{x.label}:</dt>
+                <dd>
+                  {x.html && <Fragment set:html={x.html} />}
+                  {x.text}
+                  {x.place && (
+                    <>
+                      {' '}
+                      <a class="small" href={to.projects({ view: 'map' })}>On the map</a>
+                      {roughPlace && (
+                        <span class="small muted"> ({d.places.map((pl) => pl.note ?? PRECISION_LABELS[pl.precision]).join(' ')})</span>
+                      )}
+                    </>
+                  )}
+                  {x.categories?.map((c, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a href={to.projects({ category: c })}>{CATEGORY_LABELS[c]}</a>
+                    </>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         )}
 
         {d.summary && <p class="lede project__intro">{d.summary}</p>}
         <Provenance kind={d.provenance} approval={d.approval} note="Compiled from the cited sources" />
 
         {/* Each section is shown only when it has content. */}
-        {d.bigIdea && (
+        {(d.bigIdea || d.bigIdeaImages.length > 0) && (
           <section class="psec" id="big-idea" aria-labelledby="idea-title">
             <h2 class="psec__title" id="idea-title">Big Idea</h2>
-            <div class="prose psec__body" set:html={md(d.bigIdea)} />
+            <Story text={d.bigIdea} figures={d.bigIdeaImages} md={md} />
           </section>
         )}
 
-        {(d.issueText || matrix.length > 0) && (
+        {(d.issueText || matrix.length > 0 || marked.length > 0) && (
           <section class="psec" id="issue-mapping" aria-labelledby="issues-title">
-            <h2 class="psec__title" id="issues-title">Issue Mapping: Ten-Fold Analysis</h2>
+            <h2 class="psec__title" id="issues-title">Ten-Fold Issue Mapping</h2>
             {d.issueText && <div class="prose psec__body" set:html={md(d.issueText)} />}
             {matrix.length > 0 && (
               <div class="matrix" role="table" aria-label="Ten-fold analysis by layer">
@@ -201,29 +194,34 @@ const jsonLd = {
                 ))}
               </div>
             )}
+            {matrix.length === 0 && marked.length > 0 && (
+              <div class="project__layers">
+                <LayerSignature dimensions={reg.dimensions} active={marked} basis={d.layersBasis} detailed />
+              </div>
+            )}
           </section>
         )}
 
-        {diagrams.map((x) => (
-          <section class="psec" id={x.id} aria-labelledby={`${x.id}-title`}>
-            <h2 class="psec__title" id={`${x.id}-title`}>{x.title}</h2>
-            <FigureGrid figures={x.figures} stacked md={md} />
-          </section>
-        ))}
-
-        {d.decisions && (
+        {(d.decisions || d.decisionImages.length > 0) && (
           <section class="psec" id="design-decisions" aria-labelledby="decisions-title">
             <h2 class="psec__title" id="decisions-title">Design Decisions</h2>
-            <div class="prose psec__body" set:html={md(d.decisions)} />
+            <Story text={d.decisions} figures={d.decisionImages} md={md} />
           </section>
         )}
 
-        {laterImages.map((x) => (
+        {imageSections.map((x) => (
           <section class="psec" id={x.id} aria-labelledby={`${x.id}-title`}>
             <h2 class="psec__title" id={`${x.id}-title`}>{x.title}</h2>
             <FigureGrid figures={x.figures} stacked md={md} />
           </section>
         ))}
+
+        {d.conclusion && (
+          <section class="psec" id="conclusion" aria-labelledby="conclusion-title">
+            <h2 class="psec__title" id="conclusion-title">Conclusion</h2>
+            <div class="prose psec__body" set:html={md(d.conclusion)} />
+          </section>
+        )}
 
         {d.links.length > 0 && (
           <section class="psec" id="publications" aria-labelledby="publications-title">
@@ -236,43 +234,10 @@ const jsonLd = {
           </section>
         )}
 
-        <section class="psec" id="classification" aria-labelledby="classification-title">
-          <h2 class="psec__title" id="classification-title">Classification</h2>
-          <dl class="facts psec__body">
-            <dt class="label">Status</dt>
-            <dd>
-              {STATUS_LABELS[d.status]}. <span class="muted">{STATUS_DESCRIPTIONS[d.status]}</span>
-            </dd>
-            {d.categories.length > 0 && (
-              <>
-                <dt class="label">Category</dt>
-                <dd>
-                  {d.categories.map((c, i) => (
-                    <>
-                      {i > 0 && ' · '}
-                      <a href={to.projects({ category: c })}>{CATEGORY_LABELS[c]}</a>
-                    </>
-                  ))}
-                </dd>
-              </>
-            )}
-          </dl>
-          {marked.length > 0 && (
-            <div class="project__layers">
-              <LayerSignature dimensions={reg.dimensions} active={marked} basis={d.layersBasis} detailed />
-            </div>
-          )}
-        </section>
-
-        {(d.team.length > 0 || (cite.shown && cite.cited().length > 0)) && (
-          <section class="psec" id="contributors" aria-labelledby="contributors-title">
-            <h2 class="psec__title" id="contributors-title">Credits</h2>
-            {d.team.length > 0 && (
-              <div class="psec__body">
-                <p set:html={`${linkedNames(reg, d.team.map((t) => ({ name: t.name, note: t.role?.trim().toLowerCase() })), true)}.`} />
-              </div>
-            )}
-            {cite.shown && <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />}
+        {cite.shown && cite.cited().length > 0 && (
+          <section class="psec" id="sources" aria-labelledby="sources-title">
+            <h2 class="psec__title" id="sources-title">Sources</h2>
+            <Bibliography reg={reg} keys={cite.cited()} heading="" grouped={false} />
           </section>
         )}
       </div>
@@ -368,27 +333,41 @@ const jsonLd = {
     color: var(--ink-2);
   }
 
-  /* Details on one line: label above value, wrapping on narrow screens. */
+  /* The facts: label beside value. */
   .pfacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem clamp(1.5rem, 1rem + 2vw, 3rem);
-    margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+    display: grid;
+    gap: 0.45rem;
+    margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
     padding-top: 1.1rem;
     border-top: 1px solid var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.45;
   }
 
-  .pfacts__item {
+  .pfacts__row {
     display: grid;
-    gap: 0.3rem;
-    align-content: start;
-    max-width: 22rem;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pfacts dt {
+    color: var(--ink-2);
   }
 
   .pfacts dd {
     margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  .pfacts dd .small {
+    font-weight: 400;
+  }
+
+  @media (max-width: 640px) {
+    .pfacts__row {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
   }
 
   .project__intro {

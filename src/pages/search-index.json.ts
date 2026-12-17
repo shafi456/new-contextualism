@@ -69,7 +69,7 @@ export const GET: APIRoute = async () => {
       s: d.summary,
       b: clip(
         stripMarkdown(
-          [d.subtitle, d.bigIdea, d.issueText, ...d.matrix.map((r) => r.note), d.decisions]
+          [d.subtitle, d.bigIdea, d.issueText, ...d.matrix.map((r) => r.note), d.decisions, d.conclusion]
             .filter(Boolean)
             .join(' '),
         ),

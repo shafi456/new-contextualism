@@ -89,6 +89,27 @@ export function renderPlain(src: string | undefined): string {
   return marked.parse(src, { async: false }) as string;
 }
 
+/**
+ * A text divided where an image may stand: before each sub-heading if it has
+ * any, otherwise between paragraphs. A line that introduces what follows (all
+ * in bold, or before a list) stays with it.
+ */
+export function textParts(src: string | undefined): string[] {
+  if (!src?.trim()) return [];
+  const blocks = marked.lexer(src).filter((t) => t.type !== 'space');
+  const headed = blocks.slice(1).some((t) => t.type === 'heading');
+  const parts: string[] = [];
+  blocks.forEach((t, i) => {
+    const before = blocks[i - 1];
+    const leadsIn = before && (before.type === 'heading' || /^\*\*[^*]+\*\*$/.test(before.raw.trim()));
+    const follows = ['list', 'blockquote', 'table', 'code'].includes(t.type);
+    const starts = i === 0 || (headed ? t.type === 'heading' : !leadsIn && !follows);
+    if (starts) parts.push(t.raw);
+    else parts[parts.length - 1] += `\n\n${t.raw}`;
+  });
+  return parts;
+}
+
 export function renderInline(src: string | undefined, ctx: CiteContext): string {
   if (!src?.trim()) return '';
   return marked.parseInline(citations(src, ctx), { async: false }) as string;

@@ -81,6 +81,8 @@ const projects = defineCollection({
       location: z.string().default(''),
       studio: z.string().optional(),
       institution: z.string().optional(),
+      /** The client, or the competition or studio the project was made for. */
+      client: z.string().optional(),
       team: z
         .array(z.object({ name: z.string(), role: z.string().optional() }))
         .default([]),
@@ -90,6 +92,8 @@ const projects = defineCollection({
       layers: z.array(z.string()).default([]),
       /** The central idea of the project. */
       bigIdea: z.string().optional(),
+      /** Images placed between the paragraphs of the Big Idea. */
+      bigIdeaImages: figureList(image),
       /** Issue mapping: the ten-fold reading of the site. */
       issueText: z.string().optional(),
       matrix: z
@@ -104,6 +108,9 @@ const projects = defineCollection({
         )
         .default([]),
       decisions: z.string().optional(),
+      /** Images placed between the paragraphs of the Design Decisions. */
+      decisionImages: figureList(image),
+      conclusion: z.string().optional(),
       diagrams: figureList(image),
       plans: figureList(image),
       sections: figureList(image),

@@ -587,7 +587,20 @@ collections:
       - { label: Intro, name: summary, widget: text, required: false, hint: 'A short paragraph at the top of the project page, also shown in project lists. Two or three sentences.' }
       - { label: Cover image, name: cover, widget: object, required: false, collapsed: true, fields: *figure, hint: The large picture at the top of the project page. }
 
-      # Details (the team is listed under Credits)
+      # Details: the table under the cover image
+      - label: 'Details: name (designers or team)'
+        name: team
+        widget: list
+        required: false
+        label_singular: name
+        summary: '{{fields.name}} · {{fields.role}}'
+        fields:
+          - { label: Name, name: name, widget: string, hint: 'Spell it as in the People list, and the name links to the profile by itself. An office or studio can be entered too.' }
+          - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Designer, Supervisor' }
+      - { label: 'Details: year', name: year, widget: number, value_type: int, required: false }
+      - { label: 'Details: location', name: location, widget: string, required: false, hint: 'Place, city, country' }
+      - { label: 'Details: client', name: client, widget: string, required: false, hint: 'The client, competition or university studio, e.g. “WaterAid (design competition proposal)”' }
+      - { label: 'Details: institution', name: institution, widget: string, required: false }
       - { label: 'Details: type', name: kind, widget: string, required: false, hint: 'e.g. Undergraduate thesis, Studio project, Competition entry' }
       - label: 'Details: status'
         name: status
@@ -598,20 +611,18 @@ collections:
           - { label: Completed project (built or realised), value: completed }
           - { label: Ongoing research, value: ongoing }
           - { label: Conceptual proposal (unbuilt), value: conceptual }
-      - { label: 'Details: year', name: year, widget: number, value_type: int, required: false }
-      - { label: 'Details: location', name: location, widget: string, required: false, hint: 'Place, city, country' }
-      - { label: 'Details: institution', name: institution, widget: string, required: false }
-      - label: 'Details: team'
-        name: team
-        widget: list
-        required: false
-        summary: '{{fields.name}} · {{fields.role}}'
-        fields:
-          - { label: Name, name: name, widget: string, hint: 'Spell it as in the People list, and the name links to the profile by itself.' }
-          - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Designer, Supervisor' }
 
       # The text
       - { label: Big Idea, name: bigIdea, widget: markdown, modes: [raw], required: false, hint: 'The central idea of the project in a few paragraphs. Shown first, under the introduction.' }
+      - label: Big Idea images
+        minimize_collapsed: true
+        hint: 'Optional. The site places these between the paragraphs of the Big Idea, in this order. The Caption of each image is shown under it.'
+        name: bigIdeaImages
+        widget: list
+        required: false
+        label_singular: image
+        summary: "{{fields.caption | truncate(60, '…')}}"
+        fields: *project_figure
       - { label: Issue Mapping (text), name: issueText, widget: markdown, modes: [raw], required: false, hint: The issues found on the site and how the ten layers were read. }
       - label: Ten-Fold Analysis
         name: matrix
@@ -633,8 +644,17 @@ collections:
           - { label: Findings and implications, name: note, widget: markdown, modes: [raw], required: false }
           - { label: Image, name: image, widget: object, required: false, collapsed: true, fields: *figure, hint: 'A map, diagram or photograph for this layer.' }
       - { label: Design Decisions, name: decisions, widget: markdown, modes: [raw], required: false, hint: 'The main design decisions and why they were made, e.g. each step with its issue, intervention and justification.' }
+      - label: Design Decisions images
+        minimize_collapsed: true
+        hint: 'Optional. The site places these between the paragraphs of the Design Decisions, in this order. The Caption of each image is shown under it.'
+        name: decisionImages
+        widget: list
+        required: false
+        label_singular: image
+        summary: "{{fields.caption | truncate(60, '…')}}"
+        fields: *project_figure
 
-      # Images
+      # Drawings and other images, shown one under another after the Design Decisions
       - label: Diagrams
         minimize_collapsed: true
         hint: 'Concept, form generation and other diagrams, in order. The Caption of each image is shown under it: write each step there.'
@@ -671,6 +691,8 @@ collections:
         label_singular: image
         summary: "{{fields.caption | truncate(60, '…')}}"
         fields: *project_figure
+
+      - { label: Conclusion, name: conclusion, widget: markdown, modes: [raw], required: false, hint: 'One short paragraph on what the project shows beyond its own site.' }
 
       # Where it was published
       - label: Publication Links

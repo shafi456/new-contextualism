@@ -1,0 +1,65 @@
+---
+/**
+ * A text with images placed between its paragraphs. Editors add the images
+ * as a list; they are spread evenly through the text, the first one after the
+ * first paragraph (or, in a text with sub-headings, at the end of a part).
+ */
+import type { ComponentProps } from 'astro/types';
+import FigureGrid from './FigureGrid.astro';
+import { textParts } from '../lib/markdown';
+
+interface Props {
+  text?: string;
+  figures: ComponentProps<typeof FigureGrid>['figures'];
+  md: (text?: string) => string;
+}
+
+const { text, figures, md } = Astro.props;
+const parts = textParts(text);
+/** The images that follow each part. */
+const after = parts.map((_, p) => figures.filter((_f, i) => Math.floor((i * parts.length) / figures.length) === p));
+/** Consecutive parts without an image between them, joined into one text. */
+const runs: { text: string; figures: typeof figures }[] = [];
+parts.forEach((part, p) => {
+  const last = runs[runs.length - 1];
+  if (last && !last.figures.length) {
+    last.text += `\n\n${part}`;
+    last.figures = after[p];
+  } else runs.push({ text: part, figures: after[p] });
+});
+if (!parts.length && figures.length) runs.push({ text: '', figures });
+---
+
+<div class="story">
+  {
+    runs.map((r) => (
+      <>
+        {r.text && <div class="prose" set:html={md(r.text)} />}
+        <FigureGrid figures={r.figures} stacked md={md} />
+      </>
+    ))
+  }
+</div>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 1.5rem + 1.5vw, 3rem);
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .story :global(.figs) {
+    margin-top: 0;
+  }
+
+  .story .prose :global(h3) {
+    font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+    margin-top: 2em;
+  }
+
+  .story .prose :global(h3:first-child) {
+    margin-top: 0;
+  }
+</style>
