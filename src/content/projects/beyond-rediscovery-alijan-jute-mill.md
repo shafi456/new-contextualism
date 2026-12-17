@@ -1,7 +1,7 @@
 ---
 title: "Beyond Rediscovery: Alijan Jute Mill’s Future"
 subtitle: "পাটতরি: reviving a colonial-era jute mill on the Meghna"
-summary: The revival of Alijan Jute Mill explores the adaptive reuse of one of Bangladesh’s colonial-era industrial landmarks, on the banks of the Meghna River in Narsingdi. It turns the abandoned mill into a mixed-use commercial and cultural hub, where memory, heritage and opportunity converge.
+summary: A thesis that gives a disused colonial jute mill in Narsingdi, beside the Meghna River, a second life as a place for craft, trade and culture.
 cover:
   src: ../../assets/uploads/alijan-jute-mill-cover.webp
   alt: Aerial drawing of the revived mill beside the Meghna, with the handicraft market under a long roof, the jute factory block behind it and the surrounding town.
@@ -23,13 +23,13 @@ institution: BRAC University
 kind: Undergraduate thesis
 status: conceptual
 bigIdea: |-
-  Reimagining Alijan Jute Mill as a national and global model: reviving the Golden Fibre heritage through adaptive reuse, modern jute and a vibrant handicraft market, creating a resilient riverfront hub for culture, commerce and ecology.
+  The project imagines Alijan Jute Mill as an example for Bangladesh and beyond. A disused factory becomes a lively riverside centre where modern jute production, a craft market and public life support one another.
 
-  Once a vital node of the “Golden Fibre” economy, the jute industry symbolised prosperity and national identity. Its decline left behind abandoned structures, silent witnesses of industrial heritage now threatened by neglect, unplanned urbanisation and socio-economic shifts.
+  Jute once earned Bangladesh both income and pride. When the trade collapsed, mills like this one were left empty. They now face decay, unplanned building and a changing economy, and their history risks being forgotten.
 
-  Conceptually, the project draws on New Contextualism. Unlike traditional contextualism, which often emphasises visual harmony, New Contextualism integrates multiple layers of site realities. In the case of Alijan Jute Mill, this involves addressing the socio-economic displacement caused by the industry’s collapse, the ecological sensitivity of riverside development and the cultural symbolism of jute. The project becomes not just an architectural intervention but a contextual dialogue, balancing heritage conservation with adaptive commercial strategies.
+  New Contextualism guides the design. Matching the look of the old buildings would not be enough, so the project reads the place through all ten layers at once. Three matters stand out: the families who lost their living when the mill closed, a riverbank that is easily harmed, and what jute means to people here.
 
-  Through this lens, the mill is not treated as an isolated ruin but as a node in an interconnected system of community, economy and heritage. The inclusion of crafts, commercial opportunities and cultural spaces ensures that the revival is not nostalgic but future-oriented.
+  The mill is therefore seen as one part of a larger network of community, work and memory. Craft, trade and culture return together, so the project looks ahead as much as it looks back.
 bigIdeaImages:
   - src: ../../assets/uploads/alijan-jute-mill-site.webp
     caption: The site at Kewriapara, Narsingdi
@@ -41,68 +41,68 @@ bigIdeaImages:
     caption: Decline of the jute industry
     alt: Illustrated map showing how the jute trade after 1947 led to the decline of mills in Bangladesh.
 issueText: |-
-  The site spans 41 acres, with the original mill occupying 4.53 acres. The reading of the site identified five barriers to its revival:
+  The old mill covers about 4.5 acres of a 41-acre site. Five problems stand in the way of its revival:
 
-  - The socio-economic effects of post-industrial decline and the loss of global market share.
-  - Exploitation by middlemen, which leaves artisans economically vulnerable.
-  - Deterioration of the historic mill structure.
-  - An abandoned riverfront, waiting to be opened up.
-  - A lack of integration between heritage preservation, modern production and community needs.
+  - Jobs and markets disappeared when the industry declined.
+  - Middlemen take much of the profit, and artisans stay poor.
+  - The historic building is falling into disrepair.
+  - The riverfront is empty and closed to the public.
+  - Heritage, production and the needs of local people are handled separately.
 
-  Each of the ten layers then gave the project a direction:
+  Read through the ten layers, the site suggests these responses:
 matrix:
   - layer: social
-    note: Empowering artisans, and worker housing.
+    note: Gives artisans a stronger position and provides homes for workers.
   - layer: cultural
-    note: Local craft and industrial heritage as national identity.
+    note: Treats local craft and the memory of industry as part of the nation’s identity.
   - layer: historical
-    note: Preserving the colonial-era mill and the Golden Fibre legacy.
+    note: Keeps the colonial mill standing, and with it the story of jute, Bangladesh’s “golden fibre”.
   - layer: political
-    note: Responding to post-1971 exploitation and reclaiming self-reliance.
+    note: Answers the exploitation that followed 1971 by helping the community rely on itself again.
   - layer: economic
-    note: A modern factory and a handicraft market, cutting out middlemen.
+    note: Pairs a modern factory with a craft market, so that makers sell directly to buyers.
   - layer: ecological
-    note: A 150 ft river setback, green commons and sustainable production.
+    note: Keeps factories 150 feet from the river, adds shared green space and cleans up production.
   - layer: geographical
-    note: The Meghna River, and Narsingdi as a trade and textile hub.
+    note: Builds on the Meghna River and on Narsingdi’s long role in the textile trade.
   - layer: scientific
-    note: Advanced jute technology, and a replicable model of adaptive reuse.
+    note: Brings in up-to-date jute technology, in a form that other disused mills could follow.
   - layer: urban
-    note: A 41-acre civic hub and heritage-led regeneration.
+    note: Turns 41 acres of closed land into a civic centre that can lift the area around it.
   - layer: architectural
-    note: Adaptive reuse and new roof modules.
+    note: Gives the old structure new uses under a new modular roof.
 decisions: |-
-  ### 1. Adaptive reuse of industrial heritage
+  ### 1. Reuse the old mill
 
-  Retain and restore the colonial-era mill structures while converting them into functional spaces such as marketplaces, co-working spaces or cultural centres. This preserves historical identity while adapting to contemporary economic and social needs.
+  The colonial buildings are repaired and given new work as markets, shared workplaces and cultural rooms. Their history stays visible while they meet present needs.
 
-  ### 2. Inclusive and barrier-free design for all users
+  ### 2. Make the site open to everyone
 
-  Design accessible pathways, ramps, tactile paving and shaded walkways to promote inclusivity. The site becomes accessible for all, addressing social and mobility concerns.
+  Ramps, tactile paving and shaded paths run through the site, so that people of all ages and abilities can move around it with ease.
 
-  ### 3. Multi-layered public spaces for community engagement
+  ### 3. Create places to meet
 
-  Introduce plazas, courtyards and green spaces for markets, social gatherings and performances. This addresses the lack of social infrastructure and promotes urban inclusivity.
+  Squares, courtyards and gardens host markets, performances and everyday gatherings in an area that has few such places.
 
-  ### 4. Riverfront buffer zone and industrial zoning adjustment
+  ### 4. Protect the riverbank
 
-  Maintain a river buffer zone, restricting industrial development within this area while transforming it into public waterfront spaces. This complies with zoning regulations, enhances riverbank resilience and prevents industrial encroachment.
+  Industry moves back from the water. The strip it leaves becomes a public riverfront, which also protects the bank and respects the planning rules.
 
-  ### 5. Hybrid industrial and commercial development
+  ### 5. Mix industry with trade
 
-  Develop a mixed-use industrial zone where modern jute processing, artisanal crafts and small-scale industries coexist. This reduces economic dependence on jute alone, boosts employment and creates a self-sustaining ecosystem.
+  Modern jute processing, handicrafts and small businesses share one zone. The site no longer depends on a single product, and it offers more kinds of work.
 
-  ### 6. Ecological buffers
+  ### 6. Plant the edges
 
-  Develop bio-swales and vegetative buffers along the Meghna River and the factory to restore biodiversity. They tackle riverbank erosion and pollution while maintaining ecological balance.
+  Planted channels and green belts beside the river and the factory clean the water, slow erosion and bring wildlife back.
 
-  ### 7. Cultural integration through local crafts and storytelling
+  ### 7. Keep the craft alive
 
-  Establish a Jute Craft Zone showcasing traditional jute weaving, training programmes and a living museum. This revives traditional craftsmanship and supports cultural sustainability.
+  A craft zone brings weaving, training and a working museum together, so that skills pass on to the next generation.
 
-  ### 8. Smart technology for heritage narration
+  ### 8. Tell the story of the mill
 
-  Introduce AR and VR installations and interactive signage that narrate the mill’s industrial history. They enhance the visitor’s experience and make heritage education engaging.
+  Interactive signs and augmented and virtual reality let visitors see how the mill once worked.
 decisionImages:
   - src: ../../assets/uploads/alijan-jute-mill-strategy-1.webp
     alt: Site map showing the old mill linked to the river.
@@ -124,40 +124,40 @@ diagrams:
   - src: ../../assets/uploads/alijan-jute-mill-form-generation.webp
     caption: |-
       Form generation
-      The new building grows out of the old one in eight steps, from the site and the existing entries of the factory to a permeable super roof, designed to harness renewable energy for both the market and the relocated factory.
+      Eight steps lead from the empty factory to the new market. A passage is opened through the middle, the new floors sit three metres inside the old walls, and the blocks are shifted to make places to pause. A single roof then covers them all and collects solar energy.
     alt: Eight aerial drawings showing the form developing inside the old factory walls and under one long roof.
   - src: ../../assets/uploads/alijan-jute-mill-exploded.webp
     caption: |-
       Exploded view
-      The retained heritage facade, the market floors, and the cinema and food court under a space frame with photovoltaic panels.
+      From bottom to top: the old brick walls, the floors of the market, the cinema and food court, and the roof with its solar panels.
     alt: Exploded drawing of the building, from the retained brick facade up to the roof structure and sunshades.
   - src: ../../assets/uploads/alijan-jute-mill-details.webp
-    caption: Material layering, paving, planter and facade details
+    caption: Details of the walls, planting, paving and façade
     alt: Construction details of the wall, vertical garden, paving, planters and facade.
 plans:
   - src: ../../assets/uploads/alijan-jute-mill-masterplan.webp
     caption: |-
-      Master plan zoning
-      The zoning creates distinct yet interconnected realms: a museum on the left, a linear market on the right, and public green breakout spaces in between. The museum conserves memory, the market redefines livelihood, and the greens create collective breathing grounds.
-      A new jute production facility with modern technology secures the continuity of Bangladesh’s jute tradition. Worker housing for about 200 residents keeps labour part of the site’s living fabric. No factory is built within 150 feet of the riverbank.
+      Master plan
+      The museum is on the left, the long market on the right, and gardens lie between them. One keeps the past, one provides a living, and the gardens give everyone room to breathe.
+      A new factory continues the jute trade, and homes for around 200 workers keep daily life on the site.
     alt: Master plan showing the exhibition, shops, central plaza, multipurpose hall, new factory and staff dormitory beside the river.
   - src: ../../assets/uploads/alijan-jute-mill-plans.webp
-    caption: Ground floor plan, and first to fourth floor plans
+    caption: Ground floor and four upper floors
     alt: Ground floor plan of the market and its landscape, with four upper floor plans.
 sections:
   - src: ../../assets/uploads/alijan-jute-mill-section-elevation.webp
     caption: |-
       Section AA’ and west elevation
-      The roof module, generated from the original colonial facade, connects past and present and tells the story of industrial heritage through architectural form.
+      The roof takes its shape from the sawtooth outline of the old factory front, so the new building carries on the line of the old one.
     alt: Perspective section through the market and the atrium, above the west elevation with its brick walls and branching columns.
 gallery:
   - src: ../../assets/uploads/alijan-jute-mill-view-approach.webp
-    caption: The approach to the market
+    caption: Walking towards the market
     alt: View along a broad paved walk between ponds towards the old brick walls and the new roof.
   - src: ../../assets/uploads/alijan-jute-mill-view-atrium.webp
-    caption: The central atrium
+    caption: The central hall
     alt: Interior of the market, with planted galleries on several floors around a hall lit from above.
-conclusion: The project is a manifesto of continuity. It proposes a future where industrial heritage is reinterpreted, where identity finds global relevance, and where architecture drives economic revival and cultural resilience. Beyond design, it is a statement on how abandoned mills can be reclaimed as living heritage for communities and future generations.
+conclusion: The thesis argues that an empty mill is not finished. With care for its history, its river and its people, it can work again, earn again and belong to its town again. Many other abandoned factories could follow the same path.
 links:
   - label: Sthapattya O Nirman, 2025
     url: https://sthapattya-o-nirman.com/en/student-projects/brac-student-project-2025
@@ -166,7 +166,17 @@ links:
 categories:
   - heritage-landscape
   - architectural
-layers: [social, cultural, historical, political, economic, ecological, geographical, scientific, urban, architectural]
+layers:
+  - social
+  - cultural
+  - historical
+  - political
+  - economic
+  - ecological
+  - geographical
+  - scientific
+  - urban
+  - architectural
 places:
   - name: Narsingdi, Bangladesh
     lat: 23.923

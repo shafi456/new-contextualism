@@ -1,7 +1,7 @@
 ---
 title: "The Flowing Sanctity: From Myth to Matter"
 subtitle: A year-round spiritual and social complex at Panatirtha
-summary: The project evolves Panatirtha, a riverside pilgrimage site traditionally visited once a year for ritual bathing, into a spiritual and social complex that hosts festivals, educational tourism and cultural gatherings throughout the year.
+summary: A thesis that turns Panatirtha, a riverside pilgrimage site visited mainly once a year, into a place of worship, learning and community life in every season.
 cover:
   src: ../../assets/uploads/from-myth-to-matter-cover.webp
   alt: Aerial drawing of the complex, with red paths crossing around a sacred pool beside the river and boats gathered at the ghat.
@@ -14,38 +14,38 @@ location: Panatirtha, Tahirpur, Sunamganj, Bangladesh
 kind: Undergraduate thesis
 status: conceptual
 bigIdea: |-
-  The project transforms Panatirtha into a multi-functional spiritual and social complex that reaffirms its sacred identity while aligning with the existing natural and tourism trails of the Tahirpur region.
+  Panatirtha is sacred, but for most of the year it stands almost empty. The project gives it a life beyond the annual pilgrimage. Worship remains at its heart, and festivals, learning and tourism along the Tahirpur trails fill the rest of the calendar.
 
-  The design follows the layered biography of Panatirtha: its myths, rituals, terrains and transitions. The core concept, “Walk Back in Time”, guides people through a spatial narrative built on dual and non-dual philosophies, bringing myth and reality into an architectural form that is celebrated all year round.
+  The design grows out of the stories, rituals and landscape of the place. Visitors follow a route called “Walk Back in Time”. It moves between two ways of seeing the world, as divided and as one, and turns an old myth into spaces that can be walked through.
 bigIdeaImages:
   - src: ../../assets/uploads/from-myth-to-matter-activities.webp
-    caption: Activities during the Baruni Snan and throughout the year
+    caption: How the spaces are used during the Baruni Snan, the ritual bathing, and in the rest of the year
     alt: Illustrated section showing the same spaces during the ritual bathing and through the rest of the year, with four views of the courts and paths.
-issueText: Panatirtha is the site of Advaita Acharya’s temple, on the Jadukata riverfront. Visited only once a year, it risked slipping into obscurity. The study found that the potential of the site itself could create a place that works all year. Spiritual, historical, cultural and social identities led the design; the economy, the urban and the other layers were accounted for with less weight.
+issueText: The temple of Advaita Acharya stands here beside the Jadukata River. Because pilgrims come mainly for one ritual bath a year, the place was slowly being forgotten. The thesis finds the answer in what the site already has. Faith, history, culture and community carry the most weight in the design, while the economic, urban and other layers play a smaller part.
 matrix:
   - layer: historical
-    note: Community paths across the paddy fields were traced, and the memory routes connecting temple and settlement were mapped. They became the skeleton of the new circulation, so that the place feels familiar.
+    note: Old footpaths through the paddy fields, and the remembered routes from village to temple, were mapped first. The new paths follow them, so the place still feels known.
   - layer: social
-    note: Pilgrimage and tourism can sustain the economy of the permanent community. The design therefore strengthens both local livelihood and artistic vitality.
+    note: Pilgrims and visitors can support the people who live here all year. The design makes room for their trade and their arts.
   - layer: cultural
-    note: Spiritual and cultural concepts, especially Advaita, or non-dualism, shaped the spatial form.
+    note: The idea of Advaita, that nothing is truly separate, gives the buildings and courts their form.
 decisions: |-
-  ### Memories and accessibility
+  ### Paths people remember
 
-  Panatirtha becomes a node on a pilgrimage and eco-tourism corridor within Tahirpur’s broader tourism network. The design connects Advaita Bari to the ISKCON temple, and considers the future bridge and the access points that influence how visitors move. Its axes keep the memory lanes of the place and stay familiar to people in both path and scale.
+  The complex joins a wider route for pilgrims and nature travellers around Tahirpur, linking Advaita Bari with the ISKCON temple. It allows for a future bridge and new points of arrival. Its main lines follow paths that local people already know, at a scale that suits walking.
 
-  ### Form generation
+  ### Many parts, one whole
 
-  The architecture follows Advaita’s core belief: all is one. A fragmented yet unified spatial system brings myth, memory and material together. Courts for culture and for ritual are not divided but interwoven, and are open to all identities.
+  Separate buildings and courts are arranged so that they read as a single place, in keeping with Advaita’s teaching. Spaces for ritual and for culture overlap, and people of every background are welcome in both.
 
-  ### A place for the whole year
+  ### Alive in every season
 
-  Memory lanes, public spaces, green buffers and cultural nodes turn the river edge into a civic landscape. Year-round cultural festivals, community hubs and local markets keep the complex active beyond the days of ritual bathing.
+  Public squares, planted edges and places for culture open the riverbank to the town. Markets, festivals and community rooms give people a reason to come long after the pilgrims have left.
 decisionImages:
   - src: ../../assets/uploads/from-myth-to-matter-axes.webp
-    caption: The axes of the complex, following existing trails and new connections
+    caption: The main routes through the complex, some old and some new
     alt: Aerial drawing with six axes marked, linking the neighbourhood trails, the plazas, the Advaita complex and the ghat.
-conclusion: The project shows how theory and practice in architecture can respond meaningfully to context, not just preserving it but allowing it to thrive.
+conclusion: The thesis shows that a sacred place can be protected by being used. When design starts from what a community believes and remembers, its context does more than survive. It grows.
 links:
   - label: uni.xyz, Best in Region entry of UnIATA ’25
     url: https://uni.xyz/projects/from-myth-to-matter-desc-this-project--1
@@ -54,7 +54,10 @@ links:
 categories:
   - heritage-landscape
   - architectural
-layers: [historical, social, cultural]
+layers:
+  - historical
+  - social
+  - cultural
 places:
   - name: Sunamganj district (approximate)
     lat: 25.066
