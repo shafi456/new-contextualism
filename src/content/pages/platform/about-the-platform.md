@@ -11,6 +11,12 @@ It is organised as an archive as much as a publication. Statements about the app
 
 Its texts are written or approved by the founder and draw on his published papers and articles.
 
+## New Contextual Lab (NCL)
+
+New Contextual Lab (NCL) is the organisational platform supporting the research, development, application and dissemination of New Contextualism. It brings together researchers, educators, practitioners, students and collaborators engaged in the continuing intellectual development of the philosophy.
+
+NCL manages newcontextualism.org, coordinates its research and educational resources, curates publications and project documentation, and facilitates collaborative engagement with New Contextualism across its disciplinary branches.
+
 ## Proposed mission and vision
 
 <!-- module: statements -->
