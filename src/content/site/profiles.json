@@ -116,12 +116,17 @@
     },
     {
       "name": "Oindriza Reza Nodi",
-      "designation": "Architect, researcher and designer",
-      "biography": "Architect whose publicly indexed professional biography identifies her as a researcher and designer, including work as a junior research and design associate at the Bengal Institute of Architecture, Landscapes and Settlements. Her public writing has addressed urban water systems and the condition of Dhaka’s canals. Her professional profile also records postgraduate study in urban/smart-city-related design at the University of Pennsylvania.",
+      "designation": "Planner and architect",
+      "affiliation": "Lead GIS Analyst, Department of Public Property, City of Philadelphia",
+      "biography": "Oindriza is a planner and architect. Her specific research interests include dissecting urban inequalities manifested through disproportionate impacts of energy burden and environmental hazards using statistical analytical methods. She is currently employed as the Lead GIS Analyst for the Department of Public Property at the City of Philadelphia. She has completed her Master’s in City Planning from the University of Pennsylvania, USA and Bachelor in Architecture from BRAC University, Bangladesh.",
       "work": [
         "Published writing on urban water systems and the condition of Dhaka’s canals"
       ],
       "links": [
+        {
+          "label": "Master’s dissertation, University of Pennsylvania",
+          "url": "https://www.design.upenn.edu/student-work/demystifying-interaction-energy-burden-housing-quality-and-renter-households-within"
+        },
         {
           "label": "The Daily Star author profile",
           "url": "https://www.thedailystar.net/author/oindriza-reza"
