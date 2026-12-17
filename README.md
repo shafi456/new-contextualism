@@ -98,7 +98,7 @@ Open <http://localhost:4321/admin/index.html>. Changes are written directly to t
 | Projects, with their classification and places on the map | `src/content/projects/*.md` |
 | Archive records, references and sources | `src/content/publications/*.md` |
 | Events | `src/content/events/*.md` |
-| News | `src/content/news/*.md`. The newest four of the past year appear on the home page, with open calls and forthcoming events added automatically (`src/lib/news.ts`) |
+| News | `src/content/news/*.md`. The newest four of the past year appear on the home page, with open calls (in a box above) and forthcoming events added automatically (`src/lib/news.ts`) |
 | Founder profile, shown on Curatorial Core | `src/content/people/*.md` |
 | Governance bodies | `src/content/site/governance.json` |
 | People and their groups | Each person (name, photograph, credit, biography, work, links) is entered once in `src/content/site/profiles.json` (People in the editor). The groups list who belongs to them, by name, with what is specific to the group: `pedagogical-nodes.json`, `practice-policy-council.json`, `contributors.json`, `early-adopters.json` (contribution, role, status). A person in two groups appears in both from the one profile. Shown as portrait cards with a profile panel (`src/components/modules/Members.astro`); initials until a credited photograph is added. The NC Student Nexus directory (`student-nexus.json`) and the founder (`src/content/people/`) are kept separately. |

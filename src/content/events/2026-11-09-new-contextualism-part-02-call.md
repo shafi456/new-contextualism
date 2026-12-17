@@ -16,7 +16,7 @@ poster:
     way of responding to context in your field?”, with the speaker brief, who
     can apply, and how to submit an idea."
 registration: https://forms.gle/TX7PYMidnZjWLfQg7
-deadline: 2026-11-25
+deadline: 2027-01-02
 ---
 How does your architectural or urban design project respond to its context? How do your design decisions engage with the principles of New Contextualism?
 
@@ -25,7 +25,7 @@ Following the response to the first New Contextualism Symposium, with more than 
 ## Submission
 
 - **Call for abstracts:** 150–300 words, showing how your work reflects an understanding of context through the broader lens of New Contextualism.
-- **Deadline:** 25 November 2026, 11:59 pm.
+- **Deadline:** 2 January 2027, 11:59 pm.
 - **Submit your abstract:** [forms.gle/TX7PYMidnZjWLfQg7](https://forms.gle/TX7PYMidnZjWLfQg7)
 
 ## The speaker brief

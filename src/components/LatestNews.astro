@@ -1,11 +1,14 @@
 ---
 /**
- * The home page's strip of latest news (src/lib/news.ts). Without anything
- * recent to show, the whole section is left out.
+ * The home page's strip of latest news (src/lib/news.ts), with the calls that
+ * are open now above it. With neither, the whole section is left out.
  */
 import type { Registry } from '../lib/content';
+import { openCalls } from '../lib/content';
+import { isPublic } from '../lib/ia';
 import { headlines } from '../lib/news';
 import { url } from '../lib/url';
+import OpenCalls from './OpenCalls.astro';
 import Plate from './Plate.astro';
 import SectionHead from './SectionHead.astro';
 
@@ -13,15 +16,20 @@ interface Props {
   reg: Registry;
 }
 
-const items = headlines(Astro.props.reg);
+const { reg } = Astro.props;
+const items = headlines(reg);
+const calls = isPublic('/community/calls/') && openCalls(reg).length > 0;
 ---
 
 {
-  items.length > 0 && (
+  (items.length > 0 || calls) && (
     <section class="section latest-news" aria-labelledby="news-title">
       <div class="wrap">
         <SectionHead label="Latest News" id="news" />
         <h2 class="visually-hidden" id="news-title">Latest News</h2>
+        <div class="latest-news__calls">
+          <OpenCalls reg={reg} />
+        </div>
         <ul class:list={['latest-news__list', { 'latest-news__list--four': items.length > 3 }]} role="list">
           {items.map((n) => (
             <li class="latest-news__item" data-reveal>
@@ -52,6 +60,10 @@ const items = headlines(Astro.props.reg);
 }
 
 <style>
+  .latest-news__calls > :global(.open-calls) {
+    margin: 0 0 2.5rem;
+  }
+
   .latest-news__list {
     display: grid;
     gap: 2.5rem var(--col-gap);

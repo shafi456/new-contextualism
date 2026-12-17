@@ -29,7 +29,7 @@ const calls = isPublic('/community/calls/') ? openCalls(reg, types) : [];
           <span class="label open-calls__kind">{EVENT_TYPE_LABELS[e.data.type]}</span>
           <span class="open-calls__title">{e.data.title}</span>
           <span class="open-calls__more">
-            {e.data.deadline ? `Apply by ${formatDate(e.data.deadline)}` : 'Apply now'} <span aria-hidden="true">→</span>
+            {e.data.deadline ? `${e.data.type === 'call-for-papers' ? 'Submit' : 'Apply'} by ${formatDate(e.data.deadline)}` : e.data.type === 'call-for-papers' ? 'Submit now' : 'Apply now'}&nbsp;<span aria-hidden="true">→</span>
           </span>
         </a>
       ))}

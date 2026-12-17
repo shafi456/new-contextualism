@@ -1,9 +1,10 @@
 /**
  * News: the items written in src/content/news, and the short list on the home
- * page, to which open calls and forthcoming events are added by themselves.
+ * page, to which forthcoming events are added by themselves. Open calls are
+ * shown in a box above that list (LatestNews.astro).
  */
 import type { ImageMetadata } from 'astro';
-import { CALL_TYPES, eventIsUpcoming, openCalls, type Registry } from './content';
+import { CALL_TYPES, eventIsUpcoming, type Registry } from './content';
 import { formatDate, stripMarkdown } from './format';
 import { isPublic } from './ia';
 import { EVENT_TYPE_LABELS } from './provenance';
@@ -71,7 +72,7 @@ const YEAR = 365 * 24 * 60 * 60 * 1000;
 
 /**
  * The home page's list: news of the past year (kept-at-top items stay longer),
- * with up to two open calls or forthcoming events among them.
+ * with up to two forthcoming events among them.
  */
 export function headlines(reg: Registry, max = 4, now = new Date()): Headline[] {
   if (!isPublic('/community/news/')) return [];
@@ -80,38 +81,33 @@ export function headlines(reg: Registry, max = 4, now = new Date()): Headline[] 
     .map((n) => ({
       title: n.title,
       label: n.date ? formatDate(n.date) : 'News',
-      text: clip(stripMarkdown(n.body), 320),
+      text: clip(stripMarkdown(n.body), 360),
       image: n.image,
       href: n.link?.href ?? url(`/community/news/#${n.id}`),
       external: n.link?.external ?? false,
       pinned: n.pinned,
       at: n.date?.getTime() ?? 0,
     }));
-  const calls = isPublic('/community/calls/') ? openCalls(reg) : [];
   const events = isPublic('/community/events/')
     ? reg.events.filter((e) => !e.data.archived && !CALL_TYPES.includes(e.data.type) && eventIsUpcoming(e, now))
     : [];
-  const auto = [...calls, ...events]
-    .map((e) => {
-      const call = CALL_TYPES.includes(e.data.type);
-      const date = call ? e.data.deadline && `apply by ${formatDate(e.data.deadline)}` : formatDate(e.data.start);
-      return {
-        title: e.data.title,
-        label: [EVENT_TYPE_LABELS[e.data.type], date].filter(Boolean).join(' · '),
-        text: clip(e.data.summary, 180),
-        image: e.data.poster?.src as ImageMetadata | undefined,
-        href: call ? url(`/community/calls/#${e.id}`) : to.event(e.id),
-        external: false,
-        pinned: false,
-        at: Math.min(e.data.start.getTime(), now.getTime()),
-      };
-    })
+  const auto = events
+    .map((e) => ({
+      title: e.data.title,
+      label: `${EVENT_TYPE_LABELS[e.data.type]} · ${formatDate(e.data.start)}`,
+      text: clip(e.data.summary, 180),
+      image: e.data.poster?.src as ImageMetadata | undefined,
+      href: to.event(e.id),
+      external: false,
+      pinned: false,
+      at: Math.min(e.data.start.getTime(), now.getTime()),
+    }))
     .filter((e) => !news.some((n) => n.href === e.href))
     .sort((a, b) => b.at - a.at)
     .slice(0, 2);
   const all = [...news, ...auto].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.at - a.at);
   const shown = all.slice(0, max);
-  // Newer news does not push the latest call or event off the list: it keeps the last place.
+  // Newer news does not push the latest event off the list: it keeps the last place.
   if (auto.length && !shown.some((n) => auto.includes(n as (typeof auto)[number])) && !shown.at(-1)?.pinned) shown[shown.length - 1] = auto[0];
   return shown;
 }
